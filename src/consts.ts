@@ -26,8 +26,11 @@ export const SITE = {
     phone: '+34620480891',
     whatsapp: '+34620480891',
     email: 'spandadojo@gmail.com',
-    // TODO [VERIFICAR]: resolver discrepancia de dirección (docs/negocio.md §4).
-    addressLocality: 'Villa de Vallecas, Madrid',
+    streetAddress: 'C. de Palazuelos, 22',
+    postalCode: '28031',
+    addressLocality: 'Madrid',
+    addressRegion: 'Villa de Vallecas',
+    addressCountry: 'ES',
   },
   /** Perfiles sociales (para JSON-LD sameAs). */
   social: {

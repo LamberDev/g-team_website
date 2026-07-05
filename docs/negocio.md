@@ -1,134 +1,184 @@
 # Contexto de negocio — Spanda Dōjō
 
 > Fuente de la verdad sobre el negocio para construir la nueva web. Extraído de
-> la web actual ([spandadojo.com](https://www.spandadojo.com/)), de su ficha en
-> [lomejordelbarrio.com](https://www.lomejordelbarrio.com/villadevallecas/yoga/spanda-dojo)
-> y de [Instagram (@spandadojo)](https://www.instagram.com/spandadojo/).
+> la web actual ([spandadojo.com](https://www.spandadojo.com/)), de su
+> [ficha de Google Business Profile](https://www.google.com/maps/) (5,0★, 36
+> reseñas), de [Instagram (@spandadojo)](https://www.instagram.com/spandadojo/)
+> y de información aportada directamente por el dueño.
 >
-> ⚠️ Los apartados marcados con **[VERIFICAR]** contienen datos que no se han
-> podido confirmar al 100% (la web actual bloquea el acceso automatizado). El
-> dueño del negocio debe validarlos antes de publicar.
+> ⚠️ Los apartados marcados **[VERIFICAR]** aún necesitan confirmación antes de
+> publicar.
 
 ---
 
 ## 1. Identidad de marca
 
-- **Nombre:** Spanda Dōjō (se escribe con macrones: Dōjō).
-- **Tipo de negocio:** Centro de desarrollo personal / dojo. No es solo un
-  gimnasio ni solo un estudio de yoga: se posiciona como un espacio integral.
-- **Ubicación:** Villa de Vallecas, Madrid.
+- **Nombre:** Spanda Dōjō (con macrones: Dōjō). En Google aparece como "SpandaDojo".
+- **Categoría (Google):** Escuela de artes marciales en Madrid.
+- **Reputación:** **5,0 ★ con 36 reseñas** en Google → excelente prueba social,
+  a destacar en la web.
+- **Tipo de negocio:** Centro de desarrollo / crecimiento personal. No es solo un
+  gimnasio ni solo un estudio de yoga: es un dojo integral.
+- **Ubicación:** Villa de Vallecas, Madrid (Metro Congosto).
 - **Significado de "Spanda":** concepto que representa la **contracción y
   expansión** — la búsqueda constante de equilibrio, desarrollo y unicidad en
   una evolución continua. Es el hilo conductor filosófico de la marca.
 
 ### Propuesta de valor
 
-> "Centro de desarrollo personal donde mejorar tu salud a través de disciplinas
-> como el Yoga, el Jiu-Jitsu Brasileño y otras, ayudándote a descubrir y
-> potenciar lo que eres desde una perspectiva integral: **cuerpo, mente y
-> consciencia**."
+> "Centro de crecimiento personal. Centro de Yoga y Jiu-Jitsu Brasileño en
+> Vallecas, para niños y adultos, con programas especiales para personas
+> mayores." *(descripción oficial de Google)*
 
-Enfoque en el **bienestar físico, mental y emocional** y en la construcción de
-una vida saludable integral.
+Enfoque integral en **cuerpo, mente y consciencia** y en el bienestar físico,
+mental y emocional.
+
+### Estructura marca ↔ equipo (importante)
+
+**Spanda Dōjō** es el **dojo** (el espacio): dentro se imparte **Yoga** y
+**Jiu-Jitsu / artes marciales**. El equipo que imparte el jiu-jitsu es
+**G-Team**. Es decir: *Spanda Dōjō y G-Team son la misma casa* — el dojo por un
+lado, el equipo de competición/BJJ por otro. El repositorio se llama
+`g-team_website`, pero la marca paraguas pública es **Spanda Dōjō**.
 
 ### Tono y estilo
 
 - Idioma: **español (España)**.
-- Tono: cercano, humanista, orientado al crecimiento personal; combina lo
-  marcial (disciplina, valores) con lo introspectivo (yoga, meditación).
+- Tono: cercano, humanista y orientado al crecimiento personal; combina lo
+  marcial (disciplina, valores, competición) con lo introspectivo (yoga).
 
 ---
 
 ## 2. Disciplinas y servicios
 
-El negocio tiene **dos grandes áreas**, que son la decisión estructural clave de
-la nueva web (ver `docs/decisiones.md`):
+### A) Artes marciales — equipo **G-Team** (Jiu-Jitsu y más)
 
-### A) Jiu-Jitsu Brasileño (BJJ) — equipo **G-Team**
+El tatami ofrece más que BJJ tradicional:
 
-- Arte marcial y deporte orientado a **todos los públicos**, desde los más
-  pequeños hasta nivel de **competición**.
-- El equipo de BJJ está **afiliado a G-Team Brazilian Jiu-Jitsu** (de ahí el
-  nombre del repositorio `g-team_website`).
-- **BJJ Adultos** — técnica, entrenamiento y competición.
-- **BJJ Infantil** — más allá de la técnica, enseña los **valores de las artes
-  marciales**: respeto, perseverancia, empatía, autoconfianza y tolerancia a la
-  frustración, sin dejar de divertirse.
+- **BJJ (Gi)** — Jiu-Jitsu Brasileño con kimono, adultos.
+- **No-Gi** — Jiu-Jitsu sin kimono.
+- **MMA** — Artes marciales mixtas.
+- **BJJ Kids** — infantil, **a partir de 5 años**. Más allá de la técnica,
+  enseña los **valores de las artes marciales**: respeto, perseverancia,
+  empatía, autoconfianza y tolerancia a la frustración, sin dejar de divertirse.
+- **Clases privadas** — entrenamiento individual.
+- **Open Mat** — entrenamiento libre.
+
+Orientado a **todos los públicos**, desde los más pequeños hasta **nivel de
+competición**.
+
+#### Linaje y afiliación (a mencionar en la web)
+
+- **G-Team** es filial de **Checkmat Madrid**, del profesor **Alexandre
+  Serramín** **[VERIFICAR ortografía del nombre/apellido]**, uno de los mejores
+  entrenadores de BJJ de España y de los más veteranos dando clase en el país.
+- Alexandre Serramín fue **alumno del gran Fabrício Werdum** (excampeón,
+  referente mundial).
+- G-Team ya tiene sus **primeras filiales propias**: **Galicia, Leganés y
+  Segovia**.
+
+#### Profesorado
+
+- **Jorge, "Coala"** — profesor principal (actualmente el único). **Cinturón
+  negro, 2º grado**, con **16 años de experiencia** en jiu-jitsu. Competidor en
+  España y a nivel internacional.
+
+#### Palmarés / competición
+
+- Fuerte **grupo de competición**.
+- **Varias medallas** a nivel nacional (España) **y europeo**.
 
 ### B) Yoga y bienestar
 
-- **Kundalini Yoga** — secuencias de ejercicios llamados *Kriyas*, con
-  meditaciones, mantras, mudras, bhandas, concentración visual, ejercicios
-  respiratorios y *pranayamas*; trabaja los 7 chakras, la línea del arco y el
-  aura.
-- **Yoga "Día y Noche"** — clases a las **21:15h los lunes y miércoles**.
-  **[VERIFICAR horario]**
-- **Yoga para mayores** — programa adaptado a personas de edad avanzada.
-- **Yoga para niños / en familia** — clases infantiles y en grupo reducido.
-
-### Actividades anunciadas (próximamente)
-
-Yoga en familia · Mindfulness · Meditación · Terapia *Sound Healing* con cuencos
-tibetanos.
+> ⏳ **Pendiente:** el dueño aportará el detalle de yoga más adelante (no es su
+> área). De la web actual constan: **Kundalini Yoga**, **Yoga "Día y Noche"**,
+> **Yoga para mayores**, **Yoga para niños / en familia**, y como actividades
+> anunciadas: **Mindfulness, Meditación y Sound Healing** (cuencos tibetanos).
+> No publicar detalles de yoga hasta confirmarlos.
 
 ---
 
-## 3. Público objetivo
+## 3. Horario del tatami (artes marciales)
 
-- Familias del barrio de Villa de Vallecas y alrededores (Madrid).
-- Niños/as (BJJ infantil, yoga para niños).
-- Adultos que buscan deporte de contacto / defensa personal / competición (BJJ).
+Capturado de la story "Horario Tatami" (7 de marzo). **Sujeto a cambios durante
+el curso**; confirmar el vigente antes de publicar. "Privada" = clase privada;
+"Kids" = infantil.
+
+| Hora | Lunes | Martes | Miércoles | Jueves | Viernes |
+|------|:-----:|:------:|:---------:|:------:|:-------:|
+| 09:30–11:00 | MMA | — | MMA | — | — |
+| 10:00–11:30 | Privada | BJJ | Privada | BJJ | Privada |
+| 11:30–13:00 | BJJ | Privada | BJJ | Privada | BJJ |
+| 17:30–18:30 | BJJ Kids | — | BJJ Kids | — | BJJ Kids |
+| 19:00–20:30 | No-Gi | BJJ | No-Gi | BJJ | Open Mat |
+| 20:30–22:00 | BJJ | MMA | BJJ | MMA | — |
+| **Sábados 11:00** | **Open Mat** | | | | |
+
+> "Los horarios pueden estar sujetos a cambios durante el curso. Posibilidad de
+> incorporación de nuevas actividades en tatami. ¡Infórmate sin compromiso!"
+
+Horario de yoga: **[PENDIENTE]** (ver §2.B).
+
+---
+
+## 4. Público objetivo
+
+- Familias de Villa de Vallecas y alrededores (Madrid).
+- Niños/as desde 5 años (BJJ Kids; yoga infantil).
+- Adultos: deporte de contacto, defensa personal, MMA, competición.
 - Personas mayores (yoga adaptado).
-- Público interesado en bienestar integral, meditación y crecimiento personal.
+- Público interesado en bienestar integral y crecimiento personal.
 
 ---
 
-## 4. Datos de contacto y ubicación
+## 5. Datos de contacto y ubicación
 
 | Dato | Valor |
 |------|-------|
-| Teléfono | **620 480 891** |
-| WhatsApp | **+34 620 480 891** |
+| Teléfono | **620 48 08 91** |
+| WhatsApp | **+34 620 48 08 91** |
 | Email | **spandadojo@gmail.com** |
-| Instagram | [@spandadojo](https://www.instagram.com/spandadojo/) (≈504 seguidores, 24 publicaciones) |
-| Dirección | **C/ Sierra de Bobia, 19, 28031, Madrid** **[VERIFICAR]** |
+| Dirección | **C. de Palazuelos, 22, 28031 Madrid** (Villa de Vallecas) |
+| Metro | **Congosto** |
+| Web actual | https://www.spandadojo.com |
 
-> ⚠️ **Discrepancia de dirección:** las distintas fuentes muestran dos
-> direcciones (`C/ Sierra de Bobia, 19` y `Fuentespina, 13`). Confirmar cuál es
-> la sede real (o si hay dos espacios) antes de publicar NAP y datos
-> estructurados — la coherencia del NAP es crítica para el SEO local.
+### Redes sociales
+
+| Red | Cuenta | Estado |
+|-----|--------|--------|
+| Instagram (dojo) | [@spandadojo](https://www.instagram.com/spandadojo/) | ✅ confirmada |
+| Instagram (equipo) | G-Team BJJ | **[VERIFICAR handle exacto]** |
+| TikTok (equipo) | G-Team BJJ | **[VERIFICAR handle exacto]** |
+
+> ✅ **Dirección resuelta:** la ficha de Google confirma **C. de Palazuelos, 22**
+> (queda descartado Sierra de Bobia / Fuentespina). Usar este NAP de forma
+> idéntica en web, datos estructurados y directorios.
 
 ---
 
-## 5. Estructura de la web actual (mapa de contenidos)
+## 6. Estructura de la web actual (mapa de contenidos)
 
-Sirve como referencia de lo que ya funciona y como base para la arquitectura de
-información de la nueva web:
+Referencia de lo que ya funciona y base para la arquitectura de la nueva web:
 
-- `/` — Home (presentación del dojo y disciplinas)
+- `/` — Home
 - `/escaparate` — Listado de servicios/actividades
   - `/escaparate/13281` — Jiu-Jitsu Brasileño (adultos)
   - `/escaparate/13284` — Jiu-Jitsu Brasileño Infantil
   - `/escaparate/12056` — Kundalini Yoga
   - `/escaparate/12058` — Yoga "Día y Noche"
   - `/escaparate/13351` — Yoga para mayores
-- `/galeria` — Galería de imágenes
-- `/contacto` — Contacto
-- `/sitemap` — Mapa web
-- `/aviso-legal` — Aviso legal
-- `/accesibilidad` — Declaración de accesibilidad
+- `/galeria` · `/contacto` · `/sitemap` · `/aviso-legal` · `/accesibilidad`
 
 ---
 
-## 6. Datos que faltan por recopilar
+## 7. Datos que faltan por recopilar
 
-Pendiente de que el dueño los aporte (o de extraerlos con acceso real a la web):
-
-- [ ] **Horarios completos** de todas las clases (BJJ adultos/infantil, yogas).
-- [ ] **Precios / cuotas / bonos** y modalidad de matrícula.
-- [ ] **Instructores/profesores**: nombres, biografías, cinturones/grados,
-      afiliación exacta con G-Team.
-- [ ] **Dirección definitiva** (resolver la discrepancia del punto 4).
-- [ ] **Testimonios / reseñas** de alumnos (para prueba social).
+- [ ] **Handles exactos** de Instagram y TikTok de G-Team BJJ.
+- [ ] **Ortografía exacta** de "Alexandre Serramín" (profesor de Checkmat Madrid).
+- [ ] **Precios / cuotas / bonos** y matrícula (o decidir mostrar "consultar").
+- [ ] **Clase de prueba gratuita / promoción** de bienvenida (¿sí/no?).
+- [ ] **Detalle de yoga**: horarios, profesor(es), qué actividades están activas.
+- [ ] **Logo(s)** en calidad (SVG/PNG) de Spanda Dōjō y de G-Team.
 - [ ] **Fotos y vídeos** propios (para `astro:assets` y vídeo autoalojado).
-- [ ] **Historia del dojo** y del equipo G-Team (fundación, trayectoria).
+- [ ] **Historia** del dojo y del equipo G-Team.
+- [ ] **Enlace directo** a la ficha de Google Business Profile.

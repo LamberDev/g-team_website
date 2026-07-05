@@ -57,6 +57,14 @@ es "Spanda Dōjō".
 
 ---
 
+## D-004 — Contenido de Yoga — **APLAZADA**
+
+El dueño aportará el detalle de la parte de yoga más adelante (no es su área).
+Arrancamos la web priorizando la parte de **artes marciales / G-Team**, con la
+sección de Yoga como estructura preparada pero pendiente de contenido.
+
+---
+
 ## D-003 — Contenido de vídeo — **ABIERTA**
 
 El stack ya soporta vídeo autoalojado (`SelfHostedVideo.astro`) y YouTube diferido
