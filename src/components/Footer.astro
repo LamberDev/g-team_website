@@ -1,9 +1,26 @@
 ---
 import { SITE } from '../consts.ts';
+
+const year = 2026;
+const social = [
+  { href: SITE.social.instagram, label: 'Instagram' },
+].filter((s) => s.href);
 ---
 
 <footer class="site-footer">
-  <div class="container">
-    <p>&copy; {SITE.name}. Todos los derechos reservados.</p>
+  <div class="container footer-inner">
+    <p>
+      &copy; {year} {SITE.name} · {SITE.contact.streetAddress},
+      {SITE.contact.postalCode} {SITE.contact.addressLocality}
+    </p>
+    {social.length > 0 && (
+      <ul class="footer-social">
+        {social.map((s) => (
+          <li>
+            <a href={s.href} target="_blank" rel="noopener">{s.label}</a>
+          </li>
+        ))}
+      </ul>
+    )}
   </div>
 </footer>

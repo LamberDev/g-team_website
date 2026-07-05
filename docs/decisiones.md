@@ -65,6 +65,16 @@ sección de Yoga como estructura preparada pero pendiente de contenido.
 
 ---
 
+## D-005 — CTA principal y conversión — **✅ DECIDIDA**
+
+- La conversión principal es la **clase de prueba gratis**.
+- CTA directo por **WhatsApp a Jorge** con mensaje predefinido
+  (`wa.me/34620480891?text=...`), presente de forma destacada en toda la web.
+- Precios públicos: 1 actividad 60 €/mes, 2 actividades 80 €/mes (+ físico
+  20 €/mes). **Las clases privadas NO se publican.**
+
+---
+
 ## D-003 — Contenido de vídeo — **ABIERTA**
 
 El stack ya soporta vídeo autoalojado (`SelfHostedVideo.astro`) y YouTube diferido

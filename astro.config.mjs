@@ -22,7 +22,8 @@ export default defineConfig({
     defaultStrategy: 'hover',
   },
   build: {
-    // Inlinea CSS pequeño para reducir requests y mejorar el LCP.
-    inlineStylesheets: 'auto',
+    // Inlinea el CSS en el HTML: menos requests, mejor LCP y permite generar
+    // un preview autocontenido (scripts/make-preview.mjs).
+    inlineStylesheets: 'always',
   },
 });

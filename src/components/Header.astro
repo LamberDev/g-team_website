@@ -1,17 +1,25 @@
 ---
 import { SITE } from '../consts.ts';
 
+const base = import.meta.env.BASE_URL;
+const waUrl = `https://wa.me/${SITE.contact.whatsappNumber}?text=${encodeURIComponent(SITE.trialMessage)}`;
+
 const links = [
-  { href: '/', label: 'Inicio' },
-  { href: '/#servicios', label: 'Servicios' },
-  { href: '/#contacto', label: 'Contacto' },
+  { href: '#disciplinas', label: 'Disciplinas' },
+  { href: '#horario', label: 'Horario' },
+  { href: '#precios', label: 'Precios' },
+  { href: '#equipo', label: 'G-Team' },
+  { href: '#contacto', label: 'Contacto' },
 ];
 ---
 
 <header class="site-header">
   <a class="skip-link" href="#content">Saltar al contenido</a>
   <div class="container header-inner">
-    <a class="brand" href="/">{SITE.name}</a>
+    <a class="brand" href={base} aria-label="Spanda Dōjō — Inicio">
+      <strong>Spanda Dōjō</strong>
+      <small>Jiu-Jitsu · G-Team</small>
+    </a>
     <nav aria-label="Principal">
       <ul>
         {links.map((l) => (
@@ -19,5 +27,8 @@ const links = [
         ))}
       </ul>
     </nav>
+    <a class="btn header-cta" href={waUrl} target="_blank" rel="noopener">
+      Clase de prueba gratis
+    </a>
   </div>
 </header>

@@ -70,9 +70,9 @@ competición**.
 #### Linaje y afiliación (a mencionar en la web)
 
 - **G-Team** es filial de **Checkmat Madrid**, del profesor **Alexandre
-  Serramín** **[VERIFICAR ortografía del nombre/apellido]**, uno de los mejores
-  entrenadores de BJJ de España y de los más veteranos dando clase en el país.
-- Alexandre Serramín fue **alumno del gran Fabrício Werdum** (excampeón,
+  Minduin**, uno de los mejores entrenadores de BJJ de España y de los más
+  veteranos dando clase en el país.
+- Alexandre Minduin fue **alumno del gran Fabrício Werdum** (excampeón,
   referente mundial).
 - G-Team ya tiene sus **primeras filiales propias**: **Galicia, Leganés y
   Segovia**.
@@ -118,6 +118,19 @@ el curso**; confirmar el vigente antes de publicar. "Privada" = clase privada;
 > incorporación de nuevas actividades en tatami. ¡Infórmate sin compromiso!"
 
 Horario de yoga: **[PENDIENTE]** (ver §2.B).
+
+---
+
+## 3.bis. Precios y clase de prueba
+
+- **Clase de prueba: GRATIS** — punto de entrada principal. CTA: escribir por
+  **WhatsApp a Jorge** con un mensaje predefinido (ver §5).
+- **1 actividad — 60 €/mes.**
+- **2 actividades — 80 €/mes.**
+- **Preparación física ("físico")** — disponible en todas las franjas con clase,
+  **+20 €/mes**. **[VERIFICAR interpretación exacta]**
+- **Clases privadas — 20 €/clase.** → **NO publicar en la web** (decisión del
+  dueño). Se mantiene aquí solo como referencia interna.
 
 ---
 
@@ -174,9 +187,10 @@ Referencia de lo que ya funciona y base para la arquitectura de la nueva web:
 ## 7. Datos que faltan por recopilar
 
 - [ ] **Handles exactos** de Instagram y TikTok de G-Team BJJ.
-- [ ] **Ortografía exacta** de "Alexandre Serramín" (profesor de Checkmat Madrid).
-- [ ] **Precios / cuotas / bonos** y matrícula (o decidir mostrar "consultar").
-- [ ] **Clase de prueba gratuita / promoción** de bienvenida (¿sí/no?).
+- [x] ~~Ortografía del profesor de Checkmat Madrid~~ → **Alexandre Minduin**.
+- [x] ~~Precios~~ → 60 €/1 act., 80 €/2 act., físico +20 € (ver §3.bis).
+- [x] ~~Clase de prueba~~ → **gratis**, con CTA por WhatsApp.
+- [ ] **Confirmar** interpretación del "físico" (+20 €/mes).
 - [ ] **Detalle de yoga**: horarios, profesor(es), qué actividades están activas.
 - [ ] **Logo(s)** en calidad (SVG/PNG) de Spanda Dōjō y de G-Team.
 - [ ] **Fotos y vídeos** propios (para `astro:assets` y vídeo autoalojado).

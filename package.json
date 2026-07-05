@@ -8,6 +8,8 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "make-preview": "node scripts/make-preview.mjs",
+    "build:preview": "astro build && node scripts/make-preview.mjs",
     "astro": "astro"
   },
   "dependencies": {

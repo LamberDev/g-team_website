@@ -1,5 +1,7 @@
 # build output
 dist/
+# preview generado (Artifact) a partir del build
+preview/
 # generated types & cache
 .astro/
 # dependencies

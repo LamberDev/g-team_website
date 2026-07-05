@@ -24,14 +24,20 @@ export const SITE = {
   /** Datos de contacto y ubicación (ver docs/negocio.md). */
   contact: {
     phone: '+34620480891',
-    whatsapp: '+34620480891',
+    /** Número en formato internacional sin '+' para enlaces wa.me. */
+    whatsappNumber: '34620480891',
     email: 'spandadojo@gmail.com',
     streetAddress: 'C. de Palazuelos, 22',
     postalCode: '28031',
     addressLocality: 'Madrid',
     addressRegion: 'Villa de Vallecas',
     addressCountry: 'ES',
+    metro: 'Congosto',
+    mapsUrl: 'https://maps.google.com/?q=C.+de+Palazuelos+22,+28031+Madrid',
   },
+  /** Mensaje predefinido para el CTA de clase de prueba por WhatsApp. */
+  trialMessage:
+    'Hola Jorge 👋, me gustaría reservar una clase de prueba gratis en Spanda Dōjō.',
   /** Perfiles sociales (para JSON-LD sameAs). */
   social: {
     twitter: '',
