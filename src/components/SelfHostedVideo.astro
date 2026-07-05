@@ -1,0 +1,52 @@
+---
+/**
+ * SelfHostedVideo — vídeo autoalojado en la propia web.
+ *
+ * Usa <video> nativo con poster y `preload="none"` para no descargar el
+ * vídeo hasta que el usuario lo reproduce. Admite varias fuentes (p.ej.
+ * WebM + MP4) para máxima compatibilidad y compresión.
+ */
+interface Source {
+  src: string;
+  /** Tipo MIME, p.ej. 'video/webm' o 'video/mp4'. */
+  type: string;
+}
+
+interface Props {
+  /** Lista de fuentes ordenadas por preferencia (webm antes que mp4). */
+  sources: Source[];
+  /** Imagen de portada mientras el vídeo no se reproduce. */
+  poster: string;
+  /** Texto accesible / descripción del vídeo. */
+  label: string;
+  loop?: boolean;
+  muted?: boolean;
+}
+
+const { sources, poster, label, loop = false, muted = false } = Astro.props;
+---
+
+<video
+  class="self-video"
+  controls
+  preload="none"
+  poster={poster}
+  playsinline
+  loop={loop}
+  muted={muted}
+  aria-label={label}
+>
+  {sources.map((s) => <source src={s.src} type={s.type} />)}
+  <p>Tu navegador no soporta vídeo HTML5. Puedes <a href={sources[0]?.src}>descargar el vídeo</a>.</p>
+</video>
+
+<style>
+  .self-video {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 12px;
+    background: #000;
+    aspect-ratio: 16 / 9;
+  }
+</style>

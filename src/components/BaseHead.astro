@@ -1,0 +1,88 @@
+---
+/**
+ * BaseHead — todo el <head> orientado a SEO.
+ * Metadatos, canonical, Open Graph, Twitter Cards y JSON-LD.
+ */
+import { SITE } from '../consts.ts';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Ruta o URL de la imagen social. Se resuelve contra `site`. */
+  image?: string;
+  /** 'website' | 'article' | ... para Open Graph. */
+  type?: string;
+  /** Si true, se pide a los buscadores no indexar la página. */
+  noindex?: boolean;
+  /** JSON-LD adicional (objeto o array de objetos Schema.org). */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description = SITE.description,
+  image = SITE.defaultOgImage,
+  type = 'website',
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+
+const pageTitle = title ? `${title} · ${SITE.name}` : SITE.title;
+
+// URL canónica de esta página (sin query ni hash).
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? SITE.url);
+const socialImage = new URL(image, Astro.site ?? SITE.url);
+
+// JSON-LD por defecto de la organización (siempre presente).
+const orgJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE.name,
+  url: SITE.url,
+  description: SITE.description,
+  logo: new URL('/logo.png', SITE.url).toString(),
+  sameAs: Object.values(SITE.social).filter(Boolean),
+};
+
+const jsonLdBlocks = [orgJsonLd, ...(jsonLd ? [jsonLd].flat() : [])];
+---
+
+<!-- Charset y viewport -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="generator" content={Astro.generator} />
+
+<!-- Primary meta -->
+<title>{pageTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalURL} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+
+<!-- Open Graph -->
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:locale" content={SITE.locale} />
+<meta property="og:title" content={pageTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalURL} />
+<meta property="og:image" content={socialImage} />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={pageTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={socialImage} />
+{SITE.social.twitter && <meta name="twitter:site" content={SITE.social.twitter} />}
+
+<!-- Icons -->
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+<!-- Sitemap -->
+<link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+
+<!-- Datos estructurados (JSON-LD) -->
+{
+  jsonLdBlocks.map((block) => (
+    <script type="application/ld+json" set:html={JSON.stringify(block)} />
+  ))
+}

@@ -17,9 +17,42 @@ Sitio web de captación de clientes para **G-Team**, orientado a **SEO**,
 
 - **[Astro](https://astro.build)** — SSG por defecto, cero JS salvo lo
   imprescindible (islands), optimización de imágenes y sitemap nativos.
+- **[@astrojs/sitemap](https://docs.astro.build/en/guides/integrations-guide/sitemap/)** — genera `sitemap-index.xml`.
+- **[sharp](https://sharp.pixelplumbing.com/)** — optimización de imágenes (`astro:assets`).
 
-> El scaffold de Astro aún no está creado. Ver `CLAUDE.md` para el estado y los
-> próximos pasos.
+## Desarrollo
+
+```bash
+npm install      # instala dependencias
+npm run dev      # servidor de desarrollo (http://localhost:4321)
+npm run build    # build de producción → dist/
+npm run preview  # previsualiza el build
+```
+
+## Estructura
+
+```
+public/
+  robots.txt        # con referencia al sitemap
+  favicon.svg
+src/
+  consts.ts         # config central del sitio (SEO, marca, social)
+  layouts/
+    BaseLayout.astro
+  components/
+    BaseHead.astro         # <head> SEO: meta, canonical, OG, Twitter, JSON-LD
+    Header.astro / Footer.astro
+    YouTubeLite.astro      # facade de YouTube (carga diferida al hacer play)
+    SelfHostedVideo.astro  # <video> autoalojado, preload="none"
+  pages/
+    index.astro
+  styles/
+    global.css
+astro.config.mjs   # site URL, sitemap, compressHTML, prefetch
+```
+
+> **Importante:** antes de publicar, cambia los placeholders en `src/consts.ts`
+> (dominio, redes, etc.), en `public/robots.txt` y en `astro.config.mjs`.
 
 ## Configuración de IA (cloud / Claude Code)
 

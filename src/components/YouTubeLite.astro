@@ -1,0 +1,108 @@
+---
+/**
+ * YouTubeLite — "facade" de YouTube optimizada para performance/SEO.
+ *
+ * No carga el iframe (ni el ~1MB de JS de YouTube) hasta que el usuario
+ * interactúa. Hasta entonces solo muestra la miniatura y un botón de play,
+ * evitando penalizar LCP/INP y el bloqueo del hilo principal.
+ */
+interface Props {
+  /** ID del vídeo de YouTube (la parte después de `v=`). */
+  id: string;
+  /** Título accesible del vídeo. */
+  title: string;
+}
+
+const { id, title } = Astro.props;
+// Miniatura servida por i.ytimg.com (sin coste de JS).
+const poster = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const embed = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+---
+
+<div class="yt-lite" data-embed={embed}>
+  <button type="button" class="yt-lite__btn" aria-label={`Reproducir: ${title}`}>
+    <img
+      class="yt-lite__poster"
+      src={poster}
+      alt={title}
+      loading="lazy"
+      width="480"
+      height="270"
+    />
+    <span class="yt-lite__play" aria-hidden="true"></span>
+  </button>
+</div>
+
+<style>
+  .yt-lite {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .yt-lite__btn {
+    all: unset;
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+    position: relative;
+  }
+  .yt-lite__poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .yt-lite__play {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 68px;
+    height: 48px;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 12px;
+  }
+  .yt-lite__play::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 11px 0 11px 19px;
+    border-color: transparent transparent transparent #fff;
+  }
+  .yt-lite iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+</style>
+
+<script>
+  // Sustituye la facade por el iframe real solo al hacer clic.
+  document.querySelectorAll('.yt-lite').forEach((el) => {
+    el.addEventListener(
+      'click',
+      () => {
+        const embed = el.getAttribute('data-embed');
+        if (!embed) return;
+        const iframe = document.createElement('iframe');
+        iframe.setAttribute('src', embed);
+        iframe.setAttribute('title', 'YouTube');
+        iframe.setAttribute(
+          'allow',
+          'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture',
+        );
+        iframe.setAttribute('allowfullscreen', '');
+        el.replaceChildren(iframe);
+      },
+      { once: true },
+    );
+  });
+</script>
