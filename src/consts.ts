@@ -11,7 +11,7 @@ export const SITE = {
   /** Nombre de la marca / organización. */
   name: 'Spanda Dōjō',
   /** Título por defecto de las páginas. */
-  title: 'Spanda Dōjō — Jiu-Jitsu Brasileño y Yoga en Villa de Vallecas, Madrid',
+  title: 'Spanda Dōjō | Jiu-Jitsu Brasileño y Yoga en Villa de Vallecas, Madrid',
   /** Descripción por defecto (meta description / OG). ~150-160 caracteres. */
   description:
     'Centro de desarrollo personal en Villa de Vallecas: Jiu-Jitsu Brasileño (G-Team) y Yoga para niños, adultos y mayores. Cuerpo, mente y consciencia.',

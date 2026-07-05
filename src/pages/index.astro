@@ -6,45 +6,45 @@ const { contact } = SITE;
 const waUrl = `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(SITE.trialMessage)}`;
 const telUrl = `tel:${contact.phone}`;
 const mailUrl = `mailto:${contact.email}`;
+const TRIAL = 'Clase de prueba gratis';
 
-// --- Disciplinas del tatami (equipo G-Team) ---
 const disciplinas = [
   {
-    tag: 'Con kimono',
+    tag: 'La base',
     title: 'Jiu-Jitsu Brasileño (Gi)',
-    desc: 'La base del arte suave: control, palancas y estrangulaciones para todos los niveles, desde iniciación hasta competición.',
+    desc: 'El arte suave con kimono: control, palancas y estrangulaciones. Iniciación, técnica y competición para todos los niveles.',
+    feature: true,
   },
   {
     tag: 'Sin kimono',
     title: 'No-Gi',
-    desc: 'Grappling sin kimono, más dinámico y aplicado, ideal para complementar tu Jiu-Jitsu y para MMA.',
+    desc: 'Grappling más dinámico y aplicado. Complementa tu Jiu-Jitsu y prepara para el MMA.',
   },
   {
-    tag: 'Artes marciales mixtas',
+    tag: 'Combate completo',
     title: 'MMA',
-    desc: 'Trabajo integral de pie y suelo para quienes buscan el combate completo con una base técnica sólida.',
+    desc: 'Trabajo de pie y suelo sobre una base técnica sólida, con seguridad y progresión.',
   },
   {
     tag: 'Desde 5 años',
     title: 'BJJ Kids',
-    desc: 'Jiu-Jitsu infantil que enseña respeto, perseverancia, empatía y autoconfianza… sin dejar de divertirse.',
+    desc: 'Respeto, perseverancia y autoconfianza sobre el tatami. Técnica y valores, sin dejar de divertirse.',
   },
   {
     tag: 'Entrenamiento libre',
     title: 'Open Mat',
-    desc: 'Sesiones abiertas para rodar libremente, practicar lo aprendido y compartir tatami con todo el equipo.',
+    desc: 'Sesiones abiertas para rodar, practicar lo aprendido y compartir tatami con todo el equipo.',
   },
 ];
 
-// --- Horario del tatami ---
 const dias = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes'];
 const horario = [
-  { time: '09:30–11:00', cells: ['mma', '', 'mma', '', ''] },
-  { time: '10:00–11:30', cells: ['priv', 'bjj', 'priv', 'bjj', 'priv'] },
-  { time: '11:30–13:00', cells: ['bjj', 'priv', 'bjj', 'priv', 'bjj'] },
-  { time: '17:30–18:30', cells: ['kids', '', 'kids', '', 'kids'] },
-  { time: '19:00–20:30', cells: ['nogi', 'bjj', 'nogi', 'bjj', 'open'] },
-  { time: '20:30–22:00', cells: ['bjj', 'mma', 'bjj', 'mma', ''] },
+  { time: '09:30 · 11:00', cells: ['mma', '', 'mma', '', ''] },
+  { time: '10:00 · 11:30', cells: ['priv', 'bjj', 'priv', 'bjj', 'priv'] },
+  { time: '11:30 · 13:00', cells: ['bjj', 'priv', 'bjj', 'priv', 'bjj'] },
+  { time: '17:30 · 18:30', cells: ['kids', '', 'kids', '', 'kids'] },
+  { time: '19:00 · 20:30', cells: ['nogi', 'bjj', 'nogi', 'bjj', 'open'] },
+  { time: '20:30 · 22:00', cells: ['bjj', 'mma', 'bjj', 'mma', ''] },
 ];
 const clase = {
   bjj: { label: 'BJJ', cls: 'cls--bjj' },
@@ -55,13 +55,12 @@ const clase = {
   open: { label: 'Open Mat', cls: 'cls--open' },
 };
 
-// --- Precios ---
 const precios = [
   {
     name: '1 actividad',
     amount: '60',
     per: '€/mes',
-    desc: 'Acceso a una disciplina (Jiu-Jitsu, No-Gi o MMA) en todas sus franjas.',
+    desc: 'Una disciplina (Jiu-Jitsu, No-Gi o MMA) en todas sus franjas de la semana.',
     featured: false,
   },
   {
@@ -73,7 +72,6 @@ const precios = [
   },
 ];
 
-// --- Datos estructurados: negocio local + valoración ---
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SportsActivityLocation',
@@ -102,58 +100,70 @@ const jsonLd = {
 <BaseLayout jsonLd={jsonLd}>
   <!-- HERO -->
   <section class="hero">
-    <div class="container">
-      <span class="rating-chip">
-        <span class="stars">★★★★★</span> 5,0 · 36 reseñas en Google
-      </span>
-      <h1>Jiu-Jitsu Brasileño y artes marciales en Villa de Vallecas</h1>
-      <p class="lead">
-        Spanda Dōjō es el hogar del equipo <strong>G-Team</strong>: Jiu-Jitsu,
-        No-Gi, MMA y clases infantiles para todos los niveles, desde tu primera
-        clase hasta la competición.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn--wa" href={waUrl} target="_blank" rel="noopener">
-          Reserva tu clase de prueba gratis
-        </a>
-        <a class="btn btn--ghost" href="#horario">Ver horario</a>
+    <div class="container hero-grid">
+      <div>
+        <h1>Jiu-Jitsu Brasileño y artes marciales en <em>Vallecas</em></h1>
+        <p class="lead">
+          En Spanda Dōjō entrenas con G-Team: del primer día al nivel de
+          competición, para niños y adultos.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href={waUrl} target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26C2.16 6.44 6.6 2 12.05 2c2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.89-9.88 9.89m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42Z"/></svg>
+            {TRIAL}
+          </a>
+          <a class="btn btn--ghost" href="#horario">Ver horario</a>
+        </div>
       </div>
+      <aside class="hero-card">
+        <div class="rating">
+          <span class="stars" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01z"/></svg>
+          </span>
+          <span>5,0 en Google</span>
+        </div>
+        <p>36 reseñas de familias y practicantes del barrio.</p>
+        <a class="btn btn--primary" href={waUrl} target="_blank" rel="noopener">{TRIAL}</a>
+        <p class="lineage">G-Team, filial de Checkmat Madrid. Metro Congosto.</p>
+      </aside>
     </div>
   </section>
 
   <!-- DISCIPLINAS -->
   <section id="disciplinas">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head reveal">
         <span class="eyebrow">El tatami</span>
-        <h2>Disciplinas</h2>
-        <p>
-          Entrena con G-Team, filial de Checkmat Madrid. Un solo tatami, todas
-          las formas del arte suave y las artes marciales.
-        </p>
+        <h2>Un tatami, todas las formas del arte marcial</h2>
+        <p>Entrena con G-Team, filial de Checkmat Madrid, en Villa de Vallecas.</p>
       </div>
-      <div class="grid">
+      <div class="disciplinas">
         {disciplinas.map((d) => (
-          <article class="card">
+          <article class="card reveal">
             <span class="tag">{d.tag}</span>
             <h3>{d.title}</h3>
             <p>{d.desc}</p>
           </article>
         ))}
       </div>
+      <p class="pricing-note">
+        ¿No sabes por dónde empezar? <a href={waUrl} target="_blank" rel="noopener">{TRIAL}</a> y te asesoramos.
+      </p>
     </div>
   </section>
 
   <!-- HORARIO -->
   <section id="horario" class="on-ink">
     <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Cada semana</span>
+      <div class="section-head reveal">
         <h2>Horario del tatami</h2>
-        <p>De lunes a viernes, con Open Mat los sábados. Elige la franja que
-          mejor te venga.</p>
+        <p>De lunes a viernes, con Open Mat los sábados. Elige tu franja.</p>
       </div>
-      <div class="table-scroll">
+      <div class="table-scroll reveal">
         <table class="schedule">
           <thead>
             <tr>
@@ -169,89 +179,86 @@ const jsonLd = {
                   c ? (
                     <td><span class={`cls ${clase[c].cls}`}>{clase[c].label}</span></td>
                   ) : (
-                    <td aria-hidden="true">·</td>
+                    <td class="schedule-empty" aria-hidden="true">·</td>
                   )
                 )}
               </tr>
             ))}
             <tr>
-              <td>Sábado 11:00</td>
+              <td>Sábado · 11:00</td>
               <td colspan="5"><span class="cls cls--open">Open Mat</span></td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p class="schedule-note">
-        Los horarios pueden variar durante el curso y se incorporan nuevas
-        actividades. ¿Dudas? <a href={waUrl} target="_blank" rel="noopener">Escríbenos
-        por WhatsApp</a> sin compromiso.
-      </p>
+      <p class="schedule-note">Los horarios pueden variar durante el curso y se incorporan nuevas actividades.</p>
+      <div class="hero-actions" style="margin-top:1.5rem;">
+        <a class="btn btn--primary" href={waUrl} target="_blank" rel="noopener">{TRIAL}</a>
+      </div>
     </div>
   </section>
 
   <!-- PRECIOS -->
   <section id="precios">
     <div class="container">
-      <div class="section-head">
+      <div class="trial-banner reveal">
+        <div>
+          <h3>Tu primera clase es gratis</h3>
+          <p>Ven, conoce el tatami y prueba sin compromiso antes de decidir.</p>
+        </div>
+        <a class="btn btn--primary" href={waUrl} target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26C2.16 6.44 6.6 2 12.05 2c2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.89-9.88 9.89m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42Z"/></svg>
+          {TRIAL}
+        </a>
+      </div>
+      <div class="section-head reveal">
         <span class="eyebrow">Sin permanencia</span>
-        <h2>Precios</h2>
-        <p>Empieza con una clase de prueba gratuita. Sin compromiso.</p>
+        <h2>Cuotas claras</h2>
       </div>
       <div class="pricing">
-        <article class="price-card is-featured">
-          <span class="badge-free">Gratis</span>
-          <h3>Clase de prueba</h3>
-          <div class="amount">0<span> €</span></div>
-          <p>Ven, conoce el tatami y prueba una clase antes de decidir.</p>
-          <a class="btn btn--wa" href={waUrl} target="_blank" rel="noopener">
-            Reservar por WhatsApp
-          </a>
-        </article>
         {precios.map((p) => (
-          <article class={`price-card${p.featured ? ' is-featured' : ''}`}>
+          <article class={`price-card reveal${p.featured ? ' is-featured' : ''}`}>
             <h3>{p.name}</h3>
             <div class="amount">{p.amount}<span> {p.per}</span></div>
             <p>{p.desc}</p>
-            <a class="btn" href={waUrl} target="_blank" rel="noopener">Apúntate</a>
+            <a class="btn btn--primary" href={waUrl} target="_blank" rel="noopener">Apúntate</a>
           </article>
         ))}
       </div>
-      <p class="schedule-note">
-        Añade preparación física en las franjas con clase por 20&nbsp;€/mes.
-      </p>
+      <p class="pricing-note">Añade preparación física en las franjas con clase por 20&nbsp;€/mes.</p>
     </div>
   </section>
 
   <!-- EQUIPO / LINAJE -->
   <section id="equipo" class="on-ink">
-    <div class="container feature">
-      <div>
+    <div class="container team-grid">
+      <div class="reveal">
         <span class="eyebrow">El equipo</span>
         <h2>G-Team, Jiu-Jitsu con linaje</h2>
         <p class="muted">
-          G-Team es filial de <strong>Checkmat Madrid</strong>, del profesor
-          <strong>Alexandre Minduin</strong> —uno de los entrenadores de
-          Jiu-Jitsu más veteranos y respetados de España, alumno del gran
-          <strong>Fabrício Werdum</strong>. Un grupo de competición con medallas
-          a nivel nacional y europeo, y filiales propias en Galicia, Leganés y
-          Segovia.
+          G-Team es filial de Checkmat Madrid, del profesor Alexandre Minduin,
+          uno de los entrenadores más veteranos y respetados de España y alumno
+          del gran Fabrício Werdum. Un grupo de competición con medallas
+          nacionales y europeas, y filiales propias en Galicia, Leganés y Segovia.
         </p>
-        <ul>
-          <li><strong>Jorge "Coala"</strong> — profesor principal. Cinturón
-            negro 2.º grado, 16 años de experiencia y competidor dentro y fuera
-            de España.</li>
-          <li>Ambiente cercano para todos los niveles, del principiante al
-            competidor.</li>
-          <li>Valores del arte marcial dentro y fuera del tatami.</li>
+        <ul class="team-facts">
+          <li><strong>Jorge "Coala"</strong>, profesor principal. Cinturón negro 2.º grado, 16 años de experiencia y competidor dentro y fuera de España.</li>
+          <li>Ambiente cercano para todos los niveles, del principiante al competidor.</li>
+          <li>Los valores del arte marcial, dentro y fuera del tatami.</li>
         </ul>
+        <div class="team-cta">
+          <a class="btn btn--primary" href={waUrl} target="_blank" rel="noopener">{TRIAL}</a>
+        </div>
       </div>
-      <div class="card" style="background: rgba(255,255,255,0.04); border-color: rgba(255,255,255,0.12);">
-        <span class="tag">Empieza hoy</span>
-        <h3 style="color: var(--color-on-ink);">Tu primera clase es gratis</h3>
-        <p class="muted">Sin experiencia previa. Te prestamos lo necesario para
-          probar. Solo trae ganas.</p>
-        <a class="btn btn--wa" href={waUrl} target="_blank" rel="noopener"
-          style="margin-top: 1rem;">Hablar con Jorge</a>
+      <div class="reveal">
+        <blockquote class="pullquote">
+          "Aquí no solo aprendes a luchar. Aprendes a caer, a levantarte y a
+          respetar a quien tienes enfrente."
+          <cite>Filosofía Spanda Dōjō</cite>
+        </blockquote>
+        <div class="photo-slot" style="margin-top:1.5rem;">
+          [ Foto real del equipo / tatami pendiente de aportar ]
+        </div>
       </div>
     </div>
   </section>
@@ -259,38 +266,47 @@ const jsonLd = {
   <!-- CONTACTO -->
   <section id="contacto">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head reveal">
         <span class="eyebrow">Te esperamos</span>
-        <h2>Contacto y ubicación</h2>
+        <h2>Ven a conocernos</h2>
         <p>En pleno Villa de Vallecas, junto al Metro Congosto.</p>
       </div>
       <div class="contact-grid">
-        <div class="contact-item">
-          <span class="label">Dirección</span>
-          <a href={contact.mapsUrl} target="_blank" rel="noopener">
-            {contact.streetAddress}, {contact.postalCode} {contact.addressLocality}
-          </a>
-          <span>Metro {contact.metro}</span>
+        <div class="reveal">
+          <div class="contact-list">
+            <div class="contact-item">
+              <span class="label">Dirección</span>
+              <a href={contact.mapsUrl} target="_blank" rel="noopener">{contact.streetAddress}, {contact.postalCode} {contact.addressLocality}</a>
+            </div>
+            <div class="contact-item">
+              <span class="label">Metro</span>
+              <span>{contact.metro}</span>
+            </div>
+            <div class="contact-item">
+              <span class="label">Teléfono</span>
+              <a href={telUrl}>{contact.phone}</a>
+            </div>
+            <div class="contact-item">
+              <span class="label">Email</span>
+              <a href={mailUrl}>{contact.email}</a>
+            </div>
+          </div>
+          <div class="photo-slot" style="margin-top:1.5rem;">
+            [ Mapa / foto de la fachada pendiente de aportar ]
+          </div>
         </div>
-        <div class="contact-item">
-          <span class="label">WhatsApp</span>
-          <a href={waUrl} target="_blank" rel="noopener">Escríbenos ahora</a>
-        </div>
-        <div class="contact-item">
-          <span class="label">Teléfono</span>
-          <a href={telUrl}>{contact.phone}</a>
-        </div>
-        <div class="contact-item">
-          <span class="label">Email</span>
-          <a href={mailUrl}>{contact.email}</a>
-        </div>
+        <aside class="contact-cta reveal">
+          <h3>Reserva tu sitio</h3>
+          <p>Escríbele a Jorge por WhatsApp y te cuenta todo. Respondemos rápido.</p>
+          <a class="btn btn--primary" href={waUrl} target="_blank" rel="noopener">{TRIAL}</a>
+        </aside>
       </div>
     </div>
   </section>
 
   <!-- WhatsApp flotante -->
-  <a class="wa-float" href={waUrl} target="_blank" rel="noopener"
-    aria-label="Reservar clase de prueba por WhatsApp">
-    <span>💬</span> Clase de prueba
+  <a class="wa-float" href={waUrl} target="_blank" rel="noopener" aria-label="Reservar clase de prueba por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26C2.16 6.44 6.6 2 12.05 2c2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.89-9.88 9.89m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.17-3.48-8.42Z"/></svg>
+    {TRIAL}
   </a>
 </BaseLayout>
