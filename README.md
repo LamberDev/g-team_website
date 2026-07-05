@@ -54,6 +54,12 @@ astro.config.mjs   # site URL, sitemap, compressHTML, prefetch
 > **Importante:** antes de publicar, cambia los placeholders en `src/consts.ts`
 > (dominio, redes, etc.), en `public/robots.txt` y en `astro.config.mjs`.
 
+## Documentación de negocio
+
+En [`docs/`](./docs/) está la información del negocio extraída de la web actual
+(marca, disciplinas, contacto, SEO a preservar y decisiones abiertas). Empieza
+por [`docs/README.md`](./docs/README.md).
+
 ## Configuración de IA (cloud / Claude Code)
 
 Este repositorio incluye la capa de orquestación **SDD (Spec-Driven
