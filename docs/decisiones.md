@@ -5,7 +5,12 @@ confirmación del dueño antes de avanzar.
 
 ---
 
-## D-001 — ¿Una web o dos? (Jiu-Jitsu / G-Team vs Yoga) — **ABIERTA**
+## D-001 — ¿Una web o dos? (Jiu-Jitsu / G-Team vs Yoga) — **✅ DECIDIDA: Opción A (una web)**
+
+> **Decisión (2026-07):** una sola web **Spanda Dōjō** con secciones para
+> Jiu-Jitsu (G-Team) y Yoga. Estructura prevista: `/jiu-jitsu`, `/jiu-jitsu/infantil`,
+> `/yoga`, `/yoga/kundalini`, `/yoga/mayores`, etc.
+
 
 El negocio tiene dos áreas con públicos y "lenguajes" distintos:
 
@@ -39,19 +44,16 @@ la identidad real del negocio y aprovecha el posicionamiento existente. Astro
 permite dar a cada sección su propia estética con componentes/estilos por área,
 así que no se pierde foco.
 
-> **Estado:** pendiente de decisión del dueño.
-
 ---
 
-## D-002 — Marca principal del sitio — **DEPENDE DE D-001**
+## D-002 — Marca principal del sitio — **✅ DECIDIDA (deriva de D-001)**
 
-Si se elige la Opción A, la marca paraguas es **Spanda Dōjō**, y **G-Team** es el
-equipo/afiliación de BJJ dentro de ella. El repositorio se llama
-`g-team_website`, pero el sitio público sería "Spanda Dōjō".
+La marca paraguas es **Spanda Dōjō**, y **G-Team** es el equipo/afiliación de BJJ
+dentro de ella. El repositorio se llama `g-team_website`, pero el sitio público
+es "Spanda Dōjō".
 
-- [ ] Confirmar naming público y logotipo(s).
-- [ ] Actualizar `src/consts.ts` (hoy contiene placeholders de una "agencia",
-      no del dojo).
+- [x] `src/consts.ts` actualizado con datos reales de Spanda Dōjō.
+- [ ] Confirmar naming público y logotipo(s) definitivos.
 
 ---
 
