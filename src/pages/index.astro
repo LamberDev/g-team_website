@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import YouTubeLite from '../components/YouTubeLite.astro';
+import { SITE } from '../consts.ts';
+
+const servicios = [
+  {
+    title: 'Estrategia',
+    desc: 'Definimos el plan que conecta tu negocio con los clientes adecuados.',
+  },
+  {
+    title: 'Desarrollo web',
+    desc: 'Webs rápidas y optimizadas para SEO que convierten visitas en clientes.',
+  },
+  {
+    title: 'Contenido y vídeo',
+    desc: 'Producimos contenido y vídeo que refuerza tu marca y tu posicionamiento.',
+  },
+];
+
+// JSON-LD específico de la home: WebSite.
+const websiteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: SITE.url,
+  description: SITE.description,
+  inLanguage: SITE.lang,
+};
+---
+
+<BaseLayout jsonLd={websiteJsonLd}>
+  <section class="hero">
+    <div class="container">
+      <h1>Soluciones a medida para hacer crecer tu negocio</h1>
+      <p>
+        En {SITE.name} combinamos estrategia, tecnología y contenido para
+        atraer más clientes y posicionar tu marca.
+      </p>
+      <a class="btn" href="#contacto">Habla con nosotros</a>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <div class="container">
+      <h2>Servicios</h2>
+      <div class="grid">
+        {
+          servicios.map((s) => (
+            <article class="card">
+              <h3>{s.title}</h3>
+              <p>{s.desc}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="video">
+    <div class="container">
+      <h2>Descubre cómo trabajamos</h2>
+      <p>Vídeo optimizado: solo se carga cuando pulsas play.</p>
+      {/* Reemplaza el ID por un vídeo real de G-Team. */}
+      <YouTubeLite id="dQw4w9WgXcQ" title="Presentación de G-Team" />
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="container">
+      <h2>Contacto</h2>
+      <p>
+        ¿Listo para empezar? Escríbenos y te respondemos en menos de 24&nbsp;horas.
+      </p>
+      <a class="btn" href="mailto:hola@g-team.example">Enviar un email</a>
+    </div>
+  </section>
+</BaseLayout>

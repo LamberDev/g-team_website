@@ -1,0 +1,23 @@
+---
+import { SITE } from '../consts.ts';
+
+const links = [
+  { href: '/', label: 'Inicio' },
+  { href: '/#servicios', label: 'Servicios' },
+  { href: '/#contacto', label: 'Contacto' },
+];
+---
+
+<header class="site-header">
+  <a class="skip-link" href="#content">Saltar al contenido</a>
+  <div class="container header-inner">
+    <a class="brand" href="/">{SITE.name}</a>
+    <nav aria-label="Principal">
+      <ul>
+        {links.map((l) => (
+          <li><a href={l.href}>{l.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>

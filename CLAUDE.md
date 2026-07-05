@@ -42,14 +42,27 @@ orden, son:
 
 ### Estado actual
 
-Esta rama (`claude/cloud-config-seo-setup-1cpiud`, "primeros pasos") establece
-la **configuración cloud**: instala las skills SDD y este orquestador. El
-**scaffold de Astro aún no está creado** — el siguiente paso recomendado es
-usar el propio flujo SDD para planificarlo e implementarlo:
+- **Config cloud** (mergeada en `main`): skills SDD + este orquestador.
+- **Scaffold de Astro** (rama `claude/astro-seo-scaffold`): proyecto Astro
+  inicializado y con build verde. Incluye:
+  - `astro.config.mjs` con `site`, `@astrojs/sitemap`, `compressHTML` y
+    `prefetch`.
+  - `src/consts.ts` — config central del sitio (SEO/marca/social).
+  - `src/components/BaseHead.astro` — `<head>` SEO completo (meta, canonical,
+    Open Graph, Twitter Cards, JSON-LD de Organización + por página).
+  - `src/components/YouTubeLite.astro` — facade de YouTube (carga el iframe
+    solo al pulsar play).
+  - `src/components/SelfHostedVideo.astro` — `<video>` autoalojado con
+    `preload="none"`.
+  - `public/robots.txt` (con sitemap) y `public/favicon.svg`.
+
+Próximos pasos sugeridos (vía SDD): páginas internas (servicios, casos,
+blog), `astro:assets` para imágenes reales, y —si se aborda— la pseudo-tienda
+con Shopify headless.
 
 ```
-/sdd-init          # inicializa contexto SDD, detecta stack, arranca persistencia
-/sdd-new astro-seo-scaffold   # explora + propone el scaffold inicial de Astro
+/sdd-init          # inicializa contexto SDD, detecta stack
+/sdd-new <cambio>  # explora + propone el siguiente cambio
 ```
 
 ---
