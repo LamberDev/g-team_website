@@ -75,6 +75,26 @@ sección de Yoga como estructura preparada pero pendiente de contenido.
 
 ---
 
+## D-006 — Rediseño de la web con skills de UI/UX — **EN CURSO**
+
+El diseño inicial de la home no convence. Se instalan dos skills de diseño (en
+`.claude/skills/`) para guiar un rediseño de mayor nivel, paso a paso:
+
+- **`ui-ux-pro-max`** ([nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill))
+  — motor de inteligencia de diseño (161 paletas, 57 pares de fuentes, 99 guías
+  UX, estilos y patrones). Incluye un buscador (`scripts/search.py`, solo
+  stdlib de Python) que recomienda sistema de diseño por tipo de producto.
+- **`taste-skill`** / `design-taste-frontend`
+  ([Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill)) — skill
+  "anti-slop" pensada para **landing pages**: infiere la dirección de diseño y
+  evita interfaces con pinta de plantilla.
+
+> Nota: `ui-ux-pro-max` sugiere fuentes vía Google Fonts (@import). En este
+> proyecto la prioridad es performance/SEO → las fuentes se **autoalojarán**
+> (no CDN), y en previews tipo Artifact se embeben como data-URI.
+
+---
+
 ## D-003 — Contenido de vídeo — **ABIERTA**
 
 El stack ya soporta vídeo autoalojado (`SelfHostedVideo.astro`) y YouTube diferido

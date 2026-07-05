@@ -19,3 +19,6 @@ pnpm-debug.log*
 .DS_Store
 .vscode/*
 !.vscode/extensions.json
+# python cache
+__pycache__/
+*.pyc
