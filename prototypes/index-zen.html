@@ -66,6 +66,7 @@
 
 
 :root{
+  color-scheme:light;
   --paper:#F4F3EF;
   --ink:#111110;
   --ink-2:#43423E;
@@ -82,11 +83,7 @@
   --s3:clamp(2.2rem,1.6rem + 2.6vw,3.6rem);
   --s4:clamp(3rem,1.9rem + 5vw,6.4rem);
 }
-@media (prefers-color-scheme:dark){
-  :root{--paper:#0C0C0B;--ink:#F1F0EA;--ink-2:#BBB9B2;--muted:#807E77;--line:#26251F;--line-2:#34332C}
-}
-:root[data-theme="dark"]{--paper:#0C0C0B;--ink:#F1F0EA;--ink-2:#BBB9B2;--muted:#807E77;--line:#26251F;--line-2:#34332C}
-:root[data-theme="light"]{--paper:#F4F3EF;--ink:#111110;--ink-2:#43423E;--muted:#8C8A83;--line:#DAD8D1;--line-2:#C7C4BC}
+/* Committed to a single light "paper" world (estética AOJ) — se ve igual en modo claro u oscuro del navegador */
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
