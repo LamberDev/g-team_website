@@ -68,10 +68,25 @@ incrustadas: entrenamiento y sparring de BJJ, grappling de pie, clase de grupo,
 kimonos G-Team ("Arte Suave"), foto de equipo bajo el cartel **Spandadōjō** y dos
 retratos de coach. Las versiones oscuras las usan a color; la Zen, en blanco y negro.
 
+## Horario y reserva por WhatsApp
+
+Las tres versiones incluyen la sección **Horario** (`#horario`) con la parrilla
+semanal real del *Horario Tatami* (MMA, BJJ, Privada, BJJ Kids, No-Gi, Open Mat y
+el Open Mat de los sábados), estilada según cada prototipo:
+
+- **Dark / Cinematic:** rejilla oscura con un punto de color por tipo de clase y
+  banda carmesí para el Open Mat del sábado.
+- **Zen:** parrilla monocroma de hairlines, sin color.
+
+Cada clase es un enlace a **WhatsApp** (`wa.me/34620480891`) con el mensaje ya
+redactado, rellenado con la disciplina, el día y la hora de la celda pulsada, y un
+hueco para que el usuario ponga su nombre antes de enviarlo — pensado para captar
+la clase de prueba gratuita.
+
 ## Pendiente de datos reales
-Precios de los planes, nombres/grados de los coaches, horarios y testimonios. El
-tercer coach (Striking) y las disciplinas Striking/Yoga usan tarjeta de diseño
-(sin foto específica disponible en el Drive).
+Precios de los planes, nombres/grados de los coaches y testimonios. El tercer coach
+(Striking) y las disciplinas Striking/Yoga usan tarjeta de diseño (sin foto
+específica disponible en el Drive).
 
 > Nota: no se usaron imágenes generadas por IA (no disponible en el entorno); la
 > fotografía es real, del propio dojo.
