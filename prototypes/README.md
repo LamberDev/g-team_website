@@ -55,9 +55,27 @@ mosaico "Dentro del Spandadojo" y tarjetas de coach. Las tipografías incluyen u
 **subset de Noto Serif JP** (10 glifos) para que los kanji decorativos rendericen
 en cualquier equipo.
 
+## `index-zen.html` — Zen (blanco y negro · estética AOJ)
+
+Tercera dirección, radicalmente distinta: **minimalismo monocromo** inspirado en
+el lenguaje visual de Art of Jiu-Jitsu (AOJ).
+
+- **Color:** sin acento. Solo tinta sobre papel — `#F4F3EF` / `#111110`. Mucho
+  espacio en blanco y hairlines finas. **Theme-aware** (claro/oscuro invertido).
+- **Tipografía:** *Zen Old Mincho* (serif, titulares + kanji 柔術) y
+  *Zen Kaku Gothic New* (sans, cuerpo), incrustadas (subset latino + kanji).
+- **Fotografía:** las mismas fotos del dojo convertidas a **blanco y negro de alto
+  contraste** (grayscale + autocontraste + nitidez) para primar el detalle.
+- **Estructura:** hero editorial, statement zen, disciplinas como lista tipográfica
+  con hairlines, planchas B/N a sangre, El Dojo, equipo y membresías minimalistas.
+- **Movimiento:** solo fades suaves al hacer scroll. Calma, sin ruido.
+
 ### Pendiente de datos reales
-Precios de los planes, nombres/grados de los coaches, horarios y testimonios. El
-tercer coach (Striking) y las disciplinas Striking/Yoga usan tarjeta de diseño
+Precios de los planes, nombres/grados de los coaches, horarios y testimonios. En v1/v2
+el tercer coach (Striking) y las disciplinas Striking/Yoga usan tarjeta de diseño
 (sin foto específica disponible en el Drive).
+
+> Nota: no se usaron imágenes generadas por IA (no disponible en el entorno); la
+> fotografía es real, del propio dojo, tratada en blanco y negro.
 
 > Generado como paso previo a la implementación en Astro (SEO + performance).
