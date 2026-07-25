@@ -24,4 +24,25 @@ cualquier hosting estático.
 ### Pendiente de rellenar con datos reales
 Precios de los planes, nombres/grados/fotos de los coaches, horarios y testimonios.
 
+## `index-v2.html` — Landing v2 (cinematográfica, con movimiento)
+
+Misma identidad y design system que la v1, pero **mucho más visual y animada**:
+
+- **Intro animada** (pincelada del kanji + wordmark) que se retira al cargar.
+- **Grano de película** en canvas y **glow ambiental** en el hero.
+- **Parallax** en kanji y capas, **contadores** que suben al entrar en viewport.
+- **Scroll horizontal fijado (pin)** para recorrer las disciplinas en desktop
+  (con fallback a stack vertical en móvil / `prefers-reduced-motion`).
+- **Marquee** de disciplinas, **barra de progreso** de scroll y reveals encadenados.
+- **Slots de imagen diseñados** (marcados "Foto · …") listos para colocar las
+  fotos reales de entrenamiento/competición (hero, disciplinas, mosaico, coaches).
+
+Todas las animaciones respetan `prefers-reduced-motion`.
+
+### Slots de imagen (dónde van las fotos reales)
+Hero, cada tarjeta de disciplina, los dos bloques `feature`, el mosaico "Dentro
+del Spandadojo" y las tarjetas de coach. Al añadir fotos reales (JPG/WebP
+optimizados) la pieza gana el punch fotográfico que el entorno no pudo descargar
+del Drive (los originales pesan 8–10 MB y la sesión los cortaba).
+
 > Generado como paso previo a la implementación en Astro (SEO + performance).
