@@ -325,6 +325,9 @@ a.sched-cell:focus-visible{outline:3px solid var(--blood-2);outline-offset:2px}
 .sched-sat b{font-family:"Anton",sans-serif;text-transform:uppercase;letter-spacing:.04em;font-size:1.15rem}
 .sched-sat span{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:.8rem}
 .sched-note{color:var(--muted);font-size:.84rem;margin-top:22px;max-width:62ch}
+.sched-legend{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:22px;align-items:center}
+.leg-item{display:inline-flex;align-items:center;gap:9px;font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:.68rem;color:var(--muted)}
+.leg-dot{width:9px;height:9px;border-radius:50%;background:var(--dot,var(--blood));flex:none}
 @media (max-width:640px){.sched{grid-template-columns:74px repeat(5,minmax(82px,1fr))}}
 </style>
 
@@ -564,6 +567,14 @@ a.sched-cell:focus-visible{outline:3px solid var(--blood-2);outline-offset:2px}
         <a class="sched-cell t-mma" href="https://wa.me/34620480891?text=Hola%20Jorge%20%F0%9F%91%8B%20Soy%20_____.%20Me%20gustar%C3%ADa%20ir%20a%20la%20clase%20de%20MMA%20del%20jueves%20a%20las%2020%3A30%20como%20clase%20de%20prueba%20gratuita.%20%C2%BFMe%20guard%C3%A1is%20sitio%3F" target="_blank" rel="noopener" aria-label="Reservar MMA del jueves a las 20:30 por WhatsApp"><b>MMA</b></a>
         <span class="sched-cell is-empty" aria-hidden="true"></span>
       </div>
+    </div>
+    <div class="sched-legend" aria-label="Leyenda de disciplinas">
+      <span class="leg-item t-bjj"><span class="leg-dot"></span>BJJ · Jiu-Jitsu</span>
+      <span class="leg-item t-nogi"><span class="leg-dot"></span>No-Gi</span>
+      <span class="leg-item t-mma"><span class="leg-dot"></span>MMA</span>
+      <span class="leg-item t-kids"><span class="leg-dot"></span>BJJ Kids</span>
+      <span class="leg-item t-privada"><span class="leg-dot"></span>Privada</span>
+      <span class="leg-item t-open"><span class="leg-dot"></span>Open Mat</span>
     </div>
     <a class="sched-sat t-open" href="https://wa.me/34620480891?text=Hola%20Jorge%20%F0%9F%91%8B%20Soy%20_____.%20Me%20gustar%C3%ADa%20ir%20al%20Open%20Mat%20del%20s%C3%A1bado%20a%20las%2011%3A00%20como%20clase%20de%20prueba%20gratuita.%20%C2%BFMe%20guard%C3%A1is%20sitio%3F" target="_blank" rel="noopener"><b>Sábados · 11:00</b><span>Open Mat</span></a>
     <p class="sched-note">Los horarios pueden variar durante el curso. Posibilidad de nuevas actividades en tatami. ¡Infórmate sin compromiso!</p>
