@@ -39,10 +39,25 @@ Misma identidad y design system que la v1, pero **mucho más visual y animada**:
 
 Todas las animaciones respetan `prefers-reduced-motion`.
 
-### Slots de imagen (dónde van las fotos reales)
-Hero, cada tarjeta de disciplina, los dos bloques `feature`, el mosaico "Dentro
-del Spandadojo" y las tarjetas de coach. Al añadir fotos reales (JPG/WebP
-optimizados) la pieza gana el punch fotográfico que el entorno no pudo descargar
-del Drive (los originales pesan 8–10 MB y la sesión los cortaba).
+## Fotografía (incluida)
+
+Ambas versiones llevan **fotos reales del dojo** extraídas del Drive, optimizadas
+(JPEG ~1500 px, 90–200 KB) e incrustadas como data URI:
+
+- Entrenamiento y sparring de Jiu-Jitsu Brasileño.
+- Grappling de pie y clase de grupo en el tatami.
+- Kimonos G-Team ("Arte Suave").
+- Foto de equipo bajo el cartel **Spandadōjō**.
+- Dos retratos de coach (gi negro / gi blanco).
+
+Colocación: hero, tarjetas de disciplina (BJJ/MMA/Grappling), bloques `feature`,
+mosaico "Dentro del Spandadojo" y tarjetas de coach. Las tipografías incluyen un
+**subset de Noto Serif JP** (10 glifos) para que los kanji decorativos rendericen
+en cualquier equipo.
+
+### Pendiente de datos reales
+Precios de los planes, nombres/grados de los coaches, horarios y testimonios. El
+tercer coach (Striking) y las disciplinas Striking/Yoga usan tarjeta de diseño
+(sin foto específica disponible en el Drive).
 
 > Generado como paso previo a la implementación en Astro (SEO + performance).
