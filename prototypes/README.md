@@ -63,16 +63,19 @@ el lenguaje visual de Art of Jiu-Jitsu (AOJ).
 
 ## Fotografía
 
-Las tres llevan **fotos reales del dojo** extraídas del Drive, optimizadas e
-incrustadas: entrenamiento y sparring de BJJ, grappling de pie, clase de grupo,
-kimonos G-Team ("Arte Suave"), foto de equipo bajo el cartel **Spandadōjō** y dos
-retratos de coach. Las versiones oscuras las usan a color; la Zen, en blanco y negro.
+Las tres llevan **fotos reales del dojo** optimizadas e incrustadas. El hero y las
+piezas principales usan fotografía **DSLR de alta resolución** (`src/assets/jiu-jitsu`):
+espalda de kimono G-Team (hero), trabajo de suelo, kimono "Arte Suave", clase
+completa, más la foto de equipo bajo el cartel **Spandadōjō** y dos retratos de
+coach. Las versiones oscuras las usan a color; la Zen, en blanco y negro.
 
 ## Horario y reserva por WhatsApp
 
 Las tres versiones incluyen la sección **Horario** (`#horario`) con la parrilla
-semanal real del *Horario Tatami* (MMA, BJJ, Privada, BJJ Kids, No-Gi, Open Mat y
-el Open Mat de los sábados), estilada según cada prototipo:
+semanal real del *Horario Tatami*. Solo se listan los servicios reales —
+**MMA, BJJ (Jiu-Jitsu), BJJ Kids, No-Gi** y **Open Mat** (más el Open Mat de los
+sábados)—; las clases privadas no se muestran por no ser un servicio abierto.
+Estilada según cada prototipo:
 
 - **Dark / Cinematic:** rejilla oscura con un punto de color por tipo de clase y
   banda carmesí para el Open Mat del sábado.
