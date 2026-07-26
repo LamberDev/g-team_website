@@ -86,12 +86,25 @@ redactado, rellenado con la disciplina, el día y la hora de la celda pulsada, y
 hueco para que el usuario ponga su nombre antes de enviarlo — pensado para captar
 la clase de prueba gratuita.
 
-## Pendiente de datos reales
-Precios de los planes, nombres/grados de los coaches y testimonios. El tercer coach
-(Striking) y las disciplinas Striking/Yoga usan tarjeta de diseño (sin foto
-específica disponible en el Drive).
+## Marca, equipo y contenido
 
-> Nota: no se usaron imágenes generadas por IA (no disponible en el entorno); la
+- **Logo:** las tres versiones usan el emblema oficial de G-Team (`src/assets/brand/logo.png`,
+  sin kanji) en la cabecera y el footer, y en la intro animada de la Cinematic.
+- **Disciplinas:** reflejan los servicios reales — **Jiu-Jitsu, No-Gi, BJJ Kids, MMA y Yoga**
+  (Striking/Grappling eliminados). Todas las tarjetas llevan foto.
+- **Equipo:** 2 profesores reales (fotos de instructores adultos del dojo) + una tarjeta
+  "¿Y tú?" de invitación. Nombres y bios son **provisionales inventados** para la demo.
+
+## Pendiente de datos reales (placeholder)
+- **Precios**: se muestran valores de ejemplo (Ilimitado 55 €, Competición 75 €) para que el
+  prototipo se vea completo; confírmalos/ajústalos.
+- **Coaches**: nombres, grados y fotos definitivas del equipo real (headshots de adultos).
+- **Fotos de No-Gi / MMA / Yoga**: se usan las mejores disponibles (el set es de BJJ con gi
+  y de un evento infantil); conviene fotografía específica de esas disciplinas.
+- **Favicon**: en los artifacts de claude.ai el favicon es un emoji (limitación de la
+  plataforma); el emblema se usa como logo dentro de la página.
+
+> Nota: no se usaron imágenes generadas por IA (no disponible en el entorno); toda la
 > fotografía es real, del propio dojo.
 
 > Generado como paso previo a la implementación en Astro (SEO + performance).
