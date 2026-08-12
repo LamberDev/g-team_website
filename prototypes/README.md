@@ -8,10 +8,11 @@ Cada archivo lleva embebidos logo, kanji, fuentes y fotografía del propio dojo.
 
 | Archivo | Versión | Carácter |
 |---|---|---|
-| `index.html` | **Hub** | Índice con enlaces a las tres versiones |
+| `index.html` | **Hub** | Índice con enlaces a las versiones |
 | `landing-dark.html` | Dark | Directa, deportiva, oscura |
 | `landing-cinematic.html` | Cinematic | La más visual: movimiento y scroll |
 | `landing-zen.html` | Zen | Blanco y negro, minimal (estética AOJ) |
+| `landing-dojo.html` | **El Dōjō** | Hub del centro Spanda Dōjō: conecta actividades (BJJ + Yoga) |
 
 ### Cómo verlo
 Abre `prototypes/index.html` en cualquier navegador (doble clic) y navega a cada
@@ -58,6 +59,41 @@ el lenguaje visual de Art of Jiu-Jitsu (AOJ).
 - **Estructura:** hero editorial, statement zen, disciplinas como lista tipográfica
   con hairlines, planchas B/N a sangre, El Dojo, equipo y membresías minimalistas.
 - **Movimiento:** solo fades suaves al hacer scroll. Calma, sin ruido.
+
+## `landing-dojo.html` — El Dōjō (hub de actividades)
+
+Página del **centro Spanda Dōjō** (Villa de Vallecas, Madrid) que actúa de **hub
+entre las actividades**: cuenta qué es el dōjō y conecta los **dos caminos**, el
+del **tatami** (Jiu-Jitsu y artes marciales → `landing-cinematic.html`, ya hecho)
+y el de la **sala** (Yoga y bienestar → `landing-yoga.html`, *pendiente*).
+
+Contenido extraído de [spandadojo.com](https://www.spandadojo.com/):
+
+- **Filosofía:** *Spanda* = «contracción y expansión, evolución constante».
+  Enfoque integrado de **cuerpo, mente y conciencia** para una vida sana.
+- **Actividades:** Jiu-Jitsu Brasileño (adultos y niños), Judo Kids, Yoga (todas
+  las modalidades), Yoga para niños, Yoga para mayores, Mindfulness y Meditación
+  *(próximamente)*, Sound Healing / cuencos tibetanos *(próximamente)*, y
+  talleres, seminarios y campamentos de verano en familia.
+- **Espacios:** dos salas — **Sala Yoga** y **Tatami**.
+- **Contacto:** C/ Palazuelos 22, 28031 Madrid · Metro Congosto (L1) a 400 m ·
+  Bus EMT 142 y 54 a 300 m · WhatsApp **620 480 891** · **@spandadojo**.
+
+**Design system:** misma familia *cinema* que la Cinematic (fondo carbón, hueso,
+grano de película, intro, reveals, parallax, barra de progreso, marquee), pero
+con **identidad propia del dōjō**:
+
+- **Acento oro** `#C9A15E` (el «pulso» spanda) como color unificador, más dos
+  acentos de camino: **ember** `#C21F3C` (BJJ) y **jade** `#3E9E86` (Yoga).
+- **Motivo ensō** (círculo zen dibujado en **SVG**, sin dependencia de fuentes
+  CJK) en la intro, el hero (degradado oro→jade que une los dos mundos), el
+  manifiesto y las tarjetas de camino.
+- La tarjeta de Yoga lleva badge **«Muy pronto»** y enlaza a `landing-yoga.html`
+  (aún por crear); la de BJJ enlaza a la Cinematic ya existente.
+- Reserva/consulta de horario por **WhatsApp** (`wa.me/34620480891`), coherente
+  con las demás versiones.
+
+Autocontenida (un solo `.html`, ~114 KB). Reutiliza el emblema oficial embebido.
 
 ---
 
