@@ -10,6 +10,21 @@ fuente en máxima resolución; para publicarlas en el sitio conviene procesarlas
 con `astro:assets` (AVIF/WebP, tamaños responsivos, `loading="lazy"`) en lugar
 de servir el original directamente.
 
+## `yoga/`
+
+Serie numerada de 4 gráficas de yoga (PNG con transparencia) procedentes de la
+carpeta compartida **"Bjj"** de Drive. En Drive tienen nombres poco descriptivos
+(`1_20221216_001944_0000.png` … `4_…_0003.png`); aquí se renombran a `yoga-1.png`
+… `yoga-4.png` conservando los bytes originales:
+
+- `yoga-1.png` — «ENTREGA / Como el primer día» (1080×1080).
+- `yoga-2.png` — «ACEPTACIÓN / En el silencio, la solución» (1080×1080).
+- `yoga-3.png` — «Cuerpo, mente y alma / Yoga para tod@s» (póster vertical 1587×2245).
+- `yoga-4.png` — «LIBERTAD / Dejarse llevar» (1080×1080).
+
+Para publicarlas conviene procesarlas con `astro:assets` (AVIF/WebP, tamaños
+responsivos, `loading="lazy"`) en lugar de servir el PNG original.
+
 ## `brand/`
 
 Assets de marca procedentes de la carpeta **"Bjj"** de Drive:
