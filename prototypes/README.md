@@ -13,6 +13,7 @@ Cada archivo lleva embebidos logo, kanji, fuentes y fotografía del propio dojo.
 | `landing-cinematic.html` | Cinematic | La más visual: movimiento y scroll |
 | `landing-zen.html` | Zen | Blanco y negro, minimal (estética AOJ) |
 | `landing-dojo.html` | **El Dōjō** | Hub del centro Spanda Dōjō: conecta actividades (BJJ + Yoga) |
+| `landing-yoga.html` | **Yoga** | El camino de la sala: yoga y bienestar (acento jade, motivo loto) |
 
 ### Cómo verlo
 Abre `prototypes/index.html` en cualquier navegador (doble clic) y navega a cada
@@ -94,6 +95,28 @@ con **identidad propia del dōjō**:
   con las demás versiones.
 
 Autocontenida (un solo `.html`, ~114 KB). Reutiliza el emblema oficial embebido.
+
+## `landing-yoga.html` — Yoga (el camino de la sala)
+
+Web de **Yoga y bienestar**, el segundo camino del dōjō (complementa a la de
+BJJ). Misma familia *cinema*, con **identidad de la calma**:
+
+- **Acento jade** `#3E9E86` / `#63C7A6` como color principal (frente al rojo
+  del BJJ y el oro del hub), y **motivo loto** dibujado en **SVG** (intro, hero
+  con degradado jade, manifiesto y la sala).
+- Hero *«Inhala, exhala, florece»*, en línea con el *«Contrae, expande,
+  evoluciona»* del hub.
+- **Modalidades** (contenido real de spandadojo.com): Yoga (adultos, todos los
+  niveles), Yoga para niños, Yoga para mayores y Yoga en familia *(próximamente)*.
+- **Bienestar** *(próximamente)*: Mindfulness, Meditación y Sound Healing con
+  cuencos tibetanos.
+- **La sala**: sección dedicada a la *Sala Yoga*.
+- **Cruce entre caminos**: enlaza de vuelta al **dōjō** (`landing-dojo.html`) y
+  al **tatami** (`landing-cinematic.html`); el nav lleva un backlink «← El Dōjō».
+- Reserva por **WhatsApp** (`wa.me/34620480891`) con mensaje de yoga.
+
+Autocontenida (~115 KB). Con esto el trío queda cerrado: **hub → tatami / sala**,
+con navegación nativa entre las tres en hosting estático (GitHub Pages).
 
 ---
 
