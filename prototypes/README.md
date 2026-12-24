@@ -94,7 +94,7 @@ con **identidad propia del dōjō**:
 - Reserva/consulta de horario por **WhatsApp** (`wa.me/34620480891`), coherente
   con las demás versiones.
 
-Autocontenida (un solo `.html`, ~114 KB). Reutiliza el emblema oficial embebido.
+Autocontenida (un solo `.html`, ~225 KB, con Anton, Archivo y Oswald incrustadas). Reutiliza el emblema oficial embebido.
 
 ## `landing-yoga.html` — Yoga (el camino de la sala)
 
