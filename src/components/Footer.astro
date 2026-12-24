@@ -1,9 +1,55 @@
 ---
-import { SITE } from '../consts.ts';
+import { SITE, whatsappUrl } from '../consts.ts';
+import { SERVICES } from '../data/services.ts';
+
+const c = SITE.contact;
+const legales = [
+  { href: '/aviso-legal/', label: 'Aviso legal' },
+  { href: '/politica-de-privacidad/', label: 'Privacidad' },
+  { href: '/politica-de-cookies/', label: 'Cookies' },
+  { href: '/accesibilidad/', label: 'Accesibilidad' },
+];
 ---
 
 <footer class="site-footer">
-  <div class="container">
-    <p>&copy; {SITE.name}. Todos los derechos reservados.</p>
+  <div class="wrap foot-grid">
+    <div>
+      <p class="foot-brand">{SITE.name}</p>
+      <address>
+        {c.streetAddress}<br />
+        {c.postalCode} {c.addressLocality} ({c.neighbourhood})<br />
+        Metro {c.metro}
+      </address>
+      <p>
+        <a href={`tel:${c.phone}`}>{c.phoneDisplay}</a><br />
+        <a href={whatsappUrl(SITE.messages.hub)}>WhatsApp</a><br />
+        <a href={`mailto:${c.email}`}>{c.email}</a>
+      </p>
+    </div>
+    <nav aria-label="Clases">
+      <p class="foot-title">Clases</p>
+      <ul>
+        {SERVICES.map((s) => <li><a href={s.path}>{s.name}</a></li>)}
+        <li><a href="/actividades/">Meditación y otras actividades</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="El dōjō">
+      <p class="foot-title">El dōjō</p>
+      <ul>
+        <li><a href="/el-dojo/">Quiénes somos</a></li>
+        <li><a href="/horarios/">Horarios</a></li>
+        <li><a href="/precios/">Precios</a></li>
+        <li><a href="/contacto/">Contacto y cómo llegar</a></li>
+        <li><a href={SITE.social.instagram}>Instagram del dōjō</a></li>
+        <li><a href={SITE.social.instagramTeam}>Instagram de G-Team</a></li>
+        <li><a href={SITE.social.facebook}>Facebook</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap foot-legal">
+    <p>&copy; {SITE.name}</p>
+    <ul>
+      {legales.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+    </ul>
   </div>
 </footer>

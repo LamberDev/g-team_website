@@ -1,0 +1,61 @@
+---
+/**
+ * Timetable — horario semanal como tabla HTML accesible.
+ * Con `only` muestra únicamente las clases de esas disciplinas.
+ * En pantallas estrechas la tabla se desplaza en horizontal.
+ */
+import { DAYS, DISCIPLINES, SABADO, TATAMI, YOGA, type Discipline } from '../data/horarios.ts';
+
+interface Props {
+  space: 'tatami' | 'yoga';
+  caption: string;
+  only?: Discipline[];
+}
+const { space, caption, only } = Astro.props;
+
+const sessions = (space === 'tatami' ? TATAMI : YOGA).filter(
+  (s) => !only || only.includes(s.discipline),
+);
+const slots = [...new Set(sessions.map((s) => `${s.start}–${s.end}`))];
+const saturday = space === 'tatami' && (!only || only.includes('openmat'));
+const id = `horario-${space}`;
+---
+
+<div class="timetable">
+  <div class="timetable__scroll" role="region" aria-labelledby={id} tabindex="0">
+    <table>
+      <caption id={id}>{caption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">Hora</th>
+          {DAYS.map((d) => <th scope="col">{d.name}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          slots.map((slot) => (
+            <tr>
+              <th scope="row">{slot}</th>
+              {DAYS.map((d) => {
+                const hit = sessions.filter(
+                  (s) => `${s.start}–${s.end}` === slot && s.days.includes(d.id),
+                );
+                return (
+                  <td class={hit.length ? 'on' : undefined}>
+                    {hit.length ? (
+                      hit.map((s) => <span>{DISCIPLINES[s.discipline]}</span>)
+                    ) : (
+                      <span class="sr-only">Sin clase</span>
+                    )}
+                  </td>
+                );
+              })}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  {saturday && <p class="timetable__note">{SABADO}</p>}
+  <p class="timetable__hint">Desliza la tabla para ver toda la semana.</p>
+</div>

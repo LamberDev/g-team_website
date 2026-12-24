@@ -6,7 +6,7 @@
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { SITE } from '../consts.ts';
+import { SITE, type Section } from '../consts.ts';
 import '../styles/global.css';
 
 interface Props {
@@ -15,20 +15,23 @@ interface Props {
   image?: string;
   type?: string;
   noindex?: boolean;
+  canonical?: boolean;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  /** Define el color de acento y el carácter visual. */
+  section?: Section;
 }
 
-const props = Astro.props;
+const { section = 'hub', ...head } = Astro.props;
 ---
 
 <!doctype html>
 <html lang={SITE.lang}>
   <head>
-    <BaseHead {...props} />
+    <BaseHead {...head} />
   </head>
-  <body>
-    <Header />
-    <main id="content">
+  <body data-section={section}>
+    <Header section={section} />
+    <main id="content" tabindex="-1">
       <slot />
     </main>
     <Footer />

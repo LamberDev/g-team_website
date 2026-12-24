@@ -1,0 +1,45 @@
+---
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Cta from '../components/Cta.astro';
+import Timetable from '../components/Timetable.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts.ts';
+---
+
+<BaseLayout
+  title="Horarios de Jiu-Jitsu y Yoga en Vallecas | Spanda Dōjō"
+  description="Horario semanal de Spanda Dōjō en Villa de Vallecas: Jiu-Jitsu adultos e infantil, No-Gi, MMA, Open Mat, yoga y meditación."
+>
+  <Breadcrumbs items={[{ label: 'Horarios', href: '/horarios/' }]} />
+  <div class="section section--tight">
+    <div class="wrap">
+      <h1>Horarios</h1>
+      <p class="intro">
+        Horario de septiembre de 2026. Puede cambiar durante el curso según las actividades y los grupos, así que
+        escríbenos antes de venir por primera vez.
+      </p>
+    </div>
+  </div>
+
+  <section class="section--tight" id="tatami">
+    <div class="wrap">
+      <h2>Tatami</h2>
+      <Timetable space="tatami" caption="Jiu-Jitsu, No-Gi (Grappling), MMA y Open Mat" />
+      <p>
+        <a class="more" href="/jiu-jitsu/">Jiu-Jitsu</a> · <a class="more" href="/jiu-jitsu/infantil/">Infantil</a> ·
+        <a class="more" href="/jiu-jitsu/no-gi/">No-Gi</a> · <a class="more" href="/mma/">MMA</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section--tight" id="yoga">
+    <div class="wrap">
+      <h2>Sala de yoga</h2>
+      <Timetable space="yoga" caption="Yoga y meditación" />
+      <p>El horario no detalla la modalidad de cada franja: te indicamos tu grupo por WhatsApp.</p>
+      <p><a class="more" href="/yoga/">Clases de yoga</a></p>
+    </div>
+  </section>
+
+  <Cta title="¿Qué franja te viene bien?" text="Escríbenos y te decimos qué clase encaja contigo." message={SITE.messages.hub} />
+</BaseLayout>

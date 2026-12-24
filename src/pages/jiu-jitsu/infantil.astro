@@ -1,0 +1,33 @@
+---
+import kimono from '../../assets/web/kimono-infantil.jpg';
+import ServicePage from '../../layouts/ServicePage.astro';
+---
+
+<ServicePage
+  id="bjj-infantil"
+  title="Jiu-Jitsu infantil en Vallecas | Spanda Dōjō"
+  description="Jiu-Jitsu para niños desde 5 años en Villa de Vallecas: grupos Minis, Kids y Juveniles por las tardes, con G-Team. Primera clase de prueba gratis."
+  heading="Jiu-Jitsu infantil en Vallecas"
+  lead="Los peques aprenden técnica y, sobre todo, a respetar, insistir y confiar en sí mismos. Y se lo pasan bien."
+  photo={{ src: kimono, alt: 'Espalda de un kimono azul infantil con el emblema de G-Team' }}
+  faq={[
+    { q: '¿Desde qué edad pueden venir?', a: 'Desde los 5 años.' },
+    { q: '¿En qué grupo entra mi hijo o hija?', a: 'Hay grupos Minis, Kids y Juveniles. Dinos la edad por WhatsApp y te confirmamos cuál le corresponde.' },
+    { q: '¿Puede probar antes de apuntarse?', a: 'Sí, la primera clase de prueba es gratis.' },
+    { q: '¿Qué ropa trae el primer día?', a: 'Ropa cómoda. Si hace falta algo más, te lo decimos al reservar.' },
+  ]}
+  related={['bjj', 'yoga-kids', 'no-gi']}
+>
+  <h2>Para quién es</h2>
+  <p>
+    Para niños y niñas a partir de 5 años, en tres grupos: Minis, Kids y Juveniles. Las clases son por la tarde, de
+    lunes a viernes según el grupo.
+  </p>
+  <h2>Qué se aprende además de la técnica</h2>
+  <ul>
+    <li>Respeto hacia los compañeros y compañeras.</li>
+    <li>Perseverancia y tolerancia a la frustración.</li>
+    <li>Empatía y autoconfianza.</li>
+  </ul>
+  <p>El grupo lo lleva el equipo G-Team, con Jorge, «Coala», cinturón negro 2º grado.</p>
+</ServicePage>

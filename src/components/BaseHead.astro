@@ -6,6 +6,7 @@
 import { SITE } from '../consts.ts';
 
 interface Props {
+  /** Título completo, o corto (se le añade la marca si cabe). */
   title?: string;
   description?: string;
   /** Ruta o URL de la imagen social. Se resuelve contra `site`. */
@@ -14,6 +15,8 @@ interface Props {
   type?: string;
   /** Si true, se pide a los buscadores no indexar la página. */
   noindex?: boolean;
+  /** Si false, no se emite canonical (página 404). */
+  canonical?: boolean;
   /** JSON-LD adicional (objeto o array de objetos Schema.org). */
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
@@ -24,39 +27,79 @@ const {
   image = SITE.defaultOgImage,
   type = 'website',
   noindex = false,
+  canonical = true,
   jsonLd,
 } = Astro.props;
 
-const pageTitle = title ? `${title} · ${SITE.name}` : SITE.title;
+const withBrand = title && `${title} | ${SITE.name}`;
+const pageTitle = !title
+  ? SITE.title
+  : title.includes(SITE.name) || withBrand!.length > 60
+    ? title
+    : withBrand!;
 
 // URL canónica de esta página (sin query ni hash).
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? SITE.url);
 const socialImage = new URL(image, Astro.site ?? SITE.url);
+const abs = (path: string) => new URL(path, SITE.url).toString();
+const c = SITE.contact;
 
-// JSON-LD por defecto de la organización (siempre presente).
-const orgJsonLd = {
+// Negocio y sitio web: presentes en todas las páginas.
+const siteJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: SITE.name,
-  url: SITE.url,
-  description: SITE.description,
-  logo: new URL('/logo.png', SITE.url).toString(),
-  sameAs: Object.values(SITE.social).filter(Boolean),
+  '@graph': [
+    {
+      '@type': 'SportsActivityLocation',
+      '@id': abs('/#business'),
+      name: SITE.name,
+      alternateName: ['Spanda Dojo', 'Spandadojo'],
+      url: abs('/'),
+      description: SITE.description,
+      telephone: c.phone,
+      email: c.email,
+      logo: abs(SITE.logo),
+      image: abs(SITE.defaultOgImage),
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: c.streetAddress,
+        postalCode: c.postalCode,
+        addressLocality: c.addressLocality,
+        addressRegion: c.addressRegion,
+        addressCountry: c.addressCountry,
+      },
+      geo: { '@type': 'GeoCoordinates', latitude: c.latitude, longitude: c.longitude },
+      hasMap: c.mapsUrl,
+      sameAs: Object.values(SITE.social),
+    },
+    {
+      '@type': 'WebSite',
+      '@id': abs('/#website'),
+      name: SITE.name,
+      url: abs('/'),
+      inLanguage: SITE.lang,
+      publisher: { '@id': abs('/#business') },
+    },
+  ],
 };
 
-const jsonLdBlocks = [orgJsonLd, ...(jsonLd ? [jsonLd].flat() : [])];
+const jsonLdBlocks = [siteJsonLd, ...(jsonLd ? [jsonLd].flat() : [])];
 ---
 
 <!-- Charset y viewport -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#0B0A0C" />
 <meta name="generator" content={Astro.generator} />
+
+<!-- Fuentes críticas -->
+<link rel="preload" href="/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
 
 <!-- Primary meta -->
 <title>{pageTitle}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={canonicalURL} />
-{noindex && <meta name="robots" content="noindex, nofollow" />}
+{canonical && <link rel="canonical" href={canonicalURL} />}
+{noindex && <meta name="robots" content="noindex, follow" />}
 
 <!-- Open Graph -->
 <meta property="og:type" content={type} />
@@ -64,15 +107,17 @@ const jsonLdBlocks = [orgJsonLd, ...(jsonLd ? [jsonLd].flat() : [])];
 <meta property="og:locale" content={SITE.locale} />
 <meta property="og:title" content={pageTitle} />
 <meta property="og:description" content={description} />
-<meta property="og:url" content={canonicalURL} />
+{canonical && <meta property="og:url" content={canonicalURL} />}
 <meta property="og:image" content={socialImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Jiu-Jitsu y Yoga en Villa de Vallecas, Spanda Dōjō" />
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={pageTitle} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={socialImage} />
-{SITE.social.twitter && <meta name="twitter:site" content={SITE.social.twitter} />}
 
 <!-- Icons -->
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -83,6 +128,6 @@ const jsonLdBlocks = [orgJsonLd, ...(jsonLd ? [jsonLd].flat() : [])];
 <!-- Datos estructurados (JSON-LD) -->
 {
   jsonLdBlocks.map((block) => (
-    <script type="application/ld+json" set:html={JSON.stringify(block)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(block).replace(/</g, '\\u003c')} />
   ))
 }

@@ -1,0 +1,25 @@
+---
+import LegalPage from '../layouts/LegalPage.astro';
+import { SITE } from '../consts.ts';
+---
+
+<LegalPage title="Aviso legal" description="Aviso legal del sitio web de Spanda Dōjō.">
+  <p><em>Borrador pendiente de revisión.</em></p>
+  <h2>Titular del sitio</h2>
+  <ul>
+    <li>Nombre comercial: {SITE.name}</li>
+    <li>Titular o razón social: [dato pendiente de confirmar]</li>
+    <li>NIF: [dato pendiente de confirmar]</li>
+    <li>Domicilio a efectos legales: [dato pendiente de confirmar]</li>
+    <li>Dirección del centro: {SITE.contact.streetAddress}, {SITE.contact.postalCode} {SITE.contact.addressLocality}</li>
+    <li>Contacto: {SITE.contact.email} · {SITE.contact.phoneDisplay}</li>
+  </ul>
+  <h2>Objeto</h2>
+  <p>Este sitio informa sobre las actividades, horarios y precios del centro. No permite contratar ni pagar en línea.</p>
+  <h2>Condiciones de uso</h2>
+  <p>La información puede cambiar, en particular horarios y precios. Confírmala con nosotros antes de venir.</p>
+  <h2>Propiedad intelectual</h2>
+  <p>Los textos, imágenes y marcas pertenecen a sus titulares. Para reutilizarlos hace falta autorización.</p>
+  <h2>Enlaces externos</h2>
+  <p>Enlazamos a servicios de terceros (WhatsApp, Google Maps, Instagram, Facebook), que tienen sus propias condiciones.</p>
+</LegalPage>

@@ -1,0 +1,20 @@
+---
+import Enso from '../components/Enso.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Página no encontrada" description="La página que buscas no existe o ha cambiado de dirección." noindex canonical={false}>
+  <div class="page-hero">
+    <div class="wrap page-hero__in">
+      <div class="page-hero__text">
+        <h1>Esta página no está</h1>
+        <p class="lead">Puede que haya cambiado de dirección con la web nueva.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="/">Ir a la portada</a>
+          <a class="btn btn--ghost" href="/actividades/">Ver actividades</a>
+        </div>
+      </div>
+      <Enso class="page-hero__enso" />
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,90 @@
+---
+import { Picture, Image } from 'astro:assets';
+import emblema from '../assets/web/emblema-gteam.png';
+import espalda from '../assets/web/kimono-espalda.jpg';
+import sala from '../assets/web/sala-yoga.jpg';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Cta from '../components/Cta.astro';
+import Enso from '../components/Enso.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts.ts';
+---
+
+<BaseLayout
+  title="El dōjō: tatami y sala de yoga en Vallecas | Spanda Dōjō"
+  description="Conoce Spanda Dōjō, centro de crecimiento personal en Villa de Vallecas: filosofía, sala de yoga, tatami y el equipo G-Team de Jiu-Jitsu."
+>
+  <Breadcrumbs items={[{ label: 'El Dōjō', href: '/el-dojo/' }]} />
+  <div class="page-hero">
+    <div class="wrap page-hero__in">
+      <div class="page-hero__text">
+        <h1>El dōjō</h1>
+        <p class="lead">
+          Un centro de crecimiento personal en Villa de Vallecas, donde el yoga y el jiu-jitsu comparten casa.
+        </p>
+      </div>
+      <Enso class="page-hero__enso" />
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap split">
+      <h2>Contracción y expansión</h2>
+      <div class="prose">
+        <p>
+          Eso es spanda: una evolución constante, en busca de equilibrio, desarrollo y unicidad. Trabajamos desde una
+          mirada integral, con cuerpo, mente y consciencia.
+        </p>
+        <p>Queremos que explores, te diviertas y aprendas de ti y de los demás cada día.</p>
+        <div class="cols">
+          <div><h3>Cercanía</h3><p>Grupos reducidos que permiten seguir a cada persona.</p></div>
+          <div><h3>Valores</h3><p>Respeto, constancia, autocontrol y superación.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="wrap media">
+      <Picture
+        src={espalda}
+        alt="Espalda de un kimono de G-Team entre compañeros de entrenamiento"
+        formats={['avif', 'webp']}
+        widths={[360, 540, 800, 1080]}
+        sizes="(min-width: 860px) 540px, 100vw"
+      />
+      <div class="prose">
+        <h2>El tatami y el equipo G-Team</h2>
+        <Image src={emblema} alt="Emblema de G-Team" width={96} densities={[1, 2]} class="emblem" />
+        <p>
+          G-Team es el equipo de jiu-jitsu del dōjō. Al frente está Jorge, «Coala», cinturón negro 2º grado con 16 años
+          de experiencia y competidor en España y a nivel internacional.
+        </p>
+        <p>
+          G-Team es filial de Checkmat Madrid, del profesor Alexandre Minduin, uno de los más veteranos de España, que
+          fue alumno de Fabrício Werdum. El equipo cuenta ya con filiales propias en Galicia, Leganés y Segovia.
+        </p>
+        <p><a class="more" href="/jiu-jitsu/">Jiu-Jitsu Brasileño</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap media media--reverse">
+      <Picture
+        src={sala}
+        alt="La sala de yoga, con esterillas y bloques sobre el suelo de madera"
+        formats={['avif', 'webp']}
+        widths={[360, 640, 930]}
+        sizes="(min-width: 860px) 540px, 100vw"
+      />
+      <div class="prose">
+        <h2>La sala de yoga</h2>
+        <p>El espacio para las clases de yoga y la meditación de los viernes, en grupos reducidos.</p>
+        <p><a class="more" href="/yoga/">Yoga en el dōjō</a></p>
+      </div>
+    </div>
+  </section>
+
+  <Cta title="Ven a verlo" text="Escríbenos y acordamos un momento para que conozcas el espacio." message={SITE.messages.hub} />
+</BaseLayout>

@@ -1,0 +1,21 @@
+---
+/** Textos legales: borradores sin indexar. */
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} noindex>
+  <Breadcrumbs items={[{ label: title, href: Astro.url.pathname }]} />
+  <div class="section section--tight">
+    <div class="wrap prose legal">
+      <h1>{title}</h1>
+      <slot />
+    </div>
+  </div>
+</BaseLayout>

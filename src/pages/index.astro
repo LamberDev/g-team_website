@@ -1,78 +1,132 @@
 ---
+import { Picture } from 'astro:assets';
+import espalda from '../assets/web/kimono-espalda.jpg';
+import sala from '../assets/web/sala-yoga.jpg';
+import Cta from '../components/Cta.astro';
+import Enso from '../components/Enso.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import YouTubeLite from '../components/YouTubeLite.astro';
-import { SITE } from '../consts.ts';
+import { SITE, whatsappUrl } from '../consts.ts';
+import { PRECIOS } from '../data/precios.ts';
+import { SERVICES } from '../data/services.ts';
 
-const servicios = [
-  {
-    title: 'Estrategia',
-    desc: 'Definimos el plan que conecta tu negocio con los clientes adecuados.',
-  },
-  {
-    title: 'Desarrollo web',
-    desc: 'Webs rápidas y optimizadas para SEO que convierten visitas en clientes.',
-  },
-  {
-    title: 'Contenido y vídeo',
-    desc: 'Producimos contenido y vídeo que refuerza tu marca y tu posicionamiento.',
-  },
-];
-
-// JSON-LD específico de la home: WebSite.
-const websiteJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: SITE.name,
-  url: SITE.url,
-  description: SITE.description,
-  inLanguage: SITE.lang,
-};
+const tatami = SERVICES.filter((s) => s.section === 'tatami');
+const yoga = SERVICES.filter((s) => s.section === 'yoga');
 ---
 
-<BaseLayout jsonLd={websiteJsonLd}>
-  <section class="hero">
-    <div class="container">
-      <h1>Soluciones a medida para hacer crecer tu negocio</h1>
-      <p>
-        En {SITE.name} combinamos estrategia, tecnología y contenido para
-        atraer más clientes y posicionar tu marca.
+<BaseLayout
+  title="Jiu-Jitsu y Yoga en Villa de Vallecas | Spanda Dōjō"
+  description="Dōjō en Villa de Vallecas (Metro Congosto): Jiu-Jitsu Brasileño con G-Team, MMA y yoga para niños, adultos y mayores. Horarios, precios y contacto."
+>
+  <div class="home-hero">
+    <Enso class="home-hero__enso" />
+    <div class="wrap">
+      <h1>
+        <span>Contrae,</span>
+        <span>expande,</span>
+        <span class="gold">evoluciona.</span>
+        <span class="home-hero__sub">Jiu-Jitsu y Yoga en Villa de Vallecas</span>
+      </h1>
+      <p class="lead">
+        En Spanda Dōjō, en Villa de Vallecas, conviven el tatami y la sala de yoga. Cuerpo, mente y consciencia bajo el
+        mismo techo, para niños, adultos y mayores.
       </p>
-      <a class="btn" href="#contacto">Habla con nosotros</a>
+      <div class="actions">
+        <a class="btn btn--primary" href={whatsappUrl(SITE.messages.hub)}>Escríbenos por WhatsApp</a>
+        <a class="btn btn--ghost" href="/horarios/">Ver horarios</a>
+      </div>
     </div>
-  </section>
+  </div>
 
-  <section id="servicios">
-    <div class="container">
-      <h2>Servicios</h2>
-      <div class="grid">
-        {
-          servicios.map((s) => (
-            <article class="card">
-              <h3>{s.title}</h3>
-              <p>{s.desc}</p>
-            </article>
-          ))
-        }
+  <div class="paths">
+    <section class="path path--tatami" aria-labelledby="camino-tatami">
+      <Picture
+        src={espalda}
+        alt="Espalda de un kimono con el escudo de G-Team, en el tatami"
+        formats={['avif', 'webp']}
+        widths={[400, 640, 900, 1200]}
+        sizes="(min-width: 800px) 50vw, 100vw"
+      />
+      <h2 id="camino-tatami">El tatami</h2>
+      <p>Jiu-Jitsu Brasileño, No-Gi y MMA con G-Team. La primera clase de prueba es gratis.</p>
+      <ul>
+        {tatami.map((s) => <li><a href={s.path}>{s.id === 'bjj-infantil' ? 'Jiu-Jitsu infantil' : s.short}</a></li>)}
+      </ul>
+    </section>
+    <section class="path path--yoga" aria-labelledby="camino-sala">
+      <Picture
+        src={sala}
+        alt="Sala de yoga del dōjō con varias personas tumbadas sobre sus esterillas"
+        formats={['avif', 'webp']}
+        widths={[400, 640, 930]}
+        sizes="(min-width: 800px) 930px, 1100px"
+      />
+      <h2 id="camino-sala">La sala</h2>
+      <p>Yoga en grupos reducidos, con franjas de mañana, tarde y noche, y meditación los viernes.</p>
+      <ul>
+        {yoga.map((s) => <li><a href={s.path}>{s.id === 'yoga-kids' ? 'Yoga Kids' : s.id === 'yoga-mayores' ? 'Mayores' : s.short}</a></li>)}
+      </ul>
+    </section>
+  </div>
+
+  <section class="section">
+    <div class="wrap split">
+      <h2>Qué significa spanda</h2>
+      <div class="prose">
+        <p>
+          Spanda es contracción y expansión: un movimiento que no se detiene. Con esa idea buscamos equilibrio,
+          desarrollo y evolución, entrenando fuerte o parando a respirar.
+        </p>
+        <p>
+          El jiu-jitsu lo lleva Jorge, «Coala», cinturón negro 2º grado, con G-Team, filial de Checkmat Madrid.
+        </p>
+        <p><a class="more" href="/el-dojo/">Conoce el dōjō</a></p>
       </div>
     </div>
   </section>
 
-  <section id="video">
-    <div class="container">
-      <h2>Descubre cómo trabajamos</h2>
-      <p>Vídeo optimizado: solo se carga cuando pulsas play.</p>
-      {/* Reemplaza el ID por un vídeo real de G-Team. */}
-      <YouTubeLite id="dQw4w9WgXcQ" title="Presentación de G-Team" />
+  <section class="section section--alt">
+    <div class="wrap">
+      <h2>La semana en el dōjō</h2>
+      <div class="cols">
+        <div>
+          <h3>Tatami</h3>
+          <p>
+            Adultos de lunes a viernes a las 11:00 o por la noche, MMA los martes y jueves, grupos infantiles a las
+            17:30 y Open Mat los viernes y sábados.
+          </p>
+          <p><a class="more" href="/horarios/#tatami">Horario del tatami</a></p>
+        </div>
+        <div>
+          <h3>Sala de yoga</h3>
+          <p>
+            Yoga de lunes a jueves: mañanas de martes y jueves, tardes y noches. Meditación los viernes a las 18:00.
+          </p>
+          <p><a class="more" href="/horarios/#yoga">Horario de yoga</a></p>
+        </div>
+        <div>
+          <h3>Cuotas</h3>
+          <p>
+            En el tatami, {PRECIOS.unaActividad} € al mes una actividad y {PRECIOS.dosActividades} € dos. Yoga para
+            mayores, {PRECIOS.yogaMayores} €.
+          </p>
+          <p><a class="more" href="/precios/">Precios</a></p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="contacto">
-    <div class="container">
-      <h2>Contacto</h2>
-      <p>
-        ¿Listo para empezar? Escríbenos y te respondemos en menos de 24&nbsp;horas.
-      </p>
-      <a class="btn" href="mailto:hola@g-team.example">Enviar un email</a>
+  <section class="section">
+    <div class="wrap split">
+      <h2>Dónde estamos</h2>
+      <div class="prose">
+        <address>
+          {SITE.contact.streetAddress}, {SITE.contact.postalCode} {SITE.contact.addressLocality}<br />
+          Villa de Vallecas, Metro {SITE.contact.metro}
+        </address>
+        <p><a class="more" href="/contacto/">Contacto y cómo llegar</a></p>
+      </div>
     </div>
   </section>
+
+  <Cta title="Pásate a conocernos" text="Cuéntanos qué te apetece probar y te decimos cuándo venir." message={SITE.messages.hub} />
 </BaseLayout>

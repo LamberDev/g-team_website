@@ -1,23 +1,59 @@
 ---
-import { SITE } from '../consts.ts';
+import { Image } from 'astro:assets';
+import emblema from '../assets/web/emblema-gteam.png';
+import { SITE, whatsappUrl, type Section } from '../consts.ts';
+
+interface Props {
+  section: Section;
+}
+const { section } = Astro.props;
 
 const links = [
-  { href: '/', label: 'Inicio' },
-  { href: '/#servicios', label: 'Servicios' },
-  { href: '/#contacto', label: 'Contacto' },
+  { href: '/jiu-jitsu/', label: 'Jiu-Jitsu' },
+  { href: '/yoga/', label: 'Yoga' },
+  { href: '/horarios/', label: 'Horarios' },
+  { href: '/precios/', label: 'Precios' },
+  { href: '/el-dojo/', label: 'El Dōjō' },
+  { href: '/contacto/', label: 'Contacto' },
 ];
+const path = Astro.url.pathname;
+// "page" en la propia página; "true" si estamos en una de sus hijas.
+const current = (href: string) =>
+  path === href ? 'page' : path.startsWith(href) ? 'true' : undefined;
+
+const cta = {
+  hub: { label: 'Escríbenos', message: SITE.messages.hub },
+  tatami: { label: 'Prueba gratis', message: SITE.messages.trial },
+  yoga: { label: 'Pregunta por yoga', message: SITE.messages.yoga },
+}[section];
 ---
 
+<a class="skip-link" href="#content">Saltar al contenido</a>
 <header class="site-header">
-  <a class="skip-link" href="#content">Saltar al contenido</a>
-  <div class="container header-inner">
-    <a class="brand" href="/">{SITE.name}</a>
-    <nav aria-label="Principal">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-current={path === '/' ? 'page' : undefined}>
+      <Image src={emblema} alt="" width={32} height={41} densities={[1, 2]} loading="eager" />
+      <span>{SITE.name}</span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Principal">
       <ul>
-        {links.map((l) => (
-          <li><a href={l.href}>{l.label}</a></li>
-        ))}
+        {links.map((l) => <li><a href={l.href} aria-current={current(l.href)}>{l.label}</a></li>)}
       </ul>
     </nav>
+
+    <a class="btn btn--primary header-cta" href={whatsappUrl(cta.message)}>{cta.label}</a>
+
+    <details class="nav-mobile">
+      <summary>Menú</summary>
+      <nav aria-label="Principal (móvil)">
+        <ul>
+          {links.map((l) => <li><a href={l.href} aria-current={current(l.href)}>{l.label}</a></li>)}
+          <li><a href="/mma/" aria-current={current('/mma/')}>MMA</a></li>
+          <li><a href="/actividades/" aria-current={current('/actividades/')}>Actividades</a></li>
+        </ul>
+        <a class="btn btn--primary" href={whatsappUrl(cta.message)}>{cta.label}</a>
+      </nav>
+    </details>
   </div>
 </header>

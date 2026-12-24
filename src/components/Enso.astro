@@ -1,0 +1,21 @@
+---
+/** Ensō (círculo zen) decorativo; `lotus` añade el loto de la sala. */
+interface Props {
+  lotus?: boolean;
+  class?: string;
+}
+const { lotus = false, class: cls } = Astro.props;
+---
+
+<svg class:list={['enso', cls]} viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+  <circle class="enso__ring" cx="100" cy="100" r="80" pathLength="100" />
+  {
+    lotus && (
+      <g class="enso__lotus">
+        {[0, 60, 120, 180, 240, 300].map((a) => (
+          <path d="M100 100C80 82 80 58 100 40C120 58 120 82 100 100Z" transform={`rotate(${a} 100 100)`} />
+        ))}
+      </g>
+    )
+  }
+</svg>

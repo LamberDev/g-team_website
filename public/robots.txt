@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Sitemap generado por @astrojs/sitemap
-Sitemap: https://www.g-team.example/sitemap-index.xml
+Sitemap: https://www.spandadojo.com/sitemap-index.xml

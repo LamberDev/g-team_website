@@ -1,0 +1,23 @@
+---
+import LegalPage from '../layouts/LegalPage.astro';
+import { SITE } from '../consts.ts';
+---
+
+<LegalPage title="Accesibilidad" description="Declaración de accesibilidad del sitio web de Spanda Dōjō.">
+  <p><em>Borrador pendiente de revisión.</em></p>
+  <h2>Nuestro compromiso</h2>
+  <p>
+    Queremos que cualquier persona pueda usar esta web. Hemos tomado como referencia las pautas WCAG 2.1 nivel AA al
+    diseñarla: estructura con encabezados, navegación con teclado, textos alternativos, contraste y adaptación a móvil.
+  </p>
+  <h2>Estado</h2>
+  <p>
+    No se ha realizado una auditoría de accesibilidad, así que no afirmamos que el sitio cumpla por completo ninguna
+    norma. Puede haber fallos que no hayamos detectado.
+  </p>
+  <h2>Avísanos</h2>
+  <p>
+    Si algo te impide usar la web o necesitas la información en otro formato, escríbenos a {SITE.contact.email} o llama
+    al {SITE.contact.phoneDisplay}.
+  </p>
+</LegalPage>

@@ -1,0 +1,25 @@
+---
+/** Bloque de cierre con WhatsApp y teléfono. */
+import { SITE, whatsappUrl } from '../consts.ts';
+
+interface Props {
+  title: string;
+  text: string;
+  message: string;
+  label?: string;
+}
+const { title, text, message, label = 'Escribir por WhatsApp' } = Astro.props;
+---
+
+<section class="section cta">
+  <div class="wrap cta__in">
+    <div>
+      <h2>{title}</h2>
+      <p>{text}</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn--dark" href={whatsappUrl(message)}>{label}</a>
+      <a class="btn btn--line" href={`tel:${SITE.contact.phone}`}>Llamar al {SITE.contact.phoneDisplay}</a>
+    </div>
+  </div>
+</section>

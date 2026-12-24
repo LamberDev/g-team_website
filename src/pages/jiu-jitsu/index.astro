@@ -1,0 +1,34 @@
+---
+import kimono from '../../assets/web/kimono-gteam.jpg';
+import ServicePage from '../../layouts/ServicePage.astro';
+---
+
+<ServicePage
+  id="bjj"
+  title="Jiu-Jitsu Brasileño en Vallecas | Spanda Dōjō"
+  description="Jiu-Jitsu Brasileño para adultos en Villa de Vallecas con G-Team. Cinturón negro al frente, clases de mañana y noche y primera clase gratis."
+  heading="Jiu-Jitsu Brasileño en Vallecas"
+  lead="El arte suave: técnica, palanca y control en el suelo. Entrenas con G-Team en Spanda Dōjō, empieces de cero o quieras competir."
+  photo={{ src: kimono, alt: 'Espalda de un kimono verde con el escudo de G-Team durante una clase' }}
+  faq={[
+    { q: '¿Puedo empezar sin experiencia?', a: 'Sí. El jiu-jitsu del dōjō está orientado a todos los públicos, desde quien empieza hasta el nivel de competición.' },
+    { q: '¿La primera clase se paga?', a: 'No, la primera clase de prueba es gratis. Reserva escribiendo a Jorge por WhatsApp.' },
+    { q: '¿Necesito kimono para probar?', a: 'Pregúntalo al reservar y te decimos qué traer para tu primer día.' },
+    { q: '¿Qué es el Open Mat?', a: 'Es entrenamiento libre. Hay Open Mat los viernes de 19:00 a 20:30 y los sábados a las 11:00.' },
+  ]}
+  related={['no-gi', 'mma', 'bjj-infantil']}
+>
+  <h2>Para quién es</h2>
+  <p>
+    Para personas adultas que quieren aprender un arte marcial, ponerse en forma y tener un grupo con el que entrenar.
+    También para quien busca competir: el equipo tiene un grupo de competición con medallas a nivel nacional y europeo.
+  </p>
+  <p>
+    En estas clases se entrena con kimono (Gi). Si prefieres sin él, tienes las clases de <a href="/jiu-jitsu/no-gi/">No-Gi</a>.
+  </p>
+  <h2>Quién da las clases</h2>
+  <p>
+    Jorge, «Coala», es cinturón negro 2º grado, con 16 años de experiencia en jiu-jitsu y competidor en España y fuera.
+    G-Team es filial de Checkmat Madrid, del profesor Alexandre Minduin.
+  </p>
+</ServicePage>

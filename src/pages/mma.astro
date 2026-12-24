@@ -1,0 +1,28 @@
+---
+import ServicePage from '../layouts/ServicePage.astro';
+---
+
+<ServicePage
+  id="mma"
+  title="MMA en Villa de Vallecas | Spanda Dōjō"
+  description="Clases de MMA (artes marciales mixtas) en Villa de Vallecas con G-Team, martes y jueves por la mañana y por la noche. Prueba gratis."
+  heading="MMA en Villa de Vallecas"
+  lead="Artes marciales mixtas en el tatami de Spanda Dōjō, con el equipo G-Team."
+  faq={[
+    { q: '¿Qué días hay MMA?', a: 'Martes y jueves, de 9:30 a 11:00 y de 20:30 a 22:00.' },
+    { q: '¿Necesito experiencia previa?', a: 'Escríbenos y cuéntanos de dónde partes; Jorge te dirá cómo empezar.' },
+    { q: '¿Qué material hace falta?', a: 'Te lo confirmamos por WhatsApp antes de tu primera clase.' },
+    { q: '¿La primera clase es gratis?', a: 'Sí, la primera clase de prueba es gratis.' },
+  ]}
+  related={['no-gi', 'bjj']}
+>
+  <h2>Para quién es</h2>
+  <p>
+    Para personas adultas que quieren entrenar un deporte de contacto que combina distintas artes marciales, desde el
+    trabajo de pie hasta el suelo.
+  </p>
+  <p>
+    Si lo tuyo es el suelo, mira también el <a href="/jiu-jitsu/">Jiu-Jitsu Brasileño</a>, la versión moderna del
+    jiu-jitsu japonés que más se usa en las MMA.
+  </p>
+</ServicePage>

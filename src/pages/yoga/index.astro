@@ -1,0 +1,44 @@
+---
+import { Picture } from 'astro:assets';
+import sala from '../../assets/web/sala-yoga.jpg';
+import ServicePage from '../../layouts/ServicePage.astro';
+---
+
+<ServicePage
+  id="yoga"
+  title="Yoga en Villa de Vallecas | Spanda Dōjō"
+  description="Yoga en grupos reducidos en Villa de Vallecas, con franjas de mañana, tarde y noche. Kundalini, yoga infantil y para mayores. Metro Congosto."
+  heading="Yoga en Villa de Vallecas"
+  lead="Grupos reducidos para parar, respirar y moverte con atención. Si sales tarde de trabajar, hay clases por la noche."
+  scheduleNote="Estas son todas las franjas de la sala. Escríbenos y te decimos cuál es la de tu grupo."
+  faq={[
+    { q: '¿Hay clases por la noche?', a: 'Sí. Lunes y miércoles hay yoga de 20:00 a 21:00 y de 21:15 a 22:15.' },
+    { q: '¿Cómo son de grandes los grupos?', a: 'Trabajamos en grupos reducidos, que permiten un seguimiento más cercano.' },
+    { q: '¿Cuánto cuesta?', a: 'El yoga para mayores son 30 €. Para el resto de modalidades, consúltanos por WhatsApp.' },
+    { q: '¿Tengo que llevar esterilla?', a: 'Te lo confirmamos por WhatsApp antes de tu primera clase.' },
+    { q: '¿Cuándo es la meditación?', a: 'Los viernes de 18:00 a 19:00.' },
+  ]}
+  related={['kundalini', 'yoga-kids', 'yoga-mayores']}
+>
+  <h2>Para quién es</h2>
+  <p>
+    Para quien quiere dedicarse un rato a la semana, con clases para diferentes niveles y atención personalizada. Si tus
+    días van llenos, las franjas de noche pueden ser tu hueco.
+  </p>
+  <h2>Modalidades</h2>
+  <ul>
+    <li><a href="/yoga/kundalini/">Kundalini Yoga</a></li>
+    <li><a href="/yoga/infantil/">Yoga Kids</a></li>
+    <li><a href="/yoga/mayores/">Yoga para mayores</a></li>
+  </ul>
+  <figure class="banner">
+    <Picture
+      src={sala}
+      alt="Personas descansando sobre esterillas en la sala de yoga del dōjō"
+      formats={['avif', 'webp']}
+      widths={[360, 640, 930]}
+      sizes="(min-width: 900px) 640px, 100vw"
+    />
+    <figcaption>La sala de yoga</figcaption>
+  </figure>
+</ServicePage>

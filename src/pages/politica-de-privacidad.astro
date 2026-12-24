@@ -1,0 +1,29 @@
+---
+import LegalPage from '../layouts/LegalPage.astro';
+import { SITE } from '../consts.ts';
+---
+
+<LegalPage title="Política de privacidad" description="Cómo trata Spanda Dōjō los datos de quienes contactan con el centro.">
+  <p><em>Borrador pendiente de revisión.</em></p>
+  <h2>Responsable</h2>
+  <p>[dato pendiente de confirmar] ({SITE.name}), {SITE.contact.email}.</p>
+  <h2>Qué datos tratamos</h2>
+  <p>
+    Esta web no tiene formularios ni recoge datos directamente. Si nos escribes por WhatsApp o email, o nos llamas,
+    tratamos los datos que nos facilites (por ejemplo, nombre, teléfono y el contenido del mensaje).
+  </p>
+  <h2>Para qué y con qué base</h2>
+  <p>Para responder a tu consulta y gestionar tu inscripción, porque tú lo solicitas y, en su caso, das tu consentimiento.</p>
+  <h2>Conservación y destinatarios</h2>
+  <p>
+    Plazo de conservación: [dato pendiente de confirmar]. No vendemos tus datos. WhatsApp y el proveedor de correo tratan
+    la información según sus propias políticas. Proveedor de alojamiento web: [dato pendiente de confirmar].
+  </p>
+  <h2>Menores</h2>
+  <p>Las consultas e inscripciones de menores deben hacerlas sus madres, padres o tutores.</p>
+  <h2>Tus derechos</h2>
+  <p>
+    Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a
+    {' '}{SITE.contact.email}. También puedes reclamar ante la <a href="https://www.aepd.es/">Agencia Española de Protección de Datos</a>.
+  </p>
+</LegalPage>

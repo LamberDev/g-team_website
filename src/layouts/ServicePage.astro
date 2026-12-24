@@ -1,0 +1,193 @@
+---
+/**
+ * Página de servicio: cabecera, para quién es, primera clase, horario,
+ * precio, preguntas frecuentes, enlaces relacionados y contacto.
+ */
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Cta from '../components/Cta.astro';
+import Enso from '../components/Enso.astro';
+import Faq, { type Question } from '../components/Faq.astro';
+import Timetable from '../components/Timetable.astro';
+import { SITE, whatsappUrl } from '../consts.ts';
+import { PRECIOS } from '../data/precios.ts';
+import { service } from '../data/services.ts';
+
+interface Props {
+  id: string;
+  title: string;
+  description: string;
+  heading: string;
+  lead: string;
+  faq: Question[];
+  /** Ids de servicios relacionados. */
+  related: string[];
+  photo?: { src: ImageMetadata; alt: string };
+  /** Texto bajo el título de la tabla de horario. */
+  scheduleNote?: string;
+}
+
+const { id, title, description, heading, lead, faq, related, photo, scheduleNote } = Astro.props;
+const s = service(id);
+const yoga = s.section === 'yoga';
+const parent = s.parent ? service(s.parent) : undefined;
+const crumbs = [
+  ...(parent ? [{ label: parent.short, href: parent.path }] : []),
+  { label: s.short, href: s.path },
+];
+const ctaLabel = yoga ? 'Pedir información' : 'Reservar clase gratis';
+const url = new URL(s.path, SITE.url).toString();
+
+// Solo se publican ofertas con precio confirmado.
+const offer =
+  s.price === 'tatami'
+    ? {
+        '@type': 'Offer',
+        price: PRECIOS.unaActividad,
+        priceCurrency: 'EUR',
+        priceSpecification: {
+          '@type': 'UnitPriceSpecification',
+          price: PRECIOS.unaActividad,
+          priceCurrency: 'EUR',
+          unitCode: 'MON',
+        },
+      }
+    : s.price === 'mayores'
+      ? { '@type': 'Offer', price: PRECIOS.yogaMayores, priceCurrency: 'EUR' }
+      : undefined;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': `${url}#service`,
+  name: s.name,
+  serviceType: s.name,
+  description,
+  url,
+  areaServed: SITE.contact.neighbourhood,
+  provider: { '@id': new URL('/#business', SITE.url).toString() },
+  ...(offer && { offers: offer }),
+};
+---
+
+<BaseLayout title={title} description={description} section={s.section} jsonLd={jsonLd}>
+  <Breadcrumbs items={crumbs} />
+
+  <div class:list={['page-hero', { 'page-hero--photo': photo }]}>
+    <div class="wrap page-hero__in">
+      <div class="page-hero__text">
+        <h1>{heading}</h1>
+        <p class="lead">{lead}</p>
+        <div class="actions">
+          <a class="btn btn--primary" href={whatsappUrl(s.message)}>{ctaLabel}</a>
+          <a class="btn btn--ghost" href="#horario">Ver horario</a>
+        </div>
+      </div>
+      {
+        photo ? (
+          <Picture
+            src={photo.src}
+            alt={photo.alt}
+            formats={['avif', 'webp']}
+            widths={[360, 540, 720, 960, 1100]}
+            sizes="(min-width: 900px) 520px, 100vw"
+            loading="eager"
+            fetchpriority="high"
+            pictureAttributes={{ class: 'page-hero__photo' }}
+          />
+        ) : (
+          <Enso class="page-hero__enso" lotus={yoga} />
+        )
+      }
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap prose-grid">
+      <div class="prose">
+        <slot />
+      </div>
+      <aside class="first-class" aria-labelledby="primera-clase">
+        <h2 id="primera-clase">Tu primera clase</h2>
+        <ol>
+          <li>
+            Escríbenos antes por WhatsApp {yoga ? 'y te decimos qué grupo y qué franja te encajan.' : 'para reservar tu clase de prueba gratis con Jorge.'}
+          </li>
+          <li>Ven con ropa cómoda. Si necesitas algo más, te lo decimos al escribirnos.</li>
+          <li>Llega unos minutos antes para cambiarte con calma y presentarte.</li>
+        </ol>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="horario">
+    <div class="wrap">
+      <h2>Horario</h2>
+      {scheduleNote && <p class="intro">{scheduleNote}</p>}
+      <Timetable
+        space={yoga ? 'yoga' : 'tatami'}
+        only={s.disciplines}
+        caption={yoga ? 'Franjas semanales en la sala de yoga' : `Horario semanal de ${s.name}`}
+      />
+      <p><a class="more" href="/horarios/">Ver todos los horarios del dōjō</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <h2>Precio</h2>
+      <div>
+        {
+          s.price === 'tatami' && (
+            <>
+              <dl class="prices">
+                <div><dt>1 actividad</dt><dd>{PRECIOS.unaActividad} € al mes</dd></div>
+                <div><dt>2 actividades</dt><dd>{PRECIOS.dosActividades} € al mes</dd></div>
+              </dl>
+              <p>La primera clase de prueba es gratis.</p>
+            </>
+          )
+        }
+        {
+          s.price === 'mayores' && (
+            <>
+              <dl class="prices">
+                <div><dt>Yoga para mayores</dt><dd>{PRECIOS.yogaMayores} €</dd></div>
+              </dl>
+              <p>Las condiciones de la cuota te las confirmamos por WhatsApp.</p>
+            </>
+          )
+        }
+        {s.price === 'consultar' && <p>Te decimos el precio por WhatsApp según el grupo y los días que quieras venir.</p>}
+        <p><a class="more" href="/precios/">Ver precios</a></p>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faq} />
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <h2>También te puede interesar</h2>
+      <ul class="rows">
+        {
+          related.map(service).map((r) => (
+            <li>
+              <a href={r.path}>{r.name}</a>
+              <p>{r.summary}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Cta
+    title={yoga ? '¿Hablamos?' : 'Ven a probar'}
+    text={yoga ? 'Cuéntanos qué buscas y te orientamos con el grupo y el horario.' : 'La primera clase es gratis. Escribe a Jorge y dile qué día te viene bien.'}
+    message={s.message}
+    label={ctaLabel}
+  />
+</BaseLayout>
