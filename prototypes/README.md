@@ -115,7 +115,7 @@ BJJ). Misma familia *cinema*, con **identidad de la calma**:
   al **tatami** (`landing-cinematic.html`); el nav lleva un backlink «← El Dōjō».
 - Reserva por **WhatsApp** (`wa.me/34620480891`) con mensaje de yoga.
 
-Autocontenida (~115 KB). Con esto el trío queda cerrado: **hub → tatami / sala**,
+Autocontenida (~230 KB, con Anton, Archivo y Oswald incrustadas). Con esto el trío queda cerrado: **hub → tatami / sala**,
 con navegación nativa entre las tres en hosting estático (GitHub Pages).
 
 ---
