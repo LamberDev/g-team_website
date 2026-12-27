@@ -96,6 +96,22 @@ El diseño inicial de la home no convence. Se instalan dos skills de diseño (en
 
 ---
 
+## D-007 — Estética propia para Yoga — **PROPUESTA (pendiente de visto bueno)**
+
+La sección de yoga pasa a fondo blanco con tonos pastel; el tatami y el resto de
+la web siguen en oscuro.
+
+- **Color y símbolo:** salen del logotipo de Spanda Dōjō (loto de cinco pétalos).
+  Cada pétalo, aclarado, da color a una página: salvia (yoga), lavanda
+  (Kundalini), arena (Kids) y cielo (mayores). El rosa se usa en el cierre.
+- **Tipografía:** GFS Didot autoalojada (licencia SIL OFL), cercana a la letra
+  del logotipo. El texto sigue en Archivo.
+- **Lo que se mantiene:** estructura, componentes, ensō y verde jade de los botones.
+- **Dónde está:** `src/styles/yoga.css` y `src/components/Lotus.astro`.
+- `sala-yoga-clara.jpg` es la foto original de la sala, aclarada.
+
+---
+
 ## D-003 — Contenido de vídeo — **ABIERTA**
 
 El stack ya soporta vídeo autoalojado (`SelfHostedVideo.astro`) y YouTube diferido

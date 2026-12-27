@@ -43,7 +43,7 @@ const id = `horario-${space}`;
                 return (
                   <td class={hit.length ? 'on' : undefined}>
                     {hit.length ? (
-                      hit.map((s) => <span>{DISCIPLINES[s.discipline]}</span>)
+                      hit.map((s) => <span class={`d-${s.discipline}`}>{DISCIPLINES[s.discipline]}</span>)
                     ) : (
                       <span class="sr-only">Sin clase</span>
                     )}
