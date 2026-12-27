@@ -10,7 +10,7 @@ import { PRECIOS, PRUEBA_DESCUENTO, TARIFAS } from '../data/precios.ts';
 
 <BaseLayout
   title="Precios de Jiu-Jitsu y Yoga en Vallecas | Spanda Dōjō"
-  description="Cuotas de Spanda Dōjō: Jiu-Jitsu o MMA con grappling 70 € al mes, BJJ Kids 40 €, clase de prueba 5 € y yoga desde 30 €. Descuentos para familias."
+  description="Cuotas de Spanda Dōjō: Jiu-Jitsu o MMA con grappling 70 € al mes, BJJ Kids 40 €, clase de prueba 5 € y yoga desde 35 €. Descuentos para familias."
 >
   <Breadcrumbs items={[{ label: 'Precios', href: '/precios/' }]} />
   <div class="section section--tight">
@@ -44,7 +44,7 @@ import { PRECIOS, PRUEBA_DESCUENTO, TARIFAS } from '../data/precios.ts';
     <div class="wrap split">
       <h2>Yoga</h2>
       <div>
-        <Prices rates={[...TARIFAS.yoga, ...TARIFAS.mayores, { label: 'Kundalini y Yoga Kids', price: 'Consultar' }]} />
+        <Prices rates={[...TARIFAS.yoga, { label: 'Kundalini, Yoga Kids y mayores', price: 'Consultar' }]} />
         <h3>Para madres, padres y familias</h3>
         <p>Yoga para ti y BJJ Kids para tu peque, con descuento.</p>
         <Prices rates={TARIFAS.familias} />

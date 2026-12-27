@@ -50,23 +50,20 @@ const url = new URL(s.path, SITE.url).toString();
 
 // Solo se publican ofertas con precio confirmado.
 const rates: Rate[] | undefined = s.price === 'consultar' ? undefined : TARIFAS[s.price];
-const offers =
-  s.price === 'mayores'
-    ? [{ '@type': 'Offer', name: s.name, price: PRECIOS.yogaMayores, priceCurrency: 'EUR' }]
-    : rates
-        ?.filter((r) => r.monthly)
-        .map((r) => ({
-          '@type': 'Offer',
-          name: r.label,
-          price: r.monthly,
-          priceCurrency: 'EUR',
-          priceSpecification: {
-            '@type': 'UnitPriceSpecification',
-            price: r.monthly,
-            priceCurrency: 'EUR',
-            unitCode: 'MON',
-          },
-        }));
+const offers = rates
+  ?.filter((r) => r.monthly)
+  .map((r) => ({
+    '@type': 'Offer',
+    name: r.label,
+    price: r.monthly,
+    priceCurrency: 'EUR',
+    priceSpecification: {
+      '@type': 'UnitPriceSpecification',
+      price: r.monthly,
+      priceCurrency: 'EUR',
+      unitCode: 'MON',
+    },
+  }));
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -193,7 +190,6 @@ const jsonLd = {
         {s.price === 'infantil' && (
           <p>La clase de prueba cuesta {PRECIOS.prueba} €. {PRUEBA_DESCUENTO} Hay un descuento de {PRECIOS.descuentoFamiliar} € por unidad familiar.</p>
         )}
-        {s.price === 'mayores' && <p>Las condiciones de la cuota te las confirmamos por WhatsApp.</p>}
         {s.price === 'consultar' && <p>Te decimos el precio por WhatsApp según el grupo y los días que quieras venir.</p>}
         <p><a class="more" href="/precios/">Ver precios</a></p>
       </div>

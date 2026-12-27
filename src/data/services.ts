@@ -116,7 +116,7 @@ export const SERVICES: Service[] = [
     section: 'yoga',
     summary: 'Práctica adaptada, a tu ritmo y en compañía.',
     disciplines: ['yoga'],
-    price: 'mayores',
+    price: 'consultar',
     message: info('el yoga para mayores'),
     parent: 'yoga',
   },

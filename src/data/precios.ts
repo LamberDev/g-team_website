@@ -1,6 +1,5 @@
 /**
- * Tarifas del cartel oficial «Tarifas 2025/26» (vigentes, confirmado en diciembre de 2026) más yoga para mayores
- * y las cuotas de yoga y de familias que facilitó el dōjō el 27/12/2026.
+ * Tarifas del cartel oficial «Tarifas 2025/26» (vigentes, confirmado en diciembre de 2026) más las cuotas de yoga y de familias que facilitó el dōjō el 27/12/2026.
  * Única fuente de los precios de toda la web. Lo que no está aquí se consulta
  * por WhatsApp. Las clases privadas se publican como precio orientativo.
  */
@@ -16,7 +15,6 @@ export const PRECIOS = {
   descuentoFamiliar: 5,
   privada: 25,
   privadasCinco: 100,
-  yogaMayores: 30,
   yogaUnDia: 35,
   yogaDosDias: 60,
   /** Yoga para madres y padres + BJJ Kids. El precio ya lleva el descuento. */
@@ -81,7 +79,6 @@ export const TARIFAS = {
     familia('1 día de yoga + 1 día de BJJ Kids', PRECIOS.familiaYoga1Kids1Dia, 5),
     familia('2 días de yoga + 1 día de BJJ Kids', PRECIOS.familiaYoga2Kids1Dia, 10),
   ],
-  mayores: [{ label: 'Yoga para mayores', price: `${PRECIOS.yogaMayores} €` }],
 } satisfies Record<string, Rate[]>;
 
-export type PriceKind = 'bjj' | 'mma' | 'grappling' | 'infantil' | 'yoga' | 'mayores' | 'consultar';
+export type PriceKind = 'bjj' | 'mma' | 'grappling' | 'infantil' | 'yoga' | 'consultar';
