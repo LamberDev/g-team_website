@@ -3,7 +3,7 @@
  * BaseHead — todo el <head> orientado a SEO.
  * Metadatos, canonical, Open Graph, Twitter Cards y JSON-LD.
  */
-import { SITE } from '../consts.ts';
+import { SITE, type Section } from '../consts.ts';
 
 interface Props {
   /** Título completo, o corto (se le añade la marca si cabe). */
@@ -19,6 +19,7 @@ interface Props {
   canonical?: boolean;
   /** JSON-LD adicional (objeto o array de objetos Schema.org). */
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  section?: Section;
 }
 
 const {
@@ -29,7 +30,11 @@ const {
   noindex = false,
   canonical = true,
   jsonLd,
+  section = 'hub',
 } = Astro.props;
+
+const yoga = section === 'yoga';
+const displayFont = yoga ? '/fonts/didot-latin.woff2' : '/fonts/anton-latin.woff2';
 
 const withBrand = title && `${title} | ${SITE.name}`;
 const pageTitle = !title
@@ -88,11 +93,11 @@ const jsonLdBlocks = [siteJsonLd, ...(jsonLd ? [jsonLd].flat() : [])];
 <!-- Charset y viewport -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="theme-color" content="#0B0A0C" />
+<meta name="theme-color" content={yoga ? '#FFFFFF' : '#0B0A0C'} />
 <meta name="generator" content={Astro.generator} />
 
 <!-- Fuentes críticas -->
-<link rel="preload" href="/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
 
 <!-- Primary meta -->

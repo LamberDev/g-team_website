@@ -1,0 +1,476 @@
+/*
+ * La sala: mundo visual de yoga. Blanco, aire y pastel.
+ * Los cinco tonos son los cinco pétalos del logotipo de Spanda Dōjō, aclarados.
+ * Solo afecta a body[data-section='yoga'], al panel de yoga de la portada y a los
+ * bloques .sala-clara (yoga dentro de páginas comunes, en oscuro).
+ */
+@font-face {
+  font-family: 'GFS Didot';
+  src: url('/fonts/didot-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+20AC;
+}
+@font-face {
+  font-family: 'GFS Didot';
+  src: url('/fonts/didot-ext.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+014C-014D;
+}
+
+:root {
+  --salvia: #cfe5da;
+  --cielo: #cbdff1;
+  --lavanda: #dcd3f0;
+  --arena: #f5e0c6;
+  --rosa: #f6d3d6;
+  /* Los mismos tonos, más intensos, para el trazo de los pétalos. */
+  --salvia-linea: #6fa58f;
+  --cielo-linea: #7299c4;
+  --lavanda-linea: #9482c6;
+  --arena-linea: #c99a5b;
+  --rosa-linea: #cf838b;
+  --didot: 'GFS Didot', Didot, 'Bodoni MT', Georgia, serif;
+}
+
+:is(body[data-section='yoga'], .sala-clara) {
+  color-scheme: light;
+  --ink: #fff;
+  --ink-2: #f8f8fb;
+  --surface: #fff;
+  --line: #e4e4ec;
+  --bone: #2b3440;
+  --bone-dim: #4d5866;
+  --muted: #626c7a;
+  --accent: #35695b;
+  --accent-hover: #285247;
+  --accent-text: #35695b;
+  --on-accent: #fff;
+  --radius: 20px;
+  --display: var(--didot);
+  --tone: var(--salvia);
+  --glow: var(--tone);
+}
+.sala-clara {
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  background: linear-gradient(180deg, #fff, color-mix(in srgb, var(--tone) 42%, #fff));
+  color: var(--bone);
+}
+/* Cada modalidad toma el color de un pétalo. */
+body[data-tone='lavanda'] {
+  --tone: var(--lavanda);
+}
+body[data-tone='arena'] {
+  --tone: var(--arena);
+}
+body[data-tone='cielo'] {
+  --tone: var(--cielo);
+}
+
+/* ---------- loto ---------- */
+.lotus {
+  display: block;
+  pointer-events: none;
+}
+.lotus__petal {
+  transform: rotate(var(--a));
+  mix-blend-mode: multiply;
+  fill: color-mix(in srgb, var(--p) 55%, #fff);
+  stroke: var(--l);
+  stroke-width: 1.5;
+}
+.lotus:not(.lotus--large) .lotus__petal {
+  stroke-width: 3;
+}
+.lotus__heart {
+  fill: var(--p);
+  stroke: none;
+}
+.lotus__petal--off {
+  fill: none;
+  stroke: #aab3be;
+}
+.lotus__petal--off .lotus__heart {
+  display: none;
+}
+.lotus__dot {
+  fill: #35695b;
+}
+.lotus__ring {
+  fill: none;
+  stroke: var(--tone, var(--salvia));
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 91 100;
+  transform: rotate(-80deg);
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Una sola inhalación al entrar; dura menos de 5 s y no se repite. */
+  .lotus--large .lotus__petal {
+    animation: abrir 3.6s cubic-bezier(0.3, 0, 0.15, 1) both;
+  }
+  .lotus--large .lotus__ring {
+    animation: trazo 3.6s cubic-bezier(0.3, 0, 0.15, 1) both;
+  }
+  @keyframes abrir {
+    from {
+      transform: rotate(calc(var(--a) * 0.12)) scale(0.82);
+    }
+  }
+}
+
+/* ---------- base ---------- */
+:is(body[data-section='yoga'], .sala-clara) {
+  & :focus-visible {
+    outline-color: var(--accent);
+  }
+  & h1,
+  & h2,
+  & h3 {
+    text-transform: none;
+    letter-spacing: -0.01em;
+    word-spacing: -0.1em;
+  }
+  & h1 {
+    font-size: clamp(2.6rem, 1.8rem + 3.4vw, 4.4rem);
+    line-height: 1.1;
+    margin-bottom: 0.4em;
+  }
+  & h2 {
+    font-size: clamp(1.8rem, 1.5rem + 1.2vw, 2.4rem);
+  }
+  & h3 {
+    font-size: 1.5rem;
+  }
+
+  /* Dos secciones blancas seguidas comparten el aire: sin huecos dobles. */
+  & .section:not(.section--alt, .cta) + .section:not(.section--alt, .cta) {
+    padding-top: 0;
+  }
+
+  /* Botones y enlaces: sin mayúsculas, en redondo. */
+  & .btn {
+    border-radius: 99px;
+    padding-inline: 1.7em;
+    font-family: var(--body);
+    font-weight: 500;
+    font-size: 1rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  & .btn--ghost {
+    border-color: #7b8794;
+  }
+  & .btn--ghost:hover {
+    border-color: var(--accent);
+    background: var(--ink-2);
+  }
+  & .more {
+    font-family: var(--body);
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  /* ---------- cabecera ---------- */
+  & .site-header {
+    background: rgba(255, 255, 255, 0.96);
+  }
+  & .brand {
+    font-size: 1.45rem;
+    letter-spacing: 0;
+    word-spacing: -0.1em;
+    text-transform: none;
+  }
+  & .brand .lotus {
+    width: 50px;
+    height: 32px;
+  }
+  & .site-header nav a:not(.btn) {
+    font-family: var(--body);
+    font-size: 0.98rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  & .site-header nav a:not(.btn):hover,
+  & .site-header nav a:not(.btn)[aria-current] {
+    color: var(--accent-text);
+  }
+  & .header-cta {
+    font-size: 0.95rem;
+  }
+  & .nav-mobile summary {
+    border-color: #7b8794;
+    border-radius: 99px;
+    padding-inline: 1.1rem;
+    font-family: var(--body);
+    font-size: 0.98rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  /* ---------- cabecera de página ---------- */
+  & .page-hero {
+    border-bottom: 0;
+    background: linear-gradient(180deg, #fff, color-mix(in srgb, var(--tone) 42%, #fff));
+  }
+  & .page-hero {
+    padding-bottom: 0;
+  }
+  & .page-hero__lotus {
+    width: min(70vw, 280px);
+    margin-inline: auto;
+  }
+  & .key-facts {
+    display: grid;
+    gap: 1.2rem 2.5rem;
+    margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+    padding-block: 1.6rem;
+    border-top: 1px solid color-mix(in srgb, var(--bone) 16%, transparent);
+  }
+  & .key-facts dt {
+    font-size: 0.9rem;
+    color: var(--bone-dim);
+  }
+  & .key-facts dd {
+    margin: 0;
+    font-weight: 500;
+  }
+
+  /* ---------- secciones ---------- */
+  & .section--alt {
+    border-block: 0;
+  }
+  & .first-class {
+    border-top: 0;
+    background: color-mix(in srgb, var(--tone) 48%, #fff);
+    padding: clamp(1.6rem, 3vw, 2.2rem);
+  }
+  & .first-class h2 {
+    font-size: 1.6rem;
+  }
+  & .first-class ol {
+    color: var(--bone);
+  }
+
+  & .rows li > a,
+  & .rows h3 {
+    font-size: 1.6rem;
+    word-spacing: -0.1em;
+    text-transform: none;
+  }
+  & .rows li {
+    padding-block: 1.6rem;
+  }
+  & .prices dt {
+    font-family: var(--body);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  & .prices dd {
+    font-size: 1.7rem;
+  }
+  & .faq summary {
+    font-weight: 500;
+    padding-block: 1.3rem;
+  }
+
+  /* ---------- horario ---------- */
+  & .timetable__scroll {
+    border-color: transparent;
+    border-radius: var(--radius);
+    padding: 0.5rem 1.2rem 1rem;
+  }
+  & .timetable table {
+    table-layout: fixed;
+    min-width: 760px;
+    font-family: var(--body);
+    text-align: left;
+  }
+  & .timetable caption {
+    padding-inline: 0.4rem;
+    border-bottom: 0;
+    font-weight: 500;
+  }
+  & .timetable th,
+  & .timetable td {
+    border-right: 0;
+    padding: 0.4rem;
+  }
+  & .timetable thead th {
+    font-size: 0.95rem;
+    letter-spacing: 0;
+    text-transform: none;
+    padding-block: 0.8rem;
+  }
+  & .timetable td.on {
+    background: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  & .timetable td.on span {
+    padding: 0.5rem 0.9rem;
+    border-radius: 10px;
+    background: var(--tone);
+  }
+  & .timetable td.on .d-meditacion {
+    background: var(--lavanda);
+  }
+
+  /* ---------- foto de la sala ---------- */
+  & .banner {
+    max-width: none;
+    overflow: visible;
+  }
+  & .banner figcaption {
+    position: static;
+    padding: 0.9rem 0 0;
+    background: none;
+    color: var(--muted);
+    font-family: var(--body);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  & .banner img {
+    border-radius: var(--radius);
+  }
+
+  /* ---------- cierre y pie ---------- */
+  & .cta {
+    color: var(--bone);
+    background: color-mix(in srgb, var(--tone) 62%, #fff);
+  }
+  & .cta :focus-visible {
+    outline-color: var(--bone);
+  }
+  & .cta .btn--dark {
+    background: var(--accent);
+  }
+  & .cta .btn--dark:hover {
+    background: var(--accent-hover);
+  }
+  & .cta .btn--line:hover {
+    background: rgba(255, 255, 255, 0.5);
+  }
+  & .site-footer {
+    border-top: 0;
+  }
+  & .foot-brand {
+    text-transform: none;
+  }
+  & .foot-title {
+    font-family: var(--body);
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+}
+@media (min-width: 700px) {
+  body[data-section='yoga'] .key-facts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (min-width: 900px) {
+  body[data-section='yoga'] .page-hero__in {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+  body[data-section='yoga'] .page-hero__lotus {
+    width: min(100%, 400px);
+    margin-right: 0;
+  }
+}
+
+/* ---------- modalidades: un pétalo para cada una ---------- */
+.petals {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+}
+.petals a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--bone);
+  text-decoration: none;
+}
+.petals a:hover {
+  border-color: var(--petal-line);
+  background: color-mix(in srgb, var(--petal) 30%, #fff);
+  color: var(--bone);
+}
+.petals .lotus {
+  width: 112px;
+  margin-bottom: 1.8rem;
+}
+.petals strong {
+  font-family: var(--didot);
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.2;
+  word-spacing: -0.1em;
+  margin-bottom: 0.4rem;
+}
+.petals span {
+  color: var(--bone-dim);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .petals a {
+    transition:
+      background-color 0.25s,
+      border-color 0.25s;
+  }
+}
+.sala {
+  margin-top: 2.5rem;
+}
+
+/* ---------- portada: el panel de la sala, en claro ---------- */
+.path--yoga {
+  color: #2b3440;
+}
+.path--yoga::after {
+  background: linear-gradient(180deg, rgba(241, 237, 250, 0) 22%, #f1edfa 52%);
+}
+/* La foto ocupa solo la parte alta: así se ve la sala y no la pared. */
+.path--yoga picture {
+  bottom: 46%;
+}
+.path--yoga picture img {
+  object-position: 50% 100%;
+}
+.path--yoga h2 {
+  font-family: var(--didot);
+  font-size: clamp(2.2rem, 1.7rem + 2vw, 3.3rem);
+  text-transform: none;
+  letter-spacing: -0.01em;
+}
+.path--yoga p {
+  color: #3d4754;
+}
+.path--yoga li a {
+  border-color: #7b8794;
+  background: #fff;
+  font-family: var(--body);
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.path--yoga li a:hover {
+  border-color: #35695b;
+  background: var(--salvia);
+  color: #2b3440;
+}
+.path--yoga :focus-visible {
+  outline-color: #35695b;
+}

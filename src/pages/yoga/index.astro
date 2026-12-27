@@ -1,11 +1,20 @@
 ---
 import { Picture } from 'astro:assets';
-import sala from '../../assets/web/sala-yoga.jpg';
+import sala from '../../assets/web/sala-yoga-clara.jpg';
+import Lotus from '../../components/Lotus.astro';
 import ServicePage from '../../layouts/ServicePage.astro';
+import { service } from '../../data/services.ts';
+
+const modalidades = [
+  { ...service('kundalini'), tone: 'lavanda' },
+  { ...service('yoga-kids'), tone: 'arena' },
+  { ...service('yoga-mayores'), tone: 'cielo' },
+] as const;
 ---
 
 <ServicePage
   id="yoga"
+  when="De lunes a jueves, mañana, tarde y noche"
   title="Yoga en Villa de Vallecas | Spanda Dōjō"
   description="Yoga en grupos reducidos en Villa de Vallecas, con franjas de mañana, tarde y noche. Kundalini, yoga infantil y para mayores. Metro Congosto."
   heading="Yoga en Villa de Vallecas"
@@ -18,20 +27,14 @@ import ServicePage from '../../layouts/ServicePage.astro';
     { q: '¿Tengo que llevar esterilla?', a: 'Te lo confirmamos por WhatsApp antes de tu primera clase.' },
     { q: '¿Cuándo es la meditación?', a: 'Los viernes de 18:00 a 19:00.' },
   ]}
-  related={['kundalini', 'yoga-kids', 'yoga-mayores']}
+  related={[]}
 >
   <h2>Para quién es</h2>
   <p>
     Para quien quiere dedicarse un rato a la semana, con clases para diferentes niveles y atención personalizada. Si tus
     días van llenos, las franjas de noche pueden ser tu hueco.
   </p>
-  <h2>Modalidades</h2>
-  <ul>
-    <li><a href="/yoga/kundalini/">Kundalini Yoga</a></li>
-    <li><a href="/yoga/infantil/">Yoga Kids</a></li>
-    <li><a href="/yoga/mayores/">Yoga para mayores</a></li>
-  </ul>
-  <figure class="banner">
+  <figure class="banner sala">
     <Picture
       src={sala}
       alt="Personas descansando sobre esterillas en la sala de yoga del dōjō"
@@ -41,4 +44,22 @@ import ServicePage from '../../layouts/ServicePage.astro';
     />
     <figcaption>La sala de yoga</figcaption>
   </figure>
+  <section class="section" slot="extra">
+    <div class="wrap">
+      <h2>Modalidades</h2>
+      <ul class="petals">
+        {
+          modalidades.map((m) => (
+            <li style={`--petal:var(--${m.tone});--petal-line:var(--${m.tone}-linea)`}>
+              <a href={m.path}>
+                <Lotus focus={m.tone} />
+                <strong>{m.name}</strong>
+                <span>{m.summary}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
 </ServicePage>

@@ -6,8 +6,9 @@
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { SITE, type Section } from '../consts.ts';
+import { SITE, type Section, type Tone } from '../consts.ts';
 import '../styles/global.css';
+import '../styles/yoga.css';
 
 interface Props {
   title?: string;
@@ -19,17 +20,19 @@ interface Props {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   /** Define el color de acento y el carácter visual. */
   section?: Section;
+  /** Color pastel de la página (solo en yoga). */
+  tone?: Tone;
 }
 
-const { section = 'hub', ...head } = Astro.props;
+const { section = 'hub', tone, ...head } = Astro.props;
 ---
 
 <!doctype html>
 <html lang={SITE.lang}>
   <head>
-    <BaseHead {...head} />
+    <BaseHead {...head} section={section} />
   </head>
-  <body data-section={section}>
+  <body data-section={section} data-tone={tone}>
     <Header section={section} />
     <main id="content" tabindex="-1">
       <slot />

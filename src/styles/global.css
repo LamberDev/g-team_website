@@ -82,14 +82,7 @@ body[data-section='tatami'] {
   --radius: 0;
   --glow: rgba(194, 31, 60, 0.2);
 }
-body[data-section='yoga'] {
-  --accent: var(--jade);
-  --accent-hover: var(--jade-2);
-  --accent-text: var(--jade-2);
-  --on-accent: #06130f;
-  --radius: 18px;
-  --glow: rgba(62, 158, 134, 0.18);
-}
+/* La sala (yoga) tiene su propio mundo en claro: ver yoga.css. */
 
 /* ---------- base ---------- */
 *,
@@ -387,6 +380,7 @@ address {
 /* ---------- migas ---------- */
 .crumbs ol {
   display: flex;
+  align-items: baseline;
   flex-wrap: wrap;
   list-style: none;
   margin: 0;
@@ -415,10 +409,6 @@ address {
   stroke-dasharray: 91 100;
   transform: rotate(-80deg);
   transform-origin: center;
-}
-.enso__lotus {
-  stroke-width: 1;
-  opacity: 0.7;
 }
 @media (prefers-reduced-motion: no-preference) {
   .enso__ring {
@@ -625,10 +615,6 @@ body[data-section='tatami'] .page-hero__photo img {
   .page-hero__in:has(> .enso) .page-hero__text {
     max-width: 38rem;
   }
-}
-/* La sala: tipografía algo más serena y centrada en el aire. */
-body[data-section='yoga'] .page-hero {
-  background: radial-gradient(70% 110% at 80% 50%, var(--glow), transparent 70%);
 }
 
 /* ---------- secciones ---------- */

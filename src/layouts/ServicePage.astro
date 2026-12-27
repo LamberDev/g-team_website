@@ -10,9 +10,10 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Cta from '../components/Cta.astro';
 import Enso from '../components/Enso.astro';
 import Faq, { type Question } from '../components/Faq.astro';
+import Lotus from '../components/Lotus.astro';
 import Prices from '../components/Prices.astro';
 import Timetable from '../components/Timetable.astro';
-import { SITE, whatsappUrl } from '../consts.ts';
+import { SITE, whatsappUrl, type Tone } from '../consts.ts';
 import { PRECIOS, PRUEBA_DESCUENTO, TARIFAS, type Rate } from '../data/precios.ts';
 import { service } from '../data/services.ts';
 
@@ -23,14 +24,18 @@ interface Props {
   heading: string;
   lead: string;
   faq: Question[];
-  /** Ids de servicios relacionados. */
+  /** Ids de servicios relacionados; vacío oculta el bloque. */
   related: string[];
   photo?: { src: ImageMetadata; alt: string };
   /** Texto bajo el título de la tabla de horario. */
   scheduleNote?: string;
+  /** Color pastel (solo en yoga). */
+  tone?: Tone;
+  /** Cuándo hay clase, para los datos clave de la cabecera de yoga. */
+  when?: string;
 }
 
-const { id, title, description, heading, lead, faq, related, photo, scheduleNote } = Astro.props;
+const { id, title, description, heading, lead, faq, related, photo, scheduleNote, tone, when = 'Te confirmamos el día y la hora de tu grupo' } = Astro.props;
 const s = service(id);
 const yoga = s.section === 'yoga';
 const parent = s.parent ? service(s.parent) : undefined;
@@ -75,7 +80,7 @@ const jsonLd = {
 };
 ---
 
-<BaseLayout title={title} description={description} section={s.section} jsonLd={jsonLd}>
+<BaseLayout title={title} description={description} section={s.section} tone={tone} jsonLd={jsonLd}>
   <Breadcrumbs items={crumbs} />
 
   <div class:list={['page-hero', { 'page-hero--photo': photo }]}>
@@ -100,11 +105,35 @@ const jsonLd = {
             fetchpriority="high"
             pictureAttributes={{ class: 'page-hero__photo' }}
           />
+        ) : yoga ? (
+          <Lotus large focus={tone} class="page-hero__lotus" />
         ) : (
-          <Enso class="page-hero__enso" lotus={yoga} />
+          <Enso class="page-hero__enso" />
         )
       }
     </div>
+    {
+      yoga && (
+        <div class="wrap">
+          <dl class="key-facts">
+            <div>
+              <dt>Cuándo</dt>
+              <dd>{when}</dd>
+            </div>
+            <div>
+              <dt>Grupos</dt>
+              <dd>Reducidos, con atención cercana</dd>
+            </div>
+            <div>
+              <dt>Dónde</dt>
+              <dd>
+                {SITE.contact.streetAddress}, Metro {SITE.contact.metro}
+              </dd>
+            </div>
+          </dl>
+        </div>
+      )
+    }
   </div>
 
   <section class="section">
@@ -124,6 +153,8 @@ const jsonLd = {
       </aside>
     </div>
   </section>
+
+  <slot name="extra" />
 
   <section class="section section--alt" id="horario">
     <div class="wrap">
@@ -156,21 +187,23 @@ const jsonLd = {
 
   <Faq items={faq} />
 
-  <section class="section section--tight">
-    <div class="wrap">
-      <h2>También te puede interesar</h2>
-      <ul class="rows">
-        {
-          related.map(service).map((r) => (
-            <li>
-              <a href={r.path}>{r.name}</a>
-              <p>{r.summary}</p>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
+  {related.length > 0 && (
+    <section class="section section--tight">
+      <div class="wrap">
+        <h2>También te puede interesar</h2>
+        <ul class="rows">
+          {
+            related.map(service).map((r) => (
+              <li>
+                <a href={r.path}>{r.name}</a>
+                <p>{r.summary}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+  )}
 
   <Cta
     title={yoga ? '¿Hablamos?' : 'Ven a probar'}

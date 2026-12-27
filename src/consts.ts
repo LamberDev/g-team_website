@@ -62,4 +62,7 @@ export const whatsappUrl = (message: string): string =>
 /** Sección visual de una página (define el color de acento). */
 export type Section = 'hub' | 'tatami' | 'yoga';
 
+/** Pétalos del logotipo en pastel: uno por modalidad de yoga (ver styles/yoga.css). */
+export type Tone = 'salvia' | 'lavanda' | 'arena' | 'cielo';
+
 export type SiteConfig = typeof SITE;

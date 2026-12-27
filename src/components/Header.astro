@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import emblema from '../assets/web/emblema-gteam.png';
+import Lotus from './Lotus.astro';
 import { SITE, whatsappUrl, type Section } from '../consts.ts';
 
 interface Props {
@@ -32,7 +33,13 @@ const cta = {
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-current={path === '/' ? 'page' : undefined}>
-      <Image src={emblema} alt="" width={32} height={41} densities={[1, 2]} loading="eager" />
+      {
+        section === 'yoga' ? (
+          <Lotus />
+        ) : (
+          <Image src={emblema} alt="" width={32} height={41} densities={[1, 2]} loading="eager" />
+        )
+      }
       <span>{SITE.name}</span>
     </a>
 
