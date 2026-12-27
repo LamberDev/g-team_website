@@ -1,7 +1,8 @@
 /*
  * La sala: mundo visual de yoga. Blanco, aire y pastel.
  * Los cinco tonos son los cinco pétalos del logotipo de Spanda Dōjō, aclarados.
- * Solo afecta a body[data-section='yoga'] y al panel de yoga de la portada.
+ * Solo afecta a body[data-section='yoga'], al panel de yoga de la portada y a los
+ * bloques .sala-clara (yoga dentro de páginas comunes, en oscuro).
  */
 @font-face {
   font-family: 'GFS Didot';
@@ -27,7 +28,7 @@
   --didot: 'GFS Didot', Didot, 'Bodoni MT', Georgia, serif;
 }
 
-body[data-section='yoga'] {
+:is(body[data-section='yoga'], .sala-clara) {
   color-scheme: light;
   --ink: #fff;
   --ink-2: #f8f8fb;
@@ -44,6 +45,11 @@ body[data-section='yoga'] {
   --display: var(--didot);
   --tone: var(--salvia);
   --glow: var(--tone);
+}
+.sala-clara {
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  background: linear-gradient(180deg, #fff, color-mix(in srgb, var(--tone) 42%, #fff));
+  color: var(--bone);
 }
 /* Cada modalidad toma el color de un pétalo. */
 body[data-tone='lavanda'] {
@@ -99,7 +105,7 @@ body[data-tone='cielo'] {
 }
 
 /* ---------- base ---------- */
-body[data-section='yoga'] {
+:is(body[data-section='yoga'], .sala-clara) {
   & :focus-visible {
     outline-color: var(--accent);
   }

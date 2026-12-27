@@ -96,10 +96,11 @@ El diseño inicial de la home no convence. Se instalan dos skills de diseño (en
 
 ---
 
-## D-007 — Estética propia para Yoga — **PROPUESTA (pendiente de visto bueno)**
+## D-007 — Estética propia para Yoga — **✅ DECIDIDA**
 
 La sección de yoga pasa a fondo blanco con tonos pastel; el tatami y el resto de
-la web siguen en oscuro.
+la web siguen en oscuro. En las páginas comunes (Horarios, Precios, El Dōjō), solo
+el bloque de yoga va en claro, con la clase `sala-clara`.
 
 - **Color y símbolo:** salen del logotipo de Spanda Dōjō (loto de cinco pétalos).
   Cada pétalo, aclarado, da color a una página: salvia (yoga), lavanda
