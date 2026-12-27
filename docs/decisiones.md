@@ -108,7 +108,8 @@ el bloque de yoga va en claro, con la clase `sala-clara`.
   pétalo (morado, marrón o azul) y deja los demás en gris.
 - **Logotipo:** el oficial, en `src/assets/brand/spanda-dojo.svg` (vectorial, sacado
   de `logo_spanda_[142321].pdf` de Drive). Completo en la cabecera de `/yoga/`; solo
-  el loto, a color, en la barra superior de las páginas de yoga.
+  el loto, a color, en la barra superior de las páginas de yoga. `public/logo.png`,
+  el que leen los buscadores, es el mismo sobre blanco (1024 × 1024).
 - **Tipografía:** GFS Didot autoalojada (licencia SIL OFL), cercana a la letra
   del logotipo. El texto sigue en Archivo.
 - **Lo que se mantiene:** estructura, componentes, ensō y verde jade de los botones.
