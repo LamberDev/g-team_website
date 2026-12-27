@@ -278,6 +278,22 @@ p{margin:0}
 .reveal.in{opacity:1;transform:none}
 .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+/* ---- horario semanal ---- */
+.sched-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+.sched{display:grid;grid-template-columns:92px repeat(5,minmax(88px,1fr));gap:6px;min-width:660px}
+.sched-day{font-family:"Oswald",sans-serif;text-transform:uppercase;letter-spacing:.18em;font-size:.74rem;color:var(--muted);text-align:center;padding:4px 0 10px}
+.sched-time{display:flex;flex-direction:column;justify-content:center;padding:10px 8px}
+.sched-time b{font-family:"Oswald",sans-serif;font-weight:600;font-size:.92rem;color:var(--bone-dim)}
+.sched-time i{font-style:normal;font-size:.72rem;color:var(--muted)}
+.sched-cell{display:flex;align-items:center;justify-content:center;min-height:64px;background:var(--surface);border:1px solid var(--line);color:var(--bone);position:relative;transition:background .18s ease,border-color .18s ease,transform .18s ease;padding:8px;text-align:center}
+.sched-cell b{font-family:"Oswald",sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:.86rem;display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.sched-cell b i{font-style:normal;font-size:.6rem;letter-spacing:.14em;color:var(--muted);font-weight:500}
+a.sched-cell::after{content:"";position:absolute;left:7px;top:7px;width:7px;height:7px;border-radius:50%;background:var(--jade)}
+a.sched-cell:hover{background:var(--jade);border-color:var(--jade);transform:translateY(-2px)}
+a.sched-cell:hover b,a.sched-cell:hover b i{color:#fff}
+a.sched-cell:hover::after{background:#fff}
+a.sched-cell:focus-visible{outline:3px solid var(--jade);outline-offset:2px}
+.sched-cell.is-empty{background:transparent;opacity:.4}
 </style>
 </head>
 <body>
@@ -556,12 +572,70 @@ p{margin:0}
         <div>
           <p class="eyebrow eyebrow--c">06 — Horario</p>
           <h3>Encuentra tu clase</h3>
-          <p>La <b style="color:var(--bone)">Sala Yoga</b> tiene su propio horario, distinto al del tatami. Los horarios pueden variar durante el curso. Escríbenos y te decimos la mejor clase para empezar según tu edad y nivel.</p>
+          <p>La <b style="color:var(--bone)">Sala Yoga</b> tiene su propio horario, distinto al del tatami. Los horarios pueden variar durante el curso. Pulsa una clase para preguntar por ella; te decimos qué grupo encaja con tu edad y nivel.</p>
         </div>
         <div class="horario__cta">
-          <a class="btn btn--primary" href="https://wa.me/34620480891?text=Hola%20%F0%9F%99%8F%20Soy%20_____.%20Me%20gustar%C3%ADa%20saber%20los%20horarios%20de%20Yoga%20en%20Spanda%20D%C5%8Dj%C5%8D%20y%20reservar%20una%20clase%20de%20prueba." target="_blank" rel="noopener">Pide el horario por WhatsApp</a>
+          <a class="btn btn--primary" href="https://wa.me/34620480891?text=Hola%20%F0%9F%99%8F%20Soy%20_____.%20Me%20gustar%C3%ADa%20saber%20los%20horarios%20de%20Yoga%20en%20Spanda%20D%C5%8Dj%C5%8D%20y%20reservar%20una%20clase%20de%20prueba." target="_blank" rel="noopener">Pregunta por WhatsApp</a>
           <a class="btn btn--ghost" href="#visitanos">Cómo llegar</a>
         </div>
+      </div>
+      <div class="sched-scroll" style="margin-top:28px">
+      <div class="sched">
+        <span class="sched-corner" aria-hidden="true"></span>
+        <span class="sched-day">Lun</span>
+        <span class="sched-day">Mar</span>
+        <span class="sched-day">Mié</span>
+        <span class="sched-day">Jue</span>
+        <span class="sched-day">Vie</span>
+        <span class="sched-time"><b>9:45</b><i>10:45</i></span>
+        <span class="sched-cell is-empty" aria-hidden="true"></span>
+        <a class="sched-cell t-yoga" href="https://wa.me/34620480891?text=Hola%20%F0%9F%99%8F%20Soy%20_____.%20Me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20la%20clase%20de%20yoga%20del%20martes%20a%20las%209%3A45%20en%20Spanda%20D%C5%8Dj%C5%8D." target="_blank" rel="noopener" aria-label="Preguntar por yoga del martes a las 9:45 por WhatsApp"><b>Yoga</b></a>
+        <span class="sched-cell is-empty" aria-hidden="true"></span>
+        <a class="sched-cell t-yoga" href="https://wa.me/34620480891?text=Hola%20%F0%9F%99%8F%20Soy%20_____.%20Me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20la%20clase%20de%20yoga%20del%20jueves%20a%20las%209%3A45%20en%20Spanda%20D%C5%8Dj%C5%8D." target="_blank" rel="noopener" aria-label="Preguntar por yoga del jueves a las 9:45 por WhatsApp"><b>Yoga</b></a>
+        <span class="sched-cell is-empty" aria-hidden="true"></span>
+        <span class="sched-time"><b>11:20</b><i>12:20</i></span>
+        <span class="sched-cell is-empty" aria-hidden="true"></span>
+        <a class="sched-cell t-yoga" href="https://wa.me/34620480891?text=Hola%20%F0%9F%99%8F%20Soy%20_____.%20Me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20la%20clase%20de%20yoga%20del%20martes%20a%20las%2011%3A20%20en%20Spanda%20D%C5%8Dj%C5%8D." target="_blank" rel="noopener" aria-label="Preguntar por yoga del martes a las 11:20 por WhatsApp"><b>Yoga</b></a>
+        <span class="sched-cell is-empty" aria-hidden="true"></span>
+        <a class="sched-cell t-yoga" href="https://wa.me/34620480891?text=Hola%20%F0%9F%99%8F%20Soy%20_____.%20Me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20la%20clase%20de%20yoga%20del%20jueves%20a%20las%2011%3A20%20en%20Spanda%20D%C5%8Dj%C5%8D." target="_blank" rel="noopener" aria-label="Preguntar por yoga del jueves a las 11:20 por WhatsApp"><b>Yoga</b></a>
+        <span class="sched-cell is-empty" aria-hidden="true"></span>
+        <span class="sched-time"><b>17:30</b><i>18:30</i></span>
+        <a class="sched-cell t-yoga" href="https://wa.me/34620480891?text=Hola%20%F0%9F%99%8F%20Soy%20_____.%20Me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20la%20clase%20de%20yoga%20del%20lunes%20a%20las%2017%3A30%20en%20Spanda%20D%C5%8Dj%C5%8D." target="_blank" rel="noopener" aria-label="Preguntar por yoga del lunes a las 17:30 por WhatsApp"><b>Yoga</b></a>
+        <span class="sched-cell is-empty" aria-hidden="true"></span>
+        <a class="sched-cell t-yoga" href="https://wa.me/34620480891?text=Hola%20%F0%9F%99%8F%20Soy%20_____.%20Me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20la%20clase%20de%20yoga%20del%20mi%C3%A9rcoles%20a%20las%2017%3A30%20en%20Spanda%20D%C5%8Dj%C5%8D." target="_blank" rel="noopener" aria-label="Preguntar por yoga del miércoles a las 17:30 por WhatsApp"><b>Yoga</b></a>
+        <span class="sched-cell is-empty" aria-hidden="true"></span>
+        <span class="sched-cell is-empty" aria-hidden="true"></span>
+        <span class="sched-time"><b>18:00</b><i>19:00</i></span>
+        <span class="sched-cell is-empty" aria-hidden="true"></span>
+        <span class="sched-cell is-empty" aria-hidden="true"></span>
+        <span class="sched-cell is-empty" aria-hidden="true"></span>
+        <span class="sched-cell is-empty" aria-hidden="true"></span>
+        <a class="sched-cell t-med" href="https://wa.me/34620480891?text=Hola%20%F0%9F%99%8F%20Soy%20_____.%20Me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20la%20clase%20de%20meditaci%C3%B3n%20del%20viernes%20a%20las%2018%3A00%20en%20Spanda%20D%C5%8Dj%C5%8D." target="_blank" rel="noopener" aria-label="Preguntar por meditación del viernes a las 18:00 por WhatsApp"><b>Meditación</b></a>
+        <span class="sched-time"><b>18:30</b><i>19:30</i></span>
+        <span class="sched-cell is-empty" aria-hidden="true"></span>
+        <a class="sched-cell t-yoga" href="https://wa.me/34620480891?text=Hola%20%F0%9F%99%8F%20Soy%20_____.%20Me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20la%20clase%20de%20yoga%20del%20martes%20a%20las%2018%3A30%20en%20Spanda%20D%C5%8Dj%C5%8D." target="_blank" rel="noopener" aria-label="Preguntar por yoga del martes a las 18:30 por WhatsApp"><b>Yoga</b></a>
+        <span class="sched-cell is-empty" aria-hidden="true"></span>
+        <a class="sched-cell t-yoga" href="https://wa.me/34620480891?text=Hola%20%F0%9F%99%8F%20Soy%20_____.%20Me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20la%20clase%20de%20yoga%20del%20jueves%20a%20las%2018%3A30%20en%20Spanda%20D%C5%8Dj%C5%8D." target="_blank" rel="noopener" aria-label="Preguntar por yoga del jueves a las 18:30 por WhatsApp"><b>Yoga</b></a>
+        <span class="sched-cell is-empty" aria-hidden="true"></span>
+        <span class="sched-time"><b>18:40</b><i>19:40</i></span>
+        <span class="sched-cell is-empty" aria-hidden="true"></span>
+        <span class="sched-cell is-empty" aria-hidden="true"></span>
+        <a class="sched-cell t-yoga" href="https://wa.me/34620480891?text=Hola%20%F0%9F%99%8F%20Soy%20_____.%20Me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20la%20clase%20de%20yoga%20del%20mi%C3%A9rcoles%20a%20las%2018%3A40%20en%20Spanda%20D%C5%8Dj%C5%8D." target="_blank" rel="noopener" aria-label="Preguntar por yoga del miércoles a las 18:40 por WhatsApp"><b>Yoga</b></a>
+        <span class="sched-cell is-empty" aria-hidden="true"></span>
+        <span class="sched-cell is-empty" aria-hidden="true"></span>
+        <span class="sched-time"><b>20:00</b><i>21:00</i></span>
+        <a class="sched-cell t-yoga" href="https://wa.me/34620480891?text=Hola%20%F0%9F%99%8F%20Soy%20_____.%20Me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20la%20clase%20de%20yoga%20del%20lunes%20a%20las%2020%3A00%20en%20Spanda%20D%C5%8Dj%C5%8D." target="_blank" rel="noopener" aria-label="Preguntar por yoga del lunes a las 20:00 por WhatsApp"><b>Yoga</b></a>
+        <span class="sched-cell is-empty" aria-hidden="true"></span>
+        <a class="sched-cell t-yoga" href="https://wa.me/34620480891?text=Hola%20%F0%9F%99%8F%20Soy%20_____.%20Me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20la%20clase%20de%20yoga%20del%20mi%C3%A9rcoles%20a%20las%2020%3A00%20en%20Spanda%20D%C5%8Dj%C5%8D." target="_blank" rel="noopener" aria-label="Preguntar por yoga del miércoles a las 20:00 por WhatsApp"><b>Yoga</b></a>
+        <span class="sched-cell is-empty" aria-hidden="true"></span>
+        <span class="sched-cell is-empty" aria-hidden="true"></span>
+        <span class="sched-time"><b>21:15</b><i>22:15</i></span>
+        <a class="sched-cell t-yoga" href="https://wa.me/34620480891?text=Hola%20%F0%9F%99%8F%20Soy%20_____.%20Me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20la%20clase%20de%20yoga%20del%20lunes%20a%20las%2021%3A15%20en%20Spanda%20D%C5%8Dj%C5%8D." target="_blank" rel="noopener" aria-label="Preguntar por yoga del lunes a las 21:15 por WhatsApp"><b>Yoga</b></a>
+        <span class="sched-cell is-empty" aria-hidden="true"></span>
+        <a class="sched-cell t-yoga" href="https://wa.me/34620480891?text=Hola%20%F0%9F%99%8F%20Soy%20_____.%20Me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20la%20clase%20de%20yoga%20del%20mi%C3%A9rcoles%20a%20las%2021%3A15%20en%20Spanda%20D%C5%8Dj%C5%8D." target="_blank" rel="noopener" aria-label="Preguntar por yoga del miércoles a las 21:15 por WhatsApp"><b>Yoga</b></a>
+        <span class="sched-cell is-empty" aria-hidden="true"></span>
+        <span class="sched-cell is-empty" aria-hidden="true"></span>
+      </div>
       </div>
     </div>
   </section>
