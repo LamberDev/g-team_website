@@ -1,11 +1,12 @@
-name: Deploy prototypes to GitHub Pages
+name: Deploy site to GitHub Pages
 
 on:
   push:
     branches: [main]
-    paths:
-      - "prototypes/**"
-      - ".github/workflows/pages.yml"
+    paths-ignore:
+      - "docs/**"
+      - "**/*.md"
+      - ".claude/**"
   workflow_dispatch:
 
 permissions:
@@ -27,13 +28,31 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Check SEO
+        run: npm run check:seo
+
+      - name: Adapt to GitHub Pages
+        run: npm run build:pages
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload prototypes as Pages artifact
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: prototypes
+          path: dist
 
       - name: Deploy to GitHub Pages
         id: deployment

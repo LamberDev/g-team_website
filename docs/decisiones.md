@@ -114,6 +114,19 @@ el bloque de yoga va en claro, con la clase `sala-clara`.
 
 ---
 
+## D-008 — Publicación en GitHub Pages — **✅ DECIDIDA**
+
+La web se publica en `https://lamberdev.github.io/g-team_website/` con cada
+cambio en `main` (`.github/workflows/pages.yml`).
+
+- `scripts/build-pages.mjs` adapta las rutas a esa subcarpeta y marca las páginas
+  como `noindex`, para no competir en Google con spandadojo.com.
+- Los prototipos pasan a `/prototypes/`.
+- Las redirecciones 301 de la web antigua no funcionan en GitHub Pages: el paso al
+  dominio real sigue el plan de «Lanzamiento» de `arquitectura-web.md`.
+
+---
+
 ## D-003 — Contenido de vídeo — **ABIERTA**
 
 El stack ya soporta vídeo autoalojado (`SelfHostedVideo.astro`) y YouTube diferido
