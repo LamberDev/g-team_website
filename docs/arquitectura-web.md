@@ -68,8 +68,8 @@ dice con naturalidad ("te indicamos tu grupo por WhatsApp"), sin suponer nada.
   en spandadojo.com. Las cifras, bios, precios y nombres de los `prototypes/` son
   ficticios y no se usan (Jorge Herrera, Álvaro Ruiz, 55 €, 75 €, +120 alumnos,
   2 tatamis, medallas AJP…).
-- Precios: los de `negocio.md` §3.bis (en código, `src/data/precios.ts`). Resto
-  de yoga: consultar. Clases privadas: solo como precio orientativo.
+- Precios: los de `negocio.md` §3.bis (en código, `src/data/precios.ts`).
+  Kundalini, Yoga Kids y mayores: consultar. Clases privadas: solo como precio orientativo.
 - Sin promesas de salud ni de curación (yoga, aceites).
 - Sin nota ni número de reseñas escritos (caducan) y sin `aggregateRating`.
 - Fotos: solo `src/assets/web/`. Las originales muestran caras de menores y

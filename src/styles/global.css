@@ -804,7 +804,6 @@ body[data-section='tatami'] .page-hero__photo img {
 }
 .prices div {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
   gap: 0.5rem 1.5rem;
@@ -816,10 +815,22 @@ body[data-section='tatami'] .page-hero__photo img {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+.prices ~ h3 {
+  margin-top: 2.4rem;
+}
+.prices small {
+  display: block;
+  font-family: var(--body);
+  font-size: 0.9rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+}
 .prices dd {
   margin: 0;
+  flex-shrink: 0;
   font-family: var(--display);
-  font-size: 1.8rem;
+  font-size: clamp(1.4rem, 1.1rem + 1.3vw, 1.8rem);
   color: var(--accent-text);
 }
 

@@ -3,6 +3,7 @@ import { Picture } from 'astro:assets';
 import sala from '../../assets/web/sala-yoga-clara.jpg';
 import Lotus from '../../components/Lotus.astro';
 import ServicePage from '../../layouts/ServicePage.astro';
+import { PRECIOS } from '../../data/precios.ts';
 import { service } from '../../data/services.ts';
 
 const modalidades = [
@@ -15,6 +16,7 @@ const modalidades = [
 <ServicePage
   id="yoga"
   when="De lunes a jueves, mañana, tarde y noche"
+  priceFact={`Desde ${PRECIOS.yogaUnDia} € al mes`}
   title="Yoga en Villa de Vallecas | Spanda Dōjō"
   description="Yoga en grupos reducidos en Villa de Vallecas, con franjas de mañana, tarde y noche. Kundalini, yoga infantil y para mayores. Metro Congosto."
   heading="Yoga en Villa de Vallecas"
@@ -23,7 +25,7 @@ const modalidades = [
   faq={[
     { q: '¿Hay clases por la noche?', a: 'Sí. Lunes y miércoles hay yoga de 20:00 a 21:00 y de 21:15 a 22:15.' },
     { q: '¿Cómo son de grandes los grupos?', a: 'Trabajamos en grupos reducidos, que permiten un seguimiento más cercano.' },
-    { q: '¿Cuánto cuesta?', a: 'El yoga para mayores son 30 €. Para el resto de modalidades, consúltanos por WhatsApp.' },
+    { q: '¿Cuánto cuesta?', a: `Un día a la semana son ${PRECIOS.yogaUnDia} € al mes y dos días, ${PRECIOS.yogaDosDias} €. Para Kundalini, Yoga Kids y mayores, consúltanos por WhatsApp.` },
     { q: '¿Tengo que llevar esterilla?', a: 'Te lo confirmamos por WhatsApp antes de tu primera clase.' },
     { q: '¿Cuándo es la meditación?', a: 'Los viernes de 18:00 a 19:00.' },
   ]}

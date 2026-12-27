@@ -81,7 +81,7 @@ export const SERVICES: Service[] = [
     section: 'yoga',
     summary: 'Clases en grupos reducidos, con franjas de mañana, tarde y noche.',
     disciplines: ['yoga', 'meditacion'],
-    price: 'consultar',
+    price: 'yoga',
     message: SITE.messages.yoga,
   },
   {
@@ -116,7 +116,7 @@ export const SERVICES: Service[] = [
     section: 'yoga',
     summary: 'Práctica adaptada, a tu ritmo y en compañía.',
     disciplines: ['yoga'],
-    price: 'mayores',
+    price: 'consultar',
     message: info('el yoga para mayores'),
     parent: 'yoga',
   },

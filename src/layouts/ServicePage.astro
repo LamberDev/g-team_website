@@ -33,9 +33,11 @@ interface Props {
   tone?: Tone;
   /** Cuándo hay clase, para los datos clave de la cabecera de yoga. */
   when?: string;
+  /** Precio resumido para esos datos clave. */
+  priceFact?: string;
 }
 
-const { id, title, description, heading, lead, faq, related, photo, scheduleNote, tone, when = 'Te confirmamos el día y la hora de tu grupo' } = Astro.props;
+const { id, title, description, heading, lead, faq, related, photo, scheduleNote, tone, when = 'Te confirmamos el día y la hora de tu grupo', priceFact } = Astro.props;
 const s = service(id);
 const yoga = s.section === 'yoga';
 const parent = s.parent ? service(s.parent) : undefined;
@@ -48,23 +50,20 @@ const url = new URL(s.path, SITE.url).toString();
 
 // Solo se publican ofertas con precio confirmado.
 const rates: Rate[] | undefined = s.price === 'consultar' ? undefined : TARIFAS[s.price];
-const offers =
-  s.price === 'mayores'
-    ? [{ '@type': 'Offer', name: s.name, price: PRECIOS.yogaMayores, priceCurrency: 'EUR' }]
-    : rates
-        ?.filter((r) => r.monthly)
-        .map((r) => ({
-          '@type': 'Offer',
-          name: r.label,
-          price: r.monthly,
-          priceCurrency: 'EUR',
-          priceSpecification: {
-            '@type': 'UnitPriceSpecification',
-            price: r.monthly,
-            priceCurrency: 'EUR',
-            unitCode: 'MON',
-          },
-        }));
+const offers = rates
+  ?.filter((r) => r.monthly)
+  .map((r) => ({
+    '@type': 'Offer',
+    name: r.label,
+    price: r.monthly,
+    priceCurrency: 'EUR',
+    priceSpecification: {
+      '@type': 'UnitPriceSpecification',
+      price: r.monthly,
+      priceCurrency: 'EUR',
+      unitCode: 'MON',
+    },
+  }));
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -124,6 +123,12 @@ const jsonLd = {
               <dt>Grupos</dt>
               <dd>Reducidos, con atención cercana</dd>
             </div>
+            {priceFact && (
+              <div>
+                <dt>Precio</dt>
+                <dd>{priceFact}</dd>
+              </div>
+            )}
             <div>
               <dt>Dónde</dt>
               <dd>
@@ -174,11 +179,17 @@ const jsonLd = {
       <h2>Precio</h2>
       <div>
         {rates && <Prices rates={rates} />}
+        {(s.price === 'yoga' || s.price === 'infantil') && (
+          <>
+            <h3>Para madres, padres y familias</h3>
+            <p>Yoga para ti y BJJ Kids para tu peque, con descuento.</p>
+            <Prices rates={TARIFAS.familias} />
+          </>
+        )}
         {!yoga && s.price !== 'infantil' && <p>Si te apuntas, te descontamos del primer mes los {PRECIOS.prueba} € de la clase de prueba.</p>}
         {s.price === 'infantil' && (
           <p>La clase de prueba cuesta {PRECIOS.prueba} €. {PRUEBA_DESCUENTO} Hay un descuento de {PRECIOS.descuentoFamiliar} € por unidad familiar.</p>
         )}
-        {s.price === 'mayores' && <p>Las condiciones de la cuota te las confirmamos por WhatsApp.</p>}
         {s.price === 'consultar' && <p>Te decimos el precio por WhatsApp según el grupo y los días que quieras venir.</p>}
         <p><a class="more" href="/precios/">Ver precios</a></p>
       </div>
