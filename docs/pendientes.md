@@ -13,3 +13,5 @@ Tareas acordadas y todavía sin hacer. Al terminar una, márcala con `[x]`.
     actividades.
 - [ ] **Precios: aclarar dos tarifas con el dōjō.** Qué incluye «Full + pesas», y
   si el descuento familiar de 5 € es por persona o por familia y si es mensual.
+- [ ] **Yoga: usar los carteles de eventos.** Guardados en
+  `src/assets/yoga/eventos/`. Falta decidir dónde van y confirmar los permisos.
