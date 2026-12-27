@@ -1,6 +1,6 @@
 /*
  * La sala: mundo visual de yoga. Blanco, aire y pastel.
- * Los cinco tonos son los cinco pétalos del logotipo de Spanda Dōjō, aclarados.
+ * Los tonos parten de los pétalos del logotipo de Spanda Dōjō, aclarados.
  * Solo afecta a body[data-section='yoga'], al panel de yoga de la portada y a los
  * bloques .sala-clara (yoga dentro de páginas comunes, en oscuro).
  */
@@ -24,13 +24,11 @@
   --cielo: #cbdff1;
   --lavanda: #dcd3f0;
   --arena: #f5e0c6;
-  --rosa: #f6d3d6;
-  /* Los mismos tonos, más intensos, para el trazo de los pétalos. */
+  /* Los mismos tonos, más intensos, para los bordes. */
   --salvia-linea: #6fa58f;
   --cielo-linea: #7299c4;
   --lavanda-linea: #9482c6;
   --arena-linea: #c99a5b;
-  --rosa-linea: #cf838b;
   --didot: 'GFS Didot', Didot, 'Bodoni MT', Georgia, serif;
 }
 
@@ -72,53 +70,6 @@ body[data-tone='cielo'] {
 .lotus {
   display: block;
   pointer-events: none;
-}
-.lotus__petal {
-  transform: rotate(var(--a));
-  mix-blend-mode: multiply;
-  fill: color-mix(in srgb, var(--p) 55%, #fff);
-  stroke: var(--l);
-  stroke-width: 1.5;
-}
-.lotus:not(.lotus--large) .lotus__petal {
-  stroke-width: 3;
-}
-.lotus__heart {
-  fill: var(--p);
-  stroke: none;
-}
-.lotus__petal--off {
-  fill: none;
-  stroke: #aab3be;
-}
-.lotus__petal--off .lotus__heart {
-  display: none;
-}
-.lotus__dot {
-  fill: #35695b;
-}
-.lotus__ring {
-  fill: none;
-  stroke: var(--tone, var(--salvia));
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-dasharray: 91 100;
-  transform: rotate(-80deg);
-  transform-origin: center;
-}
-@media (prefers-reduced-motion: no-preference) {
-  /* Una sola inhalación al entrar; dura menos de 5 s y no se repite. */
-  .lotus--large .lotus__petal {
-    animation: abrir 3.6s cubic-bezier(0.3, 0, 0.15, 1) both;
-  }
-  .lotus--large .lotus__ring {
-    animation: trazo 3.6s cubic-bezier(0.3, 0, 0.15, 1) both;
-  }
-  @keyframes abrir {
-    from {
-      transform: rotate(calc(var(--a) * 0.12)) scale(0.82);
-    }
-  }
 }
 
 /* ---------- base ---------- */
@@ -186,8 +137,8 @@ body[data-tone='cielo'] {
     text-transform: none;
   }
   & .brand .lotus {
-    width: 50px;
-    height: 32px;
+    width: 48px;
+    height: 35px;
   }
   & .site-header nav a:not(.btn) {
     font-family: var(--body);

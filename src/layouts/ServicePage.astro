@@ -15,6 +15,7 @@ import Lotus from '../components/Lotus.astro';
 import Plans from '../components/Plans.astro';
 import Prices from '../components/Prices.astro';
 import Timetable from '../components/Timetable.astro';
+import logo from '../assets/brand/spanda-dojo.svg';
 import { SITE, whatsappUrl, type Tone } from '../consts.ts';
 import { PRECIOS, PRUEBA_DESCUENTO, TARIFAS, type Rate } from '../data/precios.ts';
 import { service } from '../data/services.ts';
@@ -106,8 +107,16 @@ const jsonLd = {
             fetchpriority="high"
             pictureAttributes={{ class: 'page-hero__photo' }}
           />
+        ) : tone ? (
+          <Lotus focus={tone} class="page-hero__lotus" />
         ) : yoga ? (
-          <Lotus large focus={tone} class="page-hero__lotus" />
+          <img
+            class="page-hero__lotus"
+            src={logo.src}
+            alt="Logotipo de Spanda Dōjō, Jiu Jitsu Brasileño y Yoga"
+            width={574}
+            height={414}
+          />
         ) : (
           <Enso class="page-hero__enso" />
         )

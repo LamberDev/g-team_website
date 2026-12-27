@@ -103,9 +103,12 @@ la web siguen en oscuro. En las páginas comunes (Horarios, Precios, El Dōjō),
 el bloque de yoga va en claro, con la clase `sala-clara`.
 
 - **Color y símbolo:** salen del logotipo de Spanda Dōjō (loto de cinco pétalos).
-  Cada pétalo, aclarado, da color a una página: salvia (yoga), lavanda
-  (Kundalini), arena (Kids) y cielo (mayores). El loto de cada
-  página destaca su pétalo y deja los demás en línea.
+  Cada página de modalidad toma un tono pastel: lavanda (Kundalini), arena (Kids)
+  y cielo (mayores); la principal, salvia. El loto de cada modalidad destaca su
+  pétalo (morado, marrón o azul) y deja los demás en gris.
+- **Logotipo:** el oficial, en `src/assets/brand/spanda-dojo.svg` (vectorial, sacado
+  de `logo_spanda_[142321].pdf` de Drive). Completo en la cabecera de `/yoga/`; solo
+  el loto, a color, en la barra superior de las páginas de yoga.
 - **Tipografía:** GFS Didot autoalojada (licencia SIL OFL), cercana a la letra
   del logotipo. El texto sigue en Archivo.
 - **Lo que se mantiene:** estructura, componentes, ensō y verde jade de los botones.
