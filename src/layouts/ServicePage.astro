@@ -31,9 +31,11 @@ interface Props {
   scheduleNote?: string;
   /** Color pastel (solo en yoga). */
   tone?: Tone;
+  /** Cuándo hay clase, para los datos clave de la cabecera de yoga. */
+  when?: string;
 }
 
-const { id, title, description, heading, lead, faq, related, photo, scheduleNote, tone } = Astro.props;
+const { id, title, description, heading, lead, faq, related, photo, scheduleNote, tone, when = 'Te confirmamos el día y la hora de tu grupo' } = Astro.props;
 const s = service(id);
 const yoga = s.section === 'yoga';
 const parent = s.parent ? service(s.parent) : undefined;
@@ -104,12 +106,34 @@ const jsonLd = {
             pictureAttributes={{ class: 'page-hero__photo' }}
           />
         ) : yoga ? (
-          <Lotus large class="page-hero__lotus" />
+          <Lotus large focus={tone} class="page-hero__lotus" />
         ) : (
           <Enso class="page-hero__enso" />
         )
       }
     </div>
+    {
+      yoga && (
+        <div class="wrap">
+          <dl class="key-facts">
+            <div>
+              <dt>Cuándo</dt>
+              <dd>{when}</dd>
+            </div>
+            <div>
+              <dt>Grupos</dt>
+              <dd>Reducidos, con atención cercana</dd>
+            </div>
+            <div>
+              <dt>Dónde</dt>
+              <dd>
+                {SITE.contact.streetAddress}, Metro {SITE.contact.metro}
+              </dd>
+            </div>
+          </dl>
+        </div>
+      )
+    }
   </div>
 
   <section class="section">

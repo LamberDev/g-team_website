@@ -25,6 +25,12 @@
   --lavanda: #dcd3f0;
   --arena: #f5e0c6;
   --rosa: #f6d3d6;
+  /* Los mismos tonos, más intensos, para el trazo de los pétalos. */
+  --salvia-linea: #6fa58f;
+  --cielo-linea: #7299c4;
+  --lavanda-linea: #9482c6;
+  --arena-linea: #c99a5b;
+  --rosa-linea: #cf838b;
   --didot: 'GFS Didot', Didot, 'Bodoni MT', Georgia, serif;
 }
 
@@ -41,7 +47,7 @@
   --accent-hover: #285247;
   --accent-text: #35695b;
   --on-accent: #fff;
-  --radius: 24px;
+  --radius: 20px;
   --display: var(--didot);
   --tone: var(--salvia);
   --glow: var(--tone);
@@ -70,6 +76,23 @@ body[data-tone='cielo'] {
 .lotus__petal {
   transform: rotate(var(--a));
   mix-blend-mode: multiply;
+  fill: color-mix(in srgb, var(--p) 55%, #fff);
+  stroke: var(--l);
+  stroke-width: 1.5;
+}
+.lotus:not(.lotus--large) .lotus__petal {
+  stroke-width: 3;
+}
+.lotus__heart {
+  fill: var(--p);
+  stroke: none;
+}
+.lotus__petal--off {
+  fill: none;
+  stroke: #aab3be;
+}
+.lotus__petal--off .lotus__heart {
+  display: none;
 }
 .lotus__dot {
   fill: #35695b;
@@ -77,17 +100,11 @@ body[data-tone='cielo'] {
 .lotus__ring {
   fill: none;
   stroke: var(--tone, var(--salvia));
-  stroke-width: 2.5;
+  stroke-width: 1.5;
   stroke-linecap: round;
   stroke-dasharray: 91 100;
   transform: rotate(-80deg);
   transform-origin: center;
-}
-.lotus__vein {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 1.5;
-  stroke-linecap: round;
 }
 @media (prefers-reduced-motion: no-preference) {
   /* Una sola inhalación al entrar; dura menos de 5 s y no se repite. */
@@ -117,14 +134,20 @@ body[data-tone='cielo'] {
     word-spacing: -0.1em;
   }
   & h1 {
-    font-size: clamp(2.7rem, 1.7rem + 4.2vw, 5rem);
-    line-height: 1.08;
+    font-size: clamp(2.6rem, 1.8rem + 3.4vw, 4.4rem);
+    line-height: 1.1;
+    margin-bottom: 0.4em;
   }
   & h2 {
-    font-size: clamp(1.9rem, 1.5rem + 1.6vw, 2.8rem);
+    font-size: clamp(1.8rem, 1.5rem + 1.2vw, 2.4rem);
   }
   & h3 {
     font-size: 1.5rem;
+  }
+
+  /* Dos secciones blancas seguidas comparten el aire: sin huecos dobles. */
+  & .section:not(.section--alt, .cta) + .section:not(.section--alt, .cta) {
+    padding-top: 0;
   }
 
   /* Botones y enlaces: sin mayúsculas, en redondo. */
@@ -194,9 +217,27 @@ body[data-tone='cielo'] {
     border-bottom: 0;
     background: linear-gradient(180deg, #fff, color-mix(in srgb, var(--tone) 42%, #fff));
   }
+  & .page-hero {
+    padding-bottom: 0;
+  }
   & .page-hero__lotus {
-    width: min(74vw, 300px);
+    width: min(70vw, 280px);
     margin-inline: auto;
+  }
+  & .key-facts {
+    display: grid;
+    gap: 1.2rem 2.5rem;
+    margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+    padding-block: 1.6rem;
+    border-top: 1px solid color-mix(in srgb, var(--bone) 16%, transparent);
+  }
+  & .key-facts dt {
+    font-size: 0.9rem;
+    color: var(--bone-dim);
+  }
+  & .key-facts dd {
+    margin: 0;
+    font-weight: 500;
   }
 
   /* ---------- secciones ---------- */
@@ -206,11 +247,10 @@ body[data-tone='cielo'] {
   & .first-class {
     border-top: 0;
     background: color-mix(in srgb, var(--tone) 48%, #fff);
-    border-radius: 32px;
-    padding: clamp(1.8rem, 3.5vw, 2.6rem);
+    padding: clamp(1.6rem, 3vw, 2.2rem);
   }
   & .first-class h2 {
-    font-size: 1.9rem;
+    font-size: 1.6rem;
   }
   & .first-class ol {
     color: var(--bone);
@@ -231,7 +271,7 @@ body[data-tone='cielo'] {
     text-transform: none;
   }
   & .prices dd {
-    font-size: 2.2rem;
+    font-size: 1.7rem;
   }
   & .faq summary {
     font-weight: 500;
@@ -241,13 +281,17 @@ body[data-tone='cielo'] {
   /* ---------- horario ---------- */
   & .timetable__scroll {
     border-color: transparent;
-    border-radius: 32px;
-    padding: 0.5rem 1rem 1rem;
+    border-radius: var(--radius);
+    padding: 0.5rem 1.2rem 1rem;
   }
   & .timetable table {
+    table-layout: fixed;
+    min-width: 760px;
     font-family: var(--body);
+    text-align: left;
   }
   & .timetable caption {
+    padding-inline: 0.4rem;
     border-bottom: 0;
     font-weight: 500;
   }
@@ -270,8 +314,8 @@ body[data-tone='cielo'] {
     text-transform: none;
   }
   & .timetable td.on span {
-    padding: 0.5rem 0.6rem;
-    border-radius: 99px;
+    padding: 0.5rem 0.9rem;
+    border-radius: 10px;
     background: var(--tone);
   }
   & .timetable td.on .d-meditacion {
@@ -293,18 +337,13 @@ body[data-tone='cielo'] {
     text-transform: none;
   }
   & .banner img {
-    border-radius: 32px;
+    border-radius: var(--radius);
   }
 
   /* ---------- cierre y pie ---------- */
   & .cta {
     color: var(--bone);
-    background: linear-gradient(
-      100deg,
-      color-mix(in srgb, var(--cielo) 70%, #fff),
-      color-mix(in srgb, var(--lavanda) 70%, #fff) 50%,
-      color-mix(in srgb, var(--rosa) 70%, #fff)
-    );
+    background: color-mix(in srgb, var(--tone) 62%, #fff);
   }
   & .cta :focus-visible {
     outline-color: var(--bone);
@@ -331,19 +370,25 @@ body[data-tone='cielo'] {
     text-transform: none;
   }
 }
+@media (min-width: 700px) {
+  body[data-section='yoga'] .key-facts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
 @media (min-width: 900px) {
   body[data-section='yoga'] .page-hero__in {
     grid-template-columns: 1.15fr 0.85fr;
   }
   body[data-section='yoga'] .page-hero__lotus {
-    width: min(100%, 440px);
+    width: min(100%, 400px);
+    margin-right: 0;
   }
 }
 
 /* ---------- modalidades: un pétalo para cada una ---------- */
 .petals {
   display: grid;
-  gap: 1rem;
+  gap: 1.25rem;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
   list-style: none;
   margin: 2rem 0 0;
@@ -352,35 +397,42 @@ body[data-tone='cielo'] {
 .petals a {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
   height: 100%;
-  min-height: 250px;
   padding: 1.8rem;
-  /* Silueta de pétalo: dos esquinas opuestas abiertas. */
-  border-radius: 120px 28px;
-  background: color-mix(in srgb, var(--petal) 62%, #fff);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
   color: var(--bone);
   text-decoration: none;
 }
 .petals a:hover {
-  background: var(--petal);
+  border-color: var(--petal-line);
+  background: color-mix(in srgb, var(--petal) 30%, #fff);
   color: var(--bone);
+}
+.petals .lotus {
+  width: 112px;
+  margin-bottom: 1.8rem;
 }
 .petals strong {
   font-family: var(--didot);
-  font-size: 1.75rem;
+  font-size: 1.6rem;
   font-weight: 400;
   line-height: 1.2;
   word-spacing: -0.1em;
   margin-bottom: 0.4rem;
 }
+.petals span {
+  color: var(--bone-dim);
+}
 @media (prefers-reduced-motion: no-preference) {
   .petals a {
-    transition: background-color 0.3s;
+    transition:
+      background-color 0.25s,
+      border-color 0.25s;
   }
 }
 .sala {
-  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  margin-top: 2.5rem;
 }
 
 /* ---------- portada: el panel de la sala, en claro ---------- */

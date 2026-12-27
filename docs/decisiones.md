@@ -104,7 +104,8 @@ el bloque de yoga va en claro, con la clase `sala-clara`.
 
 - **Color y símbolo:** salen del logotipo de Spanda Dōjō (loto de cinco pétalos).
   Cada pétalo, aclarado, da color a una página: salvia (yoga), lavanda
-  (Kundalini), arena (Kids) y cielo (mayores). El rosa se usa en el cierre.
+  (Kundalini), arena (Kids) y cielo (mayores). El loto de cada
+  página destaca su pétalo y deja los demás en línea.
 - **Tipografía:** GFS Didot autoalojada (licencia SIL OFL), cercana a la letra
   del logotipo. El texto sigue en Archivo.
 - **Lo que se mantiene:** estructura, componentes, ensō y verde jade de los botones.
