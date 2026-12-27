@@ -5,7 +5,7 @@ import Faq from '../components/Faq.astro';
 import Prices from '../components/Prices.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../consts.ts';
-import { TARIFAS } from '../data/precios.ts';
+import { PRUEBA_DESCUENTO, TARIFAS } from '../data/precios.ts';
 ---
 
 <BaseLayout
@@ -30,6 +30,10 @@ import { TARIFAS } from '../data/precios.ts';
         <Prices rates={TARIFAS.infantil} />
         <h3>Prueba y descuentos</h3>
         <Prices rates={TARIFAS.comunes} />
+        <p>¿Vienes a probar? {PRUEBA_DESCUENTO}</p>
+        <h3>Clases privadas</h3>
+        <Prices rates={TARIFAS.privadas} />
+        <p>Precios orientativos. Escríbenos y te confirmamos precio y disponibilidad.</p>
         <p>Entrenamiento funcional o de competición: pregúntanos el precio.</p>
         <p><a href="/jiu-jitsu/">Jiu-Jitsu</a>, <a href="/jiu-jitsu/infantil/">infantil</a>, <a href="/jiu-jitsu/no-gi/">No-Gi</a> y <a href="/mma/">MMA</a>.</p>
       </div>
@@ -48,7 +52,7 @@ import { TARIFAS } from '../data/precios.ts';
 
   <Faq
     items={[
-      { q: '¿Cuánto cuesta probar?', a: 'La clase de prueba de tatami cuesta 5 €. Para yoga, pregúntanos las condiciones.' },
+      { q: '¿Cuánto cuesta probar?', a: 'La clase de prueba de tatami cuesta 5 €. Si te apuntas, te los descontamos del primer mes. Para yoga, pregúntanos las condiciones.' },
       { q: '¿Hay opción sin cuota mensual?', a: 'Sí, un bono de 11 clases por 90 €, válido durante 3 meses.' },
       { q: '¿Puedo combinar tatami y yoga?', a: 'Escríbenos y te decimos cómo quedaría la cuota.' },
     ]}

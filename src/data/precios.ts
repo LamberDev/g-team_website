@@ -1,7 +1,7 @@
 /**
- * Tarifas del cartel oficial «Tarifas 2025/26» más yoga para mayores.
+ * Tarifas del cartel oficial «Tarifas 2025/26» (vigentes, confirmado en diciembre de 2026) más yoga para mayores.
  * Única fuente de los precios de toda la web. Lo que no está aquí se consulta
- * por WhatsApp. Las clases privadas no se publican (docs/decisiones.md, D-005).
+ * por WhatsApp. Las clases privadas se publican como precio orientativo.
  */
 export const PRECIOS = {
   bjjGrappling: 70,
@@ -13,8 +13,13 @@ export const PRECIOS = {
   prueba: 5,
   bono: 90,
   descuentoFamiliar: 5,
+  privada: 25,
+  privadasCinco: 100,
   yogaMayores: 30,
 } as const;
+
+/** Condición de la clase de prueba (los 5 € se descuentan al apuntarse). */
+export const PRUEBA_DESCUENTO = 'Si te apuntas, te los descontamos del primer mes.';
 
 export interface Rate {
   label: string;
@@ -47,6 +52,10 @@ export const TARIFAS = {
     monthly('BJJ Juvenil + Open Mat', PRECIOS.bjjJuvenil),
   ],
   comunes: [PRUEBA, FAMILIA],
+  privadas: [
+    { label: 'Sesión privada', price: `${PRECIOS.privada} €` },
+    { label: '5 clases privadas', price: `${PRECIOS.privadasCinco} €` },
+  ],
   mayores: [{ label: 'Yoga para mayores', price: `${PRECIOS.yogaMayores} €` }],
 } satisfies Record<string, Rate[]>;
 

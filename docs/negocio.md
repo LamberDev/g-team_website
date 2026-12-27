@@ -124,10 +124,11 @@ Horario de yoga: **[PENDIENTE]** (ver §2.B).
 ## 3.bis. Precios y clase de prueba
 
 > Fuente: cartel «Tarifas 2025/26» aportado el 27/12/2026. Sustituye a las
-> tarifas anteriores (60/80 € y prueba gratis). **[CONFIRMAR que siguen vigentes
-> en 2026/27]**
+> tarifas anteriores (60/80 € y prueba gratis). Confirmadas como
+> vigentes ese mismo día.
 
-- **Clase de prueba de tatami: 5 €** — punto de entrada principal. CTA: escribir por
+- **Clase de prueba de tatami: 5 €**, que se descuentan del primer mes si la
+  persona se apunta — punto de entrada principal. CTA: escribir por
   **WhatsApp a Jorge** con un mensaje predefinido (ver §5).
 - **BJJ + Grappling — 70 €** · **MMA + Grappling — 70 €**.
 - **Pesas (no dirigido) — +10 €** · **Full + pesas — 90 €**.
@@ -136,8 +137,8 @@ Horario de yoga: **[PENDIENTE]** (ver §2.B).
 - **Descuento por unidad familiar — 5 €**.
 - **Entrenamiento funcional o competición** — preguntar precio.
 - **Yoga** — **[PENDIENTE]**, salvo mayores (30 €).
-- **Clases privadas — 25 €/sesión, 5 por 100 €.** → **NO publicar en la web** (decisión del
-  dueño). Se mantiene aquí solo como referencia interna.
+- **Clases privadas — 25 €/sesión, 5 por 100 €.** Se publican como **precio
+  orientativo** (decisión del 27/12/2026).
 
 ---
 

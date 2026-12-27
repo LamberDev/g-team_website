@@ -68,10 +68,11 @@ sección de Yoga como estructura preparada pero pendiente de contenido.
 ## D-005 — CTA principal y conversión — **✅ DECIDIDA**
 
 - La conversión principal es la **clase de prueba** (5 € según el cartel de
-  tarifas; antes gratis).
+  tarifas, descontados del primer mes al apuntarse; antes gratis).
 - CTA directo por **WhatsApp a Jorge** con mensaje predefinido
   (`wa.me/34620480891?text=...`), presente de forma destacada en toda la web.
-- Precios públicos: los de `negocio.md` §3.bis. **Las clases privadas NO se publican.**
+- Precios públicos: los de `negocio.md` §3.bis. Las clases privadas se publican como **precio
+  orientativo** (cambio del 27/12/2026; antes no se publicaban).
 
 ---
 

@@ -6,7 +6,7 @@ import Cta from '../components/Cta.astro';
 import Enso from '../components/Enso.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE, whatsappUrl } from '../consts.ts';
-import { PRECIOS } from '../data/precios.ts';
+import { PRECIOS, PRUEBA_DESCUENTO } from '../data/precios.ts';
 import { SERVICES } from '../data/services.ts';
 
 const tatami = SERVICES.filter((s) => s.section === 'tatami');
@@ -47,7 +47,7 @@ const yoga = SERVICES.filter((s) => s.section === 'yoga');
         sizes="(min-width: 800px) 50vw, 100vw"
       />
       <h2 id="camino-tatami">El tatami</h2>
-      <p>Jiu-Jitsu Brasileño, No-Gi y MMA con G-Team. Clase de prueba por {PRECIOS.prueba} €.</p>
+      <p>Jiu-Jitsu Brasileño, No-Gi y MMA con G-Team. Clase de prueba por {PRECIOS.prueba} €. {PRUEBA_DESCUENTO}</p>
       <ul>
         {tatami.map((s) => <li><a href={s.path}>{s.id === 'bjj-infantil' ? 'Jiu-Jitsu infantil' : s.short}</a></li>)}
       </ul>

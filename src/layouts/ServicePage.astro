@@ -13,7 +13,7 @@ import Faq, { type Question } from '../components/Faq.astro';
 import Prices from '../components/Prices.astro';
 import Timetable from '../components/Timetable.astro';
 import { SITE, whatsappUrl } from '../consts.ts';
-import { PRECIOS, TARIFAS, type Rate } from '../data/precios.ts';
+import { PRECIOS, PRUEBA_DESCUENTO, TARIFAS, type Rate } from '../data/precios.ts';
 import { service } from '../data/services.ts';
 
 interface Props {
@@ -143,8 +143,9 @@ const jsonLd = {
       <h2>Precio</h2>
       <div>
         {rates && <Prices rates={rates} />}
+        {!yoga && s.price !== 'infantil' && <p>Si te apuntas, te descontamos del primer mes los {PRECIOS.prueba} € de la clase de prueba.</p>}
         {s.price === 'infantil' && (
-          <p>La clase de prueba cuesta {PRECIOS.prueba} €. Hay un descuento de {PRECIOS.descuentoFamiliar} € por unidad familiar.</p>
+          <p>La clase de prueba cuesta {PRECIOS.prueba} €. {PRUEBA_DESCUENTO} Hay un descuento de {PRECIOS.descuentoFamiliar} € por unidad familiar.</p>
         )}
         {s.price === 'mayores' && <p>Las condiciones de la cuota te las confirmamos por WhatsApp.</p>}
         {s.price === 'consultar' && <p>Te decimos el precio por WhatsApp según el grupo y los días que quieras venir.</p>}
@@ -173,7 +174,7 @@ const jsonLd = {
 
   <Cta
     title={yoga ? '¿Hablamos?' : 'Ven a probar'}
-    text={yoga ? 'Cuéntanos qué buscas y te orientamos con el grupo y el horario.' : `La clase de prueba cuesta ${PRECIOS.prueba} €. Escribe a Jorge y dile qué día te viene bien.`}
+    text={yoga ? 'Cuéntanos qué buscas y te orientamos con el grupo y el horario.' : `La clase de prueba cuesta ${PRECIOS.prueba} €. ${PRUEBA_DESCUENTO} Escribe a Jorge y dile qué día te viene bien.`}
     message={s.message}
     label={ctaLabel}
   />
