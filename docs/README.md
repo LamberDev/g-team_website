@@ -10,6 +10,7 @@ extraída de la web actual ([spandadojo.com](https://www.spandadojo.com/)).
   preservar y checklist de migración para no perder posicionamiento.
 - **[decisiones.md](./decisiones.md)** — Decisiones abiertas de negocio y
   arquitectura (empezando por: ¿una web o dos?).
+- **[pendientes.md](./pendientes.md)** — Tareas acordadas y todavía sin hacer.
 
 > Los apartados marcados **[VERIFICAR]** necesitan confirmación del dueño del
 > negocio antes de publicar.
