@@ -33,9 +33,11 @@ interface Props {
   tone?: Tone;
   /** Cuándo hay clase, para los datos clave de la cabecera de yoga. */
   when?: string;
+  /** Precio resumido para esos datos clave. */
+  priceFact?: string;
 }
 
-const { id, title, description, heading, lead, faq, related, photo, scheduleNote, tone, when = 'Te confirmamos el día y la hora de tu grupo' } = Astro.props;
+const { id, title, description, heading, lead, faq, related, photo, scheduleNote, tone, when = 'Te confirmamos el día y la hora de tu grupo', priceFact } = Astro.props;
 const s = service(id);
 const yoga = s.section === 'yoga';
 const parent = s.parent ? service(s.parent) : undefined;
@@ -124,6 +126,12 @@ const jsonLd = {
               <dt>Grupos</dt>
               <dd>Reducidos, con atención cercana</dd>
             </div>
+            {priceFact && (
+              <div>
+                <dt>Precio</dt>
+                <dd>{priceFact}</dd>
+              </div>
+            )}
             <div>
               <dt>Dónde</dt>
               <dd>
@@ -174,6 +182,13 @@ const jsonLd = {
       <h2>Precio</h2>
       <div>
         {rates && <Prices rates={rates} />}
+        {(s.price === 'yoga' || s.price === 'infantil') && (
+          <>
+            <h3>Para madres, padres y familias</h3>
+            <p>Yoga para ti y BJJ Kids para tu peque, con descuento.</p>
+            <Prices rates={TARIFAS.familias} />
+          </>
+        )}
         {!yoga && s.price !== 'infantil' && <p>Si te apuntas, te descontamos del primer mes los {PRECIOS.prueba} € de la clase de prueba.</p>}
         {s.price === 'infantil' && (
           <p>La clase de prueba cuesta {PRECIOS.prueba} €. {PRUEBA_DESCUENTO} Hay un descuento de {PRECIOS.descuentoFamiliar} € por unidad familiar.</p>

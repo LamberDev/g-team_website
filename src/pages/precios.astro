@@ -5,12 +5,12 @@ import Faq from '../components/Faq.astro';
 import Prices from '../components/Prices.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../consts.ts';
-import { PRUEBA_DESCUENTO, TARIFAS } from '../data/precios.ts';
+import { PRECIOS, PRUEBA_DESCUENTO, TARIFAS } from '../data/precios.ts';
 ---
 
 <BaseLayout
   title="Precios de Jiu-Jitsu y Yoga en Vallecas | Spanda Dōjō"
-  description="Cuotas de Spanda Dōjō: Jiu-Jitsu o MMA con grappling 70 € al mes, BJJ Kids 40 €, clase de prueba 5 € y yoga para mayores 30 €."
+  description="Cuotas de Spanda Dōjō: Jiu-Jitsu o MMA con grappling 70 € al mes, BJJ Kids 40 €, clase de prueba 5 € y yoga desde 30 €. Descuentos para familias."
 >
   <Breadcrumbs items={[{ label: 'Precios', href: '/precios/' }]} />
   <div class="section section--tight">
@@ -44,7 +44,10 @@ import { PRUEBA_DESCUENTO, TARIFAS } from '../data/precios.ts';
     <div class="wrap split">
       <h2>Yoga</h2>
       <div>
-        <Prices rates={[...TARIFAS.mayores, { label: 'Resto de modalidades', price: 'Consultar' }]} />
+        <Prices rates={[...TARIFAS.yoga, ...TARIFAS.mayores, { label: 'Kundalini y Yoga Kids', price: 'Consultar' }]} />
+        <h3>Para madres, padres y familias</h3>
+        <p>Yoga para ti y BJJ Kids para tu peque, con descuento.</p>
+        <Prices rates={TARIFAS.familias} />
         <p><a href="/yoga/">Ver las clases de yoga</a></p>
       </div>
     </div>
@@ -54,7 +57,7 @@ import { PRUEBA_DESCUENTO, TARIFAS } from '../data/precios.ts';
     items={[
       { q: '¿Cuánto cuesta probar?', a: 'La clase de prueba de tatami cuesta 5 €. Si te apuntas, te los descontamos del primer mes. Para yoga, pregúntanos las condiciones.' },
       { q: '¿Hay opción sin cuota mensual?', a: 'Sí, un bono de 11 clases por 90 €, válido durante 3 meses.' },
-      { q: '¿Puedo combinar tatami y yoga?', a: 'Escríbenos y te decimos cómo quedaría la cuota.' },
+      { q: '¿Puedo combinar tatami y yoga?', a: `Sí. Si tú haces yoga y tu peque BJJ Kids, hay cuotas conjuntas desde ${PRECIOS.familiaYoga1Kids1Dia} € al mes. Para otras combinaciones, escríbenos y te decimos cómo quedaría.` },
     ]}
   />
 

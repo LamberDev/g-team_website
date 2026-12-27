@@ -136,7 +136,12 @@ Horario de yoga: **[PENDIENTE]** (ver §2.B).
 - **Bono de 11 clases (3 meses) — 90 €**.
 - **Descuento por unidad familiar — 5 €**.
 - **Entrenamiento funcional o competición** — preguntar precio.
-- **Yoga** — **[PENDIENTE]**, salvo mayores (30 €).
+- **Yoga** — 1 día **35 €** · 2 días **60 €** · mayores **30 €** (cartel anterior;
+  no figura en la lista del 27/12/2026, por confirmar). Se publican como cuota
+  mensual por días a la semana. Kundalini y Yoga Kids: sin confirmar.
+- **Familias (yoga + BJJ Kids), descuento ya aplicado** — 1 día de yoga + Kids
+  **70 €** (−5) · 2 días + Kids **90 €** (−10) · 1 día + 1 día de Kids **55 €**
+  (−5) · 2 días + 1 día de Kids **75 €** (−10).
 - **Clases privadas — 25 €/sesión, 5 por 100 €.** Se publican como **precio
   orientativo** (decisión del 27/12/2026).
 
