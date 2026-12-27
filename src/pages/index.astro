@@ -47,7 +47,7 @@ const yoga = SERVICES.filter((s) => s.section === 'yoga');
         sizes="(min-width: 800px) 50vw, 100vw"
       />
       <h2 id="camino-tatami">El tatami</h2>
-      <p>Jiu-Jitsu Brasileño, No-Gi y MMA con G-Team. La primera clase de prueba es gratis.</p>
+      <p>Jiu-Jitsu Brasileño, No-Gi y MMA con G-Team. Clase de prueba por {PRECIOS.prueba} €.</p>
       <ul>
         {tatami.map((s) => <li><a href={s.path}>{s.id === 'bjj-infantil' ? 'Jiu-Jitsu infantil' : s.short}</a></li>)}
       </ul>
@@ -106,7 +106,7 @@ const yoga = SERVICES.filter((s) => s.section === 'yoga');
         <div>
           <h3>Cuotas</h3>
           <p>
-            En el tatami, {PRECIOS.unaActividad} € al mes una actividad y {PRECIOS.dosActividades} € dos. Yoga para
+            Jiu-Jitsu o MMA con grappling, {PRECIOS.bjjGrappling} € al mes. BJJ Kids, {PRECIOS.bjjKids} €. Yoga para
             mayores, {PRECIOS.yogaMayores} €.
           </p>
           <p><a class="more" href="/precios/">Precios</a></p>

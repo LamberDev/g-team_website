@@ -2,14 +2,15 @@
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Cta from '../components/Cta.astro';
 import Faq from '../components/Faq.astro';
+import Prices from '../components/Prices.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE } from '../consts.ts';
-import { PRECIOS } from '../data/precios.ts';
+import { TARIFAS } from '../data/precios.ts';
 ---
 
 <BaseLayout
   title="Precios de Jiu-Jitsu y Yoga en Vallecas | Spanda Dōjō"
-  description="Cuotas de Spanda Dōjō: una actividad 60 € al mes, dos 80 € y primera clase de Jiu-Jitsu o MMA gratis. Yoga para mayores 30 €."
+  description="Cuotas de Spanda Dōjō: Jiu-Jitsu o MMA con grappling 70 € al mes, BJJ Kids 40 €, clase de prueba 5 € y yoga para mayores 30 €."
 >
   <Breadcrumbs items={[{ label: 'Precios', href: '/precios/' }]} />
   <div class="section section--tight">
@@ -23,11 +24,13 @@ import { PRECIOS } from '../data/precios.ts';
     <div class="wrap split">
       <h2>Tatami</h2>
       <div>
-        <dl class="prices">
-          <div><dt>Primera clase de prueba</dt><dd>Gratis</dd></div>
-          <div><dt>1 actividad</dt><dd>{PRECIOS.unaActividad} € al mes</dd></div>
-          <div><dt>2 actividades</dt><dd>{PRECIOS.dosActividades} € al mes</dd></div>
-        </dl>
+        <h3>Adultos</h3>
+        <Prices rates={TARIFAS.adultos} />
+        <h3>Infantil y juvenil</h3>
+        <Prices rates={TARIFAS.infantil} />
+        <h3>Prueba y descuentos</h3>
+        <Prices rates={TARIFAS.comunes} />
+        <p>Entrenamiento funcional o de competición: pregúntanos el precio.</p>
         <p><a href="/jiu-jitsu/">Jiu-Jitsu</a>, <a href="/jiu-jitsu/infantil/">infantil</a>, <a href="/jiu-jitsu/no-gi/">No-Gi</a> y <a href="/mma/">MMA</a>.</p>
       </div>
     </div>
@@ -37,10 +40,7 @@ import { PRECIOS } from '../data/precios.ts';
     <div class="wrap split">
       <h2>Yoga</h2>
       <div>
-        <dl class="prices">
-          <div><dt>Yoga para mayores</dt><dd>{PRECIOS.yogaMayores} €</dd></div>
-          <div><dt>Resto de modalidades</dt><dd>Consultar</dd></div>
-        </dl>
+        <Prices rates={[...TARIFAS.mayores, { label: 'Resto de modalidades', price: 'Consultar' }]} />
         <p><a href="/yoga/">Ver las clases de yoga</a></p>
       </div>
     </div>
@@ -48,9 +48,9 @@ import { PRECIOS } from '../data/precios.ts';
 
   <Faq
     items={[
-      { q: '¿La clase de prueba gratis vale para yoga?', a: 'La prueba gratuita es para Jiu-Jitsu y MMA. Para yoga, pregúntanos las condiciones.' },
+      { q: '¿Cuánto cuesta probar?', a: 'La clase de prueba de tatami cuesta 5 €. Para yoga, pregúntanos las condiciones.' },
+      { q: '¿Hay opción sin cuota mensual?', a: 'Sí, un bono de 11 clases por 90 €, válido durante 3 meses.' },
       { q: '¿Puedo combinar tatami y yoga?', a: 'Escríbenos y te decimos cómo quedaría la cuota.' },
-      { q: '¿Qué cuenta como una actividad?', a: 'Te lo confirmamos por WhatsApp según las clases que quieras hacer.' },
     ]}
   />
 

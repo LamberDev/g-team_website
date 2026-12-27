@@ -22,7 +22,7 @@ export interface Service {
 }
 
 const trial = (what: string) =>
-  `Hola Jorge 👋, me gustaría reservar una clase de prueba gratis de ${what} en Spanda Dōjō.`;
+  `Hola Jorge 👋, me gustaría reservar una clase de prueba de ${what} en Spanda Dōjō.`;
 const info = (what: string) =>
   `Hola, me gustaría información sobre ${what} en Spanda Dōjō.`;
 
@@ -35,7 +35,7 @@ export const SERVICES: Service[] = [
     section: 'tatami',
     summary: 'Jiu-Jitsu Brasileño con kimono, con el equipo G-Team. Clases de mañana y de noche.',
     disciplines: ['bjj'],
-    price: 'tatami',
+    price: 'bjj',
     message: trial('Jiu-Jitsu'),
   },
   {
@@ -46,7 +46,7 @@ export const SERVICES: Service[] = [
     section: 'tatami',
     summary: 'Grupos Minis, Kids y Juveniles, desde los 5 años, por las tardes.',
     disciplines: ['minis', 'kids', 'juveniles'],
-    price: 'tatami',
+    price: 'infantil',
     message: trial('Jiu-Jitsu infantil'),
     parent: 'bjj',
   },
@@ -58,7 +58,7 @@ export const SERVICES: Service[] = [
     section: 'tatami',
     summary: 'Jiu-Jitsu sin kimono, lunes y miércoles por la mañana y por la tarde.',
     disciplines: ['grappling'],
-    price: 'tatami',
+    price: 'grappling',
     message: trial('No-Gi'),
     parent: 'bjj',
   },
@@ -70,7 +70,7 @@ export const SERVICES: Service[] = [
     section: 'tatami',
     summary: 'Artes marciales mixtas los martes y jueves, por la mañana y por la noche.',
     disciplines: ['mma'],
-    price: 'tatami',
+    price: 'mma',
     message: trial('MMA'),
   },
   {

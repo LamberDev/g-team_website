@@ -123,13 +123,20 @@ Horario de yoga: **[PENDIENTE]** (ver §2.B).
 
 ## 3.bis. Precios y clase de prueba
 
-- **Clase de prueba: GRATIS** — punto de entrada principal. CTA: escribir por
+> Fuente: cartel «Tarifas 2025/26» aportado el 27/12/2026. Sustituye a las
+> tarifas anteriores (60/80 € y prueba gratis). **[CONFIRMAR que siguen vigentes
+> en 2026/27]**
+
+- **Clase de prueba de tatami: 5 €** — punto de entrada principal. CTA: escribir por
   **WhatsApp a Jorge** con un mensaje predefinido (ver §5).
-- **1 actividad — 60 €/mes.**
-- **2 actividades — 80 €/mes.**
-- **Preparación física ("físico")** — disponible en todas las franjas con clase,
-  **+20 €/mes**. **[VERIFICAR interpretación exacta]**
-- **Clases privadas — 20 €/clase.** → **NO publicar en la web** (decisión del
+- **BJJ + Grappling — 70 €** · **MMA + Grappling — 70 €**.
+- **Pesas (no dirigido) — +10 €** · **Full + pesas — 90 €**.
+- **BJJ Kids — 40 €** · **BJJ Juvenil + Open Mat — 45 €**.
+- **Bono de 11 clases (3 meses) — 90 €**.
+- **Descuento por unidad familiar — 5 €**.
+- **Entrenamiento funcional o competición** — preguntar precio.
+- **Yoga** — **[PENDIENTE]**, salvo mayores (30 €).
+- **Clases privadas — 25 €/sesión, 5 por 100 €.** → **NO publicar en la web** (decisión del
   dueño). Se mantiene aquí solo como referencia interna.
 
 ---
@@ -188,9 +195,8 @@ Referencia de lo que ya funciona y base para la arquitectura de la nueva web:
 
 - [ ] **Handles exactos** de Instagram y TikTok de G-Team BJJ.
 - [x] ~~Ortografía del profesor de Checkmat Madrid~~ → **Alexandre Minduin**.
-- [x] ~~Precios~~ → 60 €/1 act., 80 €/2 act., físico +20 € (ver §3.bis).
-- [x] ~~Clase de prueba~~ → **gratis**, con CTA por WhatsApp.
-- [ ] **Confirmar** interpretación del "físico" (+20 €/mes).
+- [x] ~~Precios~~ → ver §3.bis (falta yoga).
+- [x] ~~Clase de prueba~~ → **5 €**, con CTA por WhatsApp.
 - [ ] **Detalle de yoga**: horarios, profesor(es), qué actividades están activas.
 - [ ] **Logo(s)** en calidad (SVG/PNG) de Spanda Dōjō y de G-Team.
 - [ ] **Fotos y vídeos** propios (para `astro:assets` y vídeo autoalojado).

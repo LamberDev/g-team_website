@@ -44,7 +44,7 @@ export const SITE = {
   /** Mensajes predefinidos para los enlaces de WhatsApp. */
   messages: {
     hub: 'Hola, me gustaría información sobre las actividades de Spanda Dōjō.',
-    trial: 'Hola Jorge 👋, me gustaría reservar una clase de prueba gratis en Spanda Dōjō.',
+    trial: 'Hola Jorge 👋, me gustaría reservar una clase de prueba en Spanda Dōjō.',
     yoga: 'Hola, me gustaría información sobre las clases de yoga en Spanda Dōjō.',
   },
   /** Perfiles sociales (para JSON-LD sameAs). */

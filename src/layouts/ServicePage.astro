@@ -10,9 +10,10 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Cta from '../components/Cta.astro';
 import Enso from '../components/Enso.astro';
 import Faq, { type Question } from '../components/Faq.astro';
+import Prices from '../components/Prices.astro';
 import Timetable from '../components/Timetable.astro';
 import { SITE, whatsappUrl } from '../consts.ts';
-import { PRECIOS } from '../data/precios.ts';
+import { PRECIOS, TARIFAS, type Rate } from '../data/precios.ts';
 import { service } from '../data/services.ts';
 
 interface Props {
@@ -37,26 +38,28 @@ const crumbs = [
   ...(parent ? [{ label: parent.short, href: parent.path }] : []),
   { label: s.short, href: s.path },
 ];
-const ctaLabel = yoga ? 'Pedir información' : 'Reservar clase gratis';
+const ctaLabel = yoga ? 'Pedir información' : 'Reservar clase de prueba';
 const url = new URL(s.path, SITE.url).toString();
 
 // Solo se publican ofertas con precio confirmado.
-const offer =
-  s.price === 'tatami'
-    ? {
-        '@type': 'Offer',
-        price: PRECIOS.unaActividad,
-        priceCurrency: 'EUR',
-        priceSpecification: {
-          '@type': 'UnitPriceSpecification',
-          price: PRECIOS.unaActividad,
+const rates: Rate[] | undefined = s.price === 'consultar' ? undefined : TARIFAS[s.price];
+const offers =
+  s.price === 'mayores'
+    ? [{ '@type': 'Offer', name: s.name, price: PRECIOS.yogaMayores, priceCurrency: 'EUR' }]
+    : rates
+        ?.filter((r) => r.monthly)
+        .map((r) => ({
+          '@type': 'Offer',
+          name: r.label,
+          price: r.monthly,
           priceCurrency: 'EUR',
-          unitCode: 'MON',
-        },
-      }
-    : s.price === 'mayores'
-      ? { '@type': 'Offer', price: PRECIOS.yogaMayores, priceCurrency: 'EUR' }
-      : undefined;
+          priceSpecification: {
+            '@type': 'UnitPriceSpecification',
+            price: r.monthly,
+            priceCurrency: 'EUR',
+            unitCode: 'MON',
+          },
+        }));
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -68,7 +71,7 @@ const jsonLd = {
   url,
   areaServed: SITE.contact.neighbourhood,
   provider: { '@id': new URL('/#business', SITE.url).toString() },
-  ...(offer && { offers: offer }),
+  ...(offers && { offers }),
 };
 ---
 
@@ -113,7 +116,7 @@ const jsonLd = {
         <h2 id="primera-clase">Tu primera clase</h2>
         <ol>
           <li>
-            Escríbenos antes por WhatsApp {yoga ? 'y te decimos qué grupo y qué franja te encajan.' : 'para reservar tu clase de prueba gratis con Jorge.'}
+            Escríbenos antes por WhatsApp {yoga ? 'y te decimos qué grupo y qué franja te encajan.' : 'para reservar tu clase de prueba con Jorge.'}
           </li>
           <li>Ven con ropa cómoda. Si necesitas algo más, te lo decimos al escribirnos.</li>
           <li>Llega unos minutos antes para cambiarte con calma y presentarte.</li>
@@ -139,27 +142,11 @@ const jsonLd = {
     <div class="wrap split">
       <h2>Precio</h2>
       <div>
-        {
-          s.price === 'tatami' && (
-            <>
-              <dl class="prices">
-                <div><dt>1 actividad</dt><dd>{PRECIOS.unaActividad} € al mes</dd></div>
-                <div><dt>2 actividades</dt><dd>{PRECIOS.dosActividades} € al mes</dd></div>
-              </dl>
-              <p>La primera clase de prueba es gratis.</p>
-            </>
-          )
-        }
-        {
-          s.price === 'mayores' && (
-            <>
-              <dl class="prices">
-                <div><dt>Yoga para mayores</dt><dd>{PRECIOS.yogaMayores} €</dd></div>
-              </dl>
-              <p>Las condiciones de la cuota te las confirmamos por WhatsApp.</p>
-            </>
-          )
-        }
+        {rates && <Prices rates={rates} />}
+        {s.price === 'infantil' && (
+          <p>La clase de prueba cuesta {PRECIOS.prueba} €. Hay un descuento de {PRECIOS.descuentoFamiliar} € por unidad familiar.</p>
+        )}
+        {s.price === 'mayores' && <p>Las condiciones de la cuota te las confirmamos por WhatsApp.</p>}
         {s.price === 'consultar' && <p>Te decimos el precio por WhatsApp según el grupo y los días que quieras venir.</p>}
         <p><a class="more" href="/precios/">Ver precios</a></p>
       </div>
@@ -186,7 +173,7 @@ const jsonLd = {
 
   <Cta
     title={yoga ? '¿Hablamos?' : 'Ven a probar'}
-    text={yoga ? 'Cuéntanos qué buscas y te orientamos con el grupo y el horario.' : 'La primera clase es gratis. Escribe a Jorge y dile qué día te viene bien.'}
+    text={yoga ? 'Cuéntanos qué buscas y te orientamos con el grupo y el horario.' : `La clase de prueba cuesta ${PRECIOS.prueba} €. Escribe a Jorge y dile qué día te viene bien.`}
     message={s.message}
     label={ctaLabel}
   />

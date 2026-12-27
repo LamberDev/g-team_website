@@ -1,0 +1,13 @@
+---
+/** Lista de tarifas (concepto y precio). */
+import type { Rate } from '../data/precios.ts';
+
+interface Props {
+  rates: Rate[];
+}
+const { rates } = Astro.props;
+---
+
+<dl class="prices">
+  {rates.map((r) => <div><dt>{r.label}</dt><dd>{r.price}</dd></div>)}
+</dl>
