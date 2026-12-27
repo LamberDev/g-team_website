@@ -2,10 +2,18 @@
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Cta from '../components/Cta.astro';
 import Faq from '../components/Faq.astro';
+import Plans from '../components/Plans.astro';
 import Prices from '../components/Prices.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE } from '../consts.ts';
+import { SITE, whatsappUrl } from '../consts.ts';
 import { PRECIOS, PRUEBA_DESCUENTO, TARIFAS } from '../data/precios.ts';
+
+const perfiles = [
+  { label: 'Adultos', href: '#adultos', from: PRECIOS.bjjGrappling },
+  { label: 'Infantil y juvenil', href: '#infantil', from: PRECIOS.bjjKids },
+  { label: 'Yoga', href: '#yoga', from: PRECIOS.yogaUnDia },
+  { label: 'Yoga + BJJ Kids', href: '#familias', from: PRECIOS.familiaYoga1Kids1Dia },
+];
 ---
 
 <BaseLayout
@@ -13,45 +21,82 @@ import { PRECIOS, PRUEBA_DESCUENTO, TARIFAS } from '../data/precios.ts';
   description="Cuotas de Spanda Dōjō: Jiu-Jitsu o MMA con grappling 70 € al mes, BJJ Kids 40 €, clase de prueba 5 € y yoga desde 35 €. Descuentos para familias."
 >
   <Breadcrumbs items={[{ label: 'Precios', href: '/precios/' }]} />
-  <div class="section section--tight">
+  <div class="section--tight">
     <div class="wrap">
       <h1>Precios</h1>
-      <p class="intro">Lo que cuesta entrenar en el dōjō. Si tu caso no aparece aquí, escríbenos y te lo decimos.</p>
+      <p class="intro">Elige para quién es y ve directo a su cuota. Si tu caso no aparece aquí, escríbenos y te lo decimos.</p>
+      <nav class="price-index" aria-label="Precios por perfil">
+        <ul>
+          {perfiles.map((p) => (
+            <li><a href={p.href}><strong>{p.label}</strong><span>desde {p.from} € al mes</span></a></li>
+          ))}
+        </ul>
+      </nav>
     </div>
   </div>
 
-  <section class="section--tight">
-    <div class="wrap split">
-      <h2>Tatami</h2>
+  <section class="section--tight" id="adultos">
+    <div class="wrap">
+      <h2>Adultos</h2>
+      <Plans rates={TARIFAS.adultos} />
+      <Prices rates={TARIFAS.adultosExtras} />
+      <p><a href="/jiu-jitsu/">Jiu-Jitsu</a>, <a href="/jiu-jitsu/no-gi/">No-Gi</a> y <a href="/mma/">MMA</a>.</p>
+    </div>
+  </section>
+
+  <section class="section--tight" id="infantil">
+    <div class="wrap">
+      <h2>Infantil y juvenil</h2>
+      <Plans rates={TARIFAS.infantil} />
+      <Prices rates={TARIFAS.descuentos} />
+      <p><a href="/jiu-jitsu/infantil/">Ver las clases infantiles</a></p>
+    </div>
+  </section>
+
+  <section class="section--alt section--tight">
+    <div class="wrap price-trial">
       <div>
-        <h3>Adultos</h3>
-        <Prices rates={TARIFAS.adultos} />
-        <h3>Infantil y juvenil</h3>
-        <Prices rates={TARIFAS.infantil} />
-        <h3>Prueba y descuentos</h3>
-        <Prices rates={TARIFAS.comunes} />
-        <p>¿Vienes a probar? {PRUEBA_DESCUENTO}</p>
-        <h3>Clases privadas</h3>
+        <h2>Prueba el tatami por {PRECIOS.prueba} €</h2>
+        <p>{PRUEBA_DESCUENTO}</p>
+      </div>
+      <a class="btn btn--primary" href={whatsappUrl(SITE.messages.trial)}>Reservar clase de prueba</a>
+    </div>
+  </section>
+
+  <section class="section--tight" id="privadas">
+    <div class="wrap split">
+      <h2>Clases privadas</h2>
+      <div>
         <Prices rates={TARIFAS.privadas} />
         <p>Precios orientativos. Escríbenos y te confirmamos precio y disponibilidad.</p>
         <p>Entrenamiento funcional o de competición: pregúntanos el precio.</p>
-        <p><a href="/jiu-jitsu/">Jiu-Jitsu</a>, <a href="/jiu-jitsu/infantil/">infantil</a>, <a href="/jiu-jitsu/no-gi/">No-Gi</a> y <a href="/mma/">MMA</a>.</p>
       </div>
     </div>
   </section>
 
-  <section class="sala-clara">
-    <div class="wrap split">
+  <div class="sala-clara">
+    <section class="wrap" id="yoga">
       <h2>Yoga</h2>
-      <div>
-        <Prices rates={[...TARIFAS.yoga, { label: 'Kundalini, Yoga Kids y mayores', price: 'Consultar' }]} />
-        <h3>Para madres, padres y familias</h3>
-        <p>Yoga para ti y BJJ Kids para tu peque, con descuento.</p>
-        <Prices rates={TARIFAS.familias} />
-        <p><a href="/yoga/">Ver las clases de yoga</a></p>
-      </div>
-    </div>
-  </section>
+      <Plans rates={TARIFAS.yoga} />
+      <p>Kundalini, Yoga Kids y yoga para mayores: consúltanos el precio.</p>
+      <p><a href="/yoga/">Ver las clases de yoga</a></p>
+    </section>
+
+    <section class="wrap price-family" id="familias">
+      <h2>Yoga para ti, BJJ Kids para tu peque</h2>
+      <p>Cuota conjunta al mes, con el descuento ya aplicado: 5 € con un día de yoga y 10 € con dos.</p>
+      <table class="price-table">
+        <caption class="sr-only">Cuota mensual conjunta de yoga y BJJ Kids</caption>
+        <thead>
+          <tr><td></td><th scope="col">Con 1 día de BJJ Kids</th><th scope="col">Con BJJ Kids</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">1 día de yoga</th><td>{PRECIOS.familiaYoga1Kids1Dia} €</td><td>{PRECIOS.familiaYoga1Kids} €</td></tr>
+          <tr><th scope="row">2 días de yoga</th><td>{PRECIOS.familiaYoga2Kids1Dia} €</td><td>{PRECIOS.familiaYoga2Kids} €</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
 
   <Faq
     items={[

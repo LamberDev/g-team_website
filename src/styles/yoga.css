@@ -270,6 +270,11 @@ body[data-tone='cielo'] {
     letter-spacing: 0;
     text-transform: none;
   }
+  & .plans dt {
+    font-family: var(--body);
+    letter-spacing: 0;
+    text-transform: none;
+  }
   & .prices dd {
     font-size: clamp(1.35rem, 1.1rem + 1.1vw, 1.7rem);
   }

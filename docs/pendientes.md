@@ -12,3 +12,5 @@ Tareas acordadas y todavía sin hacer. Al terminar una, márcala con `[x]`.
   lista de tarifas compartida con las páginas de actividades
   (`src/components/Prices.astro`). Los importes no cambian
   (`src/data/precios.ts`).
+  - Hay una propuesta montada en `/precios/`, a falta de visto bueno. Las listas de
+    las páginas de actividades siguen como estaban.

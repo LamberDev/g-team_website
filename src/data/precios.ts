@@ -36,13 +36,13 @@ export interface Rate {
   monthly?: number;
 }
 
-const monthly = (label: string, amount: number): Rate => ({
+const monthly = (label: string, amount: number) => ({
   label,
   price: `${amount} € al mes`,
   monthly: amount,
 });
 
-const familia = (label: string, amount: number, saving: number): Rate => ({
+const familia = (label: string, amount: number, saving: number) => ({
   ...monthly(label, amount),
   note: `Descuento de ${saving} € ya aplicado`,
 });
@@ -56,7 +56,9 @@ const PRUEBA: Rate = { label: 'Clase de prueba de tatami', price: `${PRECIOS.pru
 const FAMILIA: Rate = { label: 'Descuento por unidad familiar', price: `${PRECIOS.descuentoFamiliar} €` };
 
 export const TARIFAS = {
-  adultos: [BJJ, MMA, FULL, PESAS, BONO],
+  /** Página de precios: cuotas principales y, aparte, los extras. */
+  adultos: [BJJ, MMA, FULL],
+  adultosExtras: [PESAS, BONO, FAMILIA],
   bjj: [BJJ, FULL, PESAS, BONO, PRUEBA],
   mma: [MMA, FULL, PESAS, BONO, PRUEBA],
   grappling: [BJJ, MMA, FULL, PESAS, BONO, PRUEBA],
@@ -64,7 +66,7 @@ export const TARIFAS = {
     monthly('BJJ Kids', PRECIOS.bjjKids),
     monthly('BJJ Juvenil + Open Mat', PRECIOS.bjjJuvenil),
   ],
-  comunes: [PRUEBA, FAMILIA],
+  descuentos: [FAMILIA],
   privadas: [
     { label: 'Sesión privada', price: `${PRECIOS.privada} €` },
     { label: '5 clases privadas', price: `${PRECIOS.privadasCinco} €` },
