@@ -9,5 +9,5 @@ const { rates } = Astro.props;
 ---
 
 <dl class="prices">
-  {rates.map((r) => <div><dt>{r.label}{r.note && <small>{r.note}</small>}</dt><dd>{r.price}</dd></div>)}
+  {rates.map((r) => <div><dt>{r.label}</dt><dd>{r.price}</dd></div>)}
 </dl>

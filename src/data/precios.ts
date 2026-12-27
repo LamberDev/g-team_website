@@ -30,8 +30,6 @@ export const PRUEBA_DESCUENTO = 'Si te apuntas, te los descontamos del primer me
 export interface Rate {
   label: string;
   price: string;
-  /** Aclaración breve bajo el concepto. */
-  note?: string;
   /** Importe mensual, para los datos estructurados. */
   monthly?: number;
 }
@@ -40,11 +38,6 @@ const monthly = (label: string, amount: number) => ({
   label,
   price: `${amount} € al mes`,
   monthly: amount,
-});
-
-const familia = (label: string, amount: number, saving: number) => ({
-  ...monthly(label, amount),
-  note: `Descuento de ${saving} € ya aplicado`,
 });
 
 const BJJ = monthly('BJJ + Grappling', PRECIOS.bjjGrappling);
@@ -74,12 +67,6 @@ export const TARIFAS = {
   yoga: [
     monthly('1 día de yoga a la semana', PRECIOS.yogaUnDia),
     monthly('2 días de yoga a la semana', PRECIOS.yogaDosDias),
-  ],
-  familias: [
-    familia('1 día de yoga + BJJ Kids', PRECIOS.familiaYoga1Kids, 5),
-    familia('2 días de yoga + BJJ Kids', PRECIOS.familiaYoga2Kids, 10),
-    familia('1 día de yoga + 1 día de BJJ Kids', PRECIOS.familiaYoga1Kids1Dia, 5),
-    familia('2 días de yoga + 1 día de BJJ Kids', PRECIOS.familiaYoga2Kids1Dia, 10),
   ],
 } satisfies Record<string, Rate[]>;
 

@@ -2,6 +2,7 @@
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Cta from '../components/Cta.astro';
 import Faq from '../components/Faq.astro';
+import FamilyPrices from '../components/FamilyPrices.astro';
 import Plans from '../components/Plans.astro';
 import Prices from '../components/Prices.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -84,17 +85,7 @@ const perfiles = [
 
     <section class="wrap price-family" id="familias">
       <h2>Yoga para ti, BJJ Kids para tu peque</h2>
-      <p>Cuota conjunta al mes, con el descuento ya aplicado: 5 € con un día de yoga y 10 € con dos.</p>
-      <table class="price-table">
-        <caption class="sr-only">Cuota mensual conjunta de yoga y BJJ Kids</caption>
-        <thead>
-          <tr><td></td><th scope="col">Con 1 día de BJJ Kids</th><th scope="col">Con BJJ Kids</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">1 día de yoga</th><td>{PRECIOS.familiaYoga1Kids1Dia} €</td><td>{PRECIOS.familiaYoga1Kids} €</td></tr>
-          <tr><th scope="row">2 días de yoga</th><td>{PRECIOS.familiaYoga2Kids1Dia} €</td><td>{PRECIOS.familiaYoga2Kids} €</td></tr>
-        </tbody>
-      </table>
+      <FamilyPrices />
     </section>
   </div>
 
