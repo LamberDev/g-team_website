@@ -30,21 +30,14 @@ export const PRUEBA_DESCUENTO = 'Si te apuntas, te los descontamos del primer me
 export interface Rate {
   label: string;
   price: string;
-  /** Aclaración breve bajo el concepto. */
-  note?: string;
   /** Importe mensual, para los datos estructurados. */
   monthly?: number;
 }
 
-const monthly = (label: string, amount: number): Rate => ({
+const monthly = (label: string, amount: number) => ({
   label,
   price: `${amount} € al mes`,
   monthly: amount,
-});
-
-const familia = (label: string, amount: number, saving: number): Rate => ({
-  ...monthly(label, amount),
-  note: `Descuento de ${saving} € ya aplicado`,
 });
 
 const BJJ = monthly('BJJ + Grappling', PRECIOS.bjjGrappling);
@@ -56,7 +49,9 @@ const PRUEBA: Rate = { label: 'Clase de prueba de tatami', price: `${PRECIOS.pru
 const FAMILIA: Rate = { label: 'Descuento por unidad familiar', price: `${PRECIOS.descuentoFamiliar} €` };
 
 export const TARIFAS = {
-  adultos: [BJJ, MMA, FULL, PESAS, BONO],
+  /** Página de precios: cuotas principales y, aparte, los extras. */
+  adultos: [BJJ, MMA, FULL],
+  adultosExtras: [PESAS, BONO, FAMILIA],
   bjj: [BJJ, FULL, PESAS, BONO, PRUEBA],
   mma: [MMA, FULL, PESAS, BONO, PRUEBA],
   grappling: [BJJ, MMA, FULL, PESAS, BONO, PRUEBA],
@@ -64,7 +59,7 @@ export const TARIFAS = {
     monthly('BJJ Kids', PRECIOS.bjjKids),
     monthly('BJJ Juvenil + Open Mat', PRECIOS.bjjJuvenil),
   ],
-  comunes: [PRUEBA, FAMILIA],
+  descuentos: [FAMILIA],
   privadas: [
     { label: 'Sesión privada', price: `${PRECIOS.privada} €` },
     { label: '5 clases privadas', price: `${PRECIOS.privadasCinco} €` },
@@ -72,12 +67,6 @@ export const TARIFAS = {
   yoga: [
     monthly('1 día de yoga a la semana', PRECIOS.yogaUnDia),
     monthly('2 días de yoga a la semana', PRECIOS.yogaDosDias),
-  ],
-  familias: [
-    familia('1 día de yoga + BJJ Kids', PRECIOS.familiaYoga1Kids, 5),
-    familia('2 días de yoga + BJJ Kids', PRECIOS.familiaYoga2Kids, 10),
-    familia('1 día de yoga + 1 día de BJJ Kids', PRECIOS.familiaYoga1Kids1Dia, 5),
-    familia('2 días de yoga + 1 día de BJJ Kids', PRECIOS.familiaYoga2Kids1Dia, 10),
   ],
 } satisfies Record<string, Rate[]>;
 

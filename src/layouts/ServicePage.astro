@@ -9,8 +9,10 @@ import BaseLayout from './BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Cta from '../components/Cta.astro';
 import Enso from '../components/Enso.astro';
+import FamilyPrices from '../components/FamilyPrices.astro';
 import Faq, { type Question } from '../components/Faq.astro';
 import Lotus from '../components/Lotus.astro';
+import Plans from '../components/Plans.astro';
 import Prices from '../components/Prices.astro';
 import Timetable from '../components/Timetable.astro';
 import { SITE, whatsappUrl, type Tone } from '../consts.ts';
@@ -50,9 +52,9 @@ const url = new URL(s.path, SITE.url).toString();
 
 // Solo se publican ofertas con precio confirmado.
 const rates: Rate[] | undefined = s.price === 'consultar' ? undefined : TARIFAS[s.price];
-const offers = rates
-  ?.filter((r) => r.monthly)
-  .map((r) => ({
+const plans = rates?.filter((r): r is Rate & { monthly: number } => r.monthly !== undefined);
+const extras = rates?.filter((r) => r.monthly === undefined);
+const offers = plans?.map((r) => ({
     '@type': 'Offer',
     name: r.label,
     price: r.monthly,
@@ -175,24 +177,22 @@ const jsonLd = {
   </section>
 
   <section class="section">
-    <div class="wrap split">
+    <div class="wrap">
       <h2>Precio</h2>
-      <div>
-        {rates && <Prices rates={rates} />}
-        {(s.price === 'yoga' || s.price === 'infantil') && (
-          <>
-            <h3>Para madres, padres y familias</h3>
-            <p>Yoga para ti y BJJ Kids para tu peque, con descuento.</p>
-            <Prices rates={TARIFAS.familias} />
-          </>
-        )}
-        {!yoga && s.price !== 'infantil' && <p>Si te apuntas, te descontamos del primer mes los {PRECIOS.prueba} € de la clase de prueba.</p>}
-        {s.price === 'infantil' && (
-          <p>La clase de prueba cuesta {PRECIOS.prueba} €. {PRUEBA_DESCUENTO} Hay un descuento de {PRECIOS.descuentoFamiliar} € por unidad familiar.</p>
-        )}
-        {s.price === 'consultar' && <p>Te decimos el precio por WhatsApp según el grupo y los días que quieras venir.</p>}
-        <p><a class="more" href="/precios/">Ver precios</a></p>
-      </div>
+      {plans && <Plans rates={plans} />}
+      {extras && extras.length > 0 && <Prices rates={extras} />}
+      {!yoga && s.price !== 'infantil' && <p>Si te apuntas, te descontamos del primer mes los {PRECIOS.prueba} € de la clase de prueba.</p>}
+      {s.price === 'infantil' && (
+        <p>La clase de prueba cuesta {PRECIOS.prueba} €. {PRUEBA_DESCUENTO} Hay un descuento de {PRECIOS.descuentoFamiliar} € por unidad familiar.</p>
+      )}
+      {(s.price === 'yoga' || s.price === 'infantil') && (
+        <div class="price-family">
+          <h3>Yoga para ti, BJJ Kids para tu peque</h3>
+          <FamilyPrices />
+        </div>
+      )}
+      {s.price === 'consultar' && <p>Te decimos el precio por WhatsApp según el grupo y los días que quieras venir.</p>}
+      <p><a class="more" href="/precios/">Ver todos los precios</a></p>
     </div>
   </section>
 
