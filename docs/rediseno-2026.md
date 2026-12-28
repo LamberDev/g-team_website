@@ -38,6 +38,9 @@ movimiento contenido y detalle fino. Recuperar el negro en jiu-jitsu, sin volver
 - **SEO**: quien busca jiu-jitsu llega a jiu-jitsu; quien busca yoga, a yoga; quien busca «gimnasio en Vallecas», a Spanda, donde ve las dos opciones.
 - **El loto es el nexo**: flor del yoga y cada pétalo, un color de cinturón (azul, morado, marrón, negro con punta roja). El escudo de G-Team es del equipo de competición.
 - Hay permiso para mostrar las caras de todos, niños incluidos (confirmado por Lamberto el 27/12/2026).
+- **Letra de jiu-jitsu**: la ancha y muy gruesa (Archivo, ancho 125 %), como en los carteles. Elegida el 28/12/2026.
+- **Fotos de jiu-jitsu**: adultos en blanco y negro, niños en color.
+- El mote de Jorge es **«Koala»**, con K.
 
 ## Skill de diseño: Impeccable
 
