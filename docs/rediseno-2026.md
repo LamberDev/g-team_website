@@ -115,6 +115,9 @@ fichas de profesores («Profes Spanda»).
    y negro y letra Archivo ancha (como los carteles) en vez de Anton; fotos reveladas con un mismo tono; puertas
    simétricas; loto pequeño; semana entera visible en móvil; un solo cierre dentro del pie. Fuera Oswald.
    Blanco y negro en jiu-jitsu: **le convence «en donde quede bien»**. Aplicado así: adultos en blanco y negro, niños en color.
+   Textos revisados el 28/12/2026 con la web actual y los horarios de septiembre: fuera Kundalini, yoga infantil y yoga
+   para mayores (tampoco salen judo, danza holística, aceites, mindfulness, cuencos, yoga en familia ni campamentos).
+   Al pasar el diseño al código, quitar también esas actividades y redirigir sus páginas a `/yoga/` o `/actividades/`.
 
 La web original es la del código actual (`npm run dev`).
 

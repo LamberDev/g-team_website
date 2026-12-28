@@ -132,7 +132,7 @@ Horario de yoga: **[PENDIENTE]** (ver §2.B).
   **WhatsApp a Jorge** con un mensaje predefinido (ver §5).
 - **BJJ + Grappling — 70 €** · **MMA + Grappling — 70 €**.
 - **Pesas (no dirigido) — +10 €** · **Full + pesas — 90 €**.
-- **BJJ Kids — 40 €** · **BJJ Juvenil + Open Mat — 45 €**.
+- **BJJ Minis y Kids — 40 €** (los Minis pagan como los Kids, confirmado el 28/12/2026) · **BJJ Juvenil + Open Mat — 45 €**.
 - **Bono de 11 clases (3 meses) — 90 €**.
 - **Descuento por unidad familiar — 5 €**.
 - **Entrenamiento funcional o competición** — preguntar precio.
