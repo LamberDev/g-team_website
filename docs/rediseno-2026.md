@@ -1,0 +1,97 @@
+# Rediseño de Spanda Dōjō: estado y encargo
+
+Punto de partida para seguir con el diseño en una conversación nueva.
+Última actualización: 28/12/2026.
+
+## Cómo se trabaja
+
+- **En artefactos, no sobre el código de la web**, hasta que Lamberto apruebe un diseño.
+- Si algo no está claro, preguntar en rondas cortas, en texto y dando la opinión propia. No usar selectores de opciones.
+- Los textos no preocupan ahora: se cambiarán.
+
+## Siguiente paso: propuesta 4
+
+Un punto intermedio entre la **web original** (la del código actual: negra en jiu-jitsu, con
+presencia y ambiente) y la **propuesta 3** (blanca, con la identidad real de Spanda).
+
+Lo que Lamberto dijo de la propuesta 3:
+
+- «Sobrio y bueno»; se reconoce la identidad de Spanda.
+- Le falta diseño y calidad. **No lo ve minimalista, lo ve sobrio.**
+- La parte de jiu-jitsu le gusta, pero la quiere más cerca de lo primero que se hizo.
+- Jiu-jitsu y yoga se distinguen lo suficiente.
+- La cabecera con una foto fija no es realista: tiene que ser un **vídeo o un carrusel de
+  fotos que vayan cambiando**, mejor si combina ambos.
+
+Lectura de Claude, por validar: minimalista no es vacío. Son pocos elementos, pero grandes y
+muy cuidados: imagen a sangre, contraste de escala en la letra, composición con tensión,
+movimiento contenido y detalle fino. Recuperar el negro en jiu-jitsu, sin volver al recargo.
+
+## Decidido
+
+- **Spanda es familia**: cercano, con respeto, cabe todo el mundo, vengas un día o todos. Lema en jiu-jitsu: «BJJ x ALL».
+- **Spanda es el molde**: menú, pie y elementos comunes iguales en todas las páginas.
+- **Jiu-jitsu y yoga se comunican de dos formas distintas**, y se tiene que ver.
+- Referencia total: el **minimalismo**, diseño limpio y pulcro.
+- Las páginas comunes no tienen que ser negras. Yoga: claro y pastel.
+- Una llamada a la acción en la mayoría de páginas.
+- **SEO**: quien busca jiu-jitsu llega a jiu-jitsu; quien busca yoga, a yoga; quien busca «gimnasio en Vallecas», a Spanda, donde ve las dos opciones.
+- **El loto es el nexo**: flor del yoga y cada pétalo, un color de cinturón (azul, morado, marrón, negro con punta roja). El escudo de G-Team es del equipo de competición.
+- Hay permiso para mostrar las caras de todos, niños incluidos (confirmado por Lamberto el 27/12/2026).
+
+## Qué evitar («suena a IA»)
+
+Recargo en general, indicaciones o efectos de scroll, puntitos, círculos y guiones, desenfoques
+y filtros sobre las fotos, botones de plantilla, tarjetas iguales y tipografías de plantilla.
+
+## Referencias
+
+- [Art of Jiu-Jitsu](https://artofjiujitsu.com/pages/academy): la que más le gusta, por su minimalismo. Blanca, con el negro en fotos y secciones, menú fino y fotos enormes.
+- [10th Planet Barcelona](https://www.10thplanetbarcelona.com/) y Alliance Madrid: por la presencia de la marca, los vídeos y las fotos. La primera le parece ya demasiado «de conversión». Falta el enlace de Alliance Madrid.
+- [Budokon](https://budokon.com/): se parece a lo que ya teníamos en jiu-jitsu. Equinox y Third Space le gustan, pero no se deben mezclar.
+- Yoga: [Yoga Off East](https://www.yogaoffeast.com/) (cercanía) y [Zentro](https://www.zentrourbanyoga.com/) (blanco y tonos apagados). Su opinión, pendiente.
+
+## Identidad real, vista en Drive (carpeta «Bjj»)
+
+- **Rótulo de la pared**: gris (aprox. `#585c5d`), loto de un solo color y logotipo en horizontal, en blanco.
+- **Carteles de tatami**: fondo blanco, fotos en blanco y negro, rojo G-Team (`#ad2740`), letra ancha muy gruesa y Montserrat. El loto, en rojo.
+- **Cartel de yoga**: pastel de verde agua a azul, texto marrón (aprox. `#523c28`), letra clásica tipo Tenor Sans y foto en arco.
+- **Horario impreso**: Montserrat y Didot sobre blanco.
+
+Fotos y archivos útiles (ID de Drive):
+
+| Qué es | ID |
+|---|---|
+| Grupo entero bajo el rótulo (la mejor para Spanda) | `1ranWCTGN6vuHLuBJxkx1hFrFbtMkw3Ej` |
+| Grupo de MMA bajo el rótulo | `15eZPxmJ3vBhgpljV8FT7s2A8qAfvHoT6` |
+| Lucha con kimono blanco y negro, apaisadas | `1I-iqE8WPeRwu2Y4IpwwPXokJLYhVp1Or`, `1-aYApTM9hdCwiBa5mrfaNOATRnGMYXCT` |
+| Dos alumnas riéndose | `1YOUWxc0AJQI3hTfrea6ujUbBsld7zu7z` |
+| Jorge explicando, blanco y negro | `1nPXnR209qMp_kV5yhC43XHThZfCVi6nt` |
+| Jorge entrenando: blanco y negro / color | `1k7v0amTsZ2SN32vMEBsQMy638CZxAM0z`, `1Q9Wb1fZhEjZUTtWDalmdlDROV1YyvSL6` |
+| Jorge de espaldas, con las niñas al fondo | `1R8eSFyuvyiyYjaoX3-LgI3rf6_V13q1S` |
+| Jorge animando en un torneo, apaisada | `1R9f78op_nBK6Pbi7irIl-QlndPhOrapj` |
+| Entreno a contraluz | `1BdBo4juDGotAjHmudc1lZfgyHt8yVzCP` |
+| Tres compañeras abrazadas, de espaldas | `1bq0EfSsLMoN3QdyDPXotdXwhdmzBxPA1` |
+| Podio del Campeonato de España 2026 | `1LO6qH5GfTTUp6sMqqHIPo-8JiH-DZFu-` |
+| Cartel de yoga (en Drive se llama «Foto de JorgeGTeam») | `1s3xi7d4-5YUNmtT3Fta4YLZItXxtMUcr` |
+| Cartel de MMA y Grappling | `1yMwk2FSjJMRtzNq87SITMqVWkeWXg_MD` |
+| Vídeos (65 a 75 MB, sin ver) | `17BCeH4cFmJpXaxMi5II4Qn2o3uN7BPJH`, `1io3EEb8M__dUp9MTB7KeEAUJ-WXD6UwE`, `1Gk9Q3YMXtRR4UkOsPcbDSXSDBJq00XP9` |
+
+El conector de Drive no descarga archivos de más de 10 MB: ni vídeos, ni algunas fotos, ni las
+fichas de profesores («Profes Spanda»).
+
+## Artefactos hechos
+
+1. [Referencias](https://claude.ai/artifact/VnMggDvNRJ5Eo1L8rk9KdR): comparativa y primer boceto. Descartado por parecer IA.
+2. [Prototipo](https://claude.ai/artifact/6xCvvz424s7TcDhJmrjJGX): «Tu peque, en el tatami. Tú, en la sala». **Descartado**: ni la idea de «qué pasa a la vez» ni la letra Bodoni funcionan.
+3. [Propuesta 3](https://claude.ai/artifact/9Cuj4BGvFuZ8Egi5nCEzQ6): base válida de identidad; le falta diseño.
+
+La web original es la del código actual (`npm run dev`).
+
+## Pendiente de Lamberto
+
+- [ ] Un vídeo ligero (menos de 10 MB) para la cabecera.
+- [ ] Más fotos de yoga. Las hay previstas para estos días.
+- [ ] ¿La persona del cartel de yoga es del dōjō o es una foto de banco de imágenes?
+- [ ] ¿Qué profesores dan clase ahora, además de Jorge?
+- [ ] Enlace a la web de Alliance Madrid.

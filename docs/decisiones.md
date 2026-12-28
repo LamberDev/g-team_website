@@ -131,6 +131,14 @@ cambio en `main` (`.github/workflows/pages.yml`).
 
 ---
 
+## D-009 — Rediseño con Spanda como molde común — **EN CURSO**
+
+Menú, pie y páginas comunes iguales para todos; jiu-jitsu y yoga, con dos lenguajes
+distintos dentro de ese molde. Se diseña en artefactos y el código no cambia hasta
+aprobar uno. Estado y encargo: `docs/rediseno-2026.md`. Al aprobarse, revisará D-007.
+
+---
+
 ## D-003 — Contenido de vídeo — **ABIERTA**
 
 El stack ya soporta vídeo autoalojado (`SelfHostedVideo.astro`) y YouTube diferido
