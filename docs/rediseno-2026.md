@@ -47,7 +47,13 @@ y filtros sobre las fotos, botones de plantilla, tarjetas iguales y tipografías
 ## Referencias
 
 - [Art of Jiu-Jitsu](https://artofjiujitsu.com/pages/academy): la que más le gusta, por su minimalismo. Blanca, con el negro en fotos y secciones, menú fino y fotos enormes.
-- [10th Planet Barcelona](https://www.10thplanetbarcelona.com/) y Alliance Madrid: por la presencia de la marca, los vídeos y las fotos. La primera le parece ya demasiado «de conversión». Falta el enlace de Alliance Madrid.
+- [Team Kilian BJJ](https://www.teamkilianbjj.com/): **le gusta mucho por su diseño, aunque lo haría más minimalista.** (Mandó dos enlaces y escribió «esta última»; se entiende que es esta.) Pista directa para la propuesta 4, porque se parece a la web original.
+  - Aprovechar: vídeo de lucha a pantalla completa en la cabecera, negro con dorado y rojo, título enorme, cinturones dibujados junto a cada profesor.
+  - Quitar: antetítulos espaciados, «scroll», iconos, etiquetas, tarjetas con degradado, texto largo sobre foto y un menú de nueve enlaces.
+- [Alliance Moncloa Madrid](https://alliancejjmoncloamadrid.com/): por la marca, el vídeo y las fotos.
+  - Aprovechar: cabecera con vídeo, logotipo centrado y menú recogido, secciones blancas y negras alternas, fotos en blanco y negro y un solo color de acento.
+  - Quitar: velo oscuro sobre las fotos, títulos con media frase en color y dispositivos de maqueta.
+- [10th Planet Barcelona](https://www.10thplanetbarcelona.com/): por la presencia de la marca, los vídeos y las fotos, aunque ya le parece demasiado «de conversión».
 - [Budokon](https://budokon.com/): se parece a lo que ya teníamos en jiu-jitsu. Equinox y Third Space le gustan, pero no se deben mezclar.
 - Yoga: [Yoga Off East](https://www.yogaoffeast.com/) (cercanía) y [Zentro](https://www.zentrourbanyoga.com/) (blanco y tonos apagados). Su opinión, pendiente.
 
@@ -94,4 +100,3 @@ La web original es la del código actual (`npm run dev`).
 - [ ] Más fotos de yoga. Las hay previstas para estos días.
 - [ ] ¿La persona del cartel de yoga es del dōjō o es una foto de banco de imágenes?
 - [ ] ¿Qué profesores dan clase ahora, además de Jorge?
-- [ ] Enlace a la web de Alliance Madrid.
