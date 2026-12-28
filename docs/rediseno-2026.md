@@ -108,6 +108,7 @@ fichas de profesores («Profes Spanda»).
    Sale de pasar la 4 por la skill Impeccable. Cambia: rejilla y escala únicas; jiu-jitsu con todas las fotos en blanco
    y negro y letra Archivo ancha (como los carteles) en vez de Anton; fotos reveladas con un mismo tono; puertas
    simétricas; loto pequeño; semana entera visible en móvil; un solo cierre dentro del pie. Fuera Oswald.
+   Blanco y negro en jiu-jitsu: **le convence «en donde quede bien»**. Aplicado así: adultos en blanco y negro, niños en color.
 
 La web original es la del código actual (`npm run dev`).
 
