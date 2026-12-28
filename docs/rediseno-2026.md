@@ -80,6 +80,7 @@ Fotos y archivos útiles (ID de Drive):
 | Tres compañeras abrazadas, de espaldas | `1bq0EfSsLMoN3QdyDPXotdXwhdmzBxPA1` |
 | Podio del Campeonato de España 2026 | `1LO6qH5GfTTUp6sMqqHIPo-8JiH-DZFu-` |
 | Cartel de yoga (en Drive se llama «Foto de JorgeGTeam») | `1s3xi7d4-5YUNmtT3Fta4YLZItXxtMUcr` |
+| Sala de yoga con el Om y el mantra (cartel; la parte de arriba no lleva letras) | `1y3CbinejmoG1Mx-bdcnLHlF7Fk4GvoaL` |
 | Cartel de MMA y Grappling | `1yMwk2FSjJMRtzNq87SITMqVWkeWXg_MD` |
 | Vídeos (65 a 75 MB, sin ver) | `17BCeH4cFmJpXaxMi5II4Qn2o3uN7BPJH`, `1io3EEb8M__dUp9MTB7KeEAUJ-WXD6UwE`, `1Gk9Q3YMXtRR4UkOsPcbDSXSDBJq00XP9` |
 
@@ -94,6 +95,8 @@ fichas de profesores («Profes Spanda»).
 4. [Propuesta 4](https://claude.ai/artifact/PYGiGKocPWH55bZoiabD13): **hecha el 28/12/2026, pendiente de la opinión de Lamberto.**
    Portada blanca con fotos que cambian, jiu-jitsu en negro con letra Anton (la de la web original), yoga en verde agua
    y pie gris como el rótulo. La cabecera admite vídeo: basta con cambiar un `.jpg` por un `.mp4` en la lista de fotos.
+   Cambios pedidos el 28/12: horarios con el estilo de la web en Astro, botón flotante de WhatsApp, loto sin texto
+   explicativo y otra foto de yoga (la sala con el Om, sacada de un cartel).
 
 La web original es la del código actual (`npm run dev`).
 
