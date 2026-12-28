@@ -55,6 +55,9 @@ y filtros sobre las fotos, botones de plantilla, tarjetas iguales y tipografías
 
 ## Referencias
 
+- [**Propuesta 5 de Spanda**](https://claude.ai/artifact/3MTAGy4S3uE3S5Gfib9cj4): **referencia propia, guardada por Lamberto el 28/12/2026.**
+  Es el punto de partida para lo siguiente. Lo que le convence: blanco y negro en jiu-jitsu donde quede bien y la letra ancha.
+  Lo más flojo: el yoga, por falta de fotos, y la cabecera sin vídeo.
 - [Art of Jiu-Jitsu](https://artofjiujitsu.com/pages/academy): la que más le gusta, por su minimalismo. Blanca, con el negro en fotos y secciones, menú fino y fotos enormes.
 - [Team Kilian BJJ](https://www.teamkilianbjj.com/): **le gusta mucho por su diseño, aunque lo haría más minimalista.** (Confirmado.) Pista directa para la propuesta 4, porque se parece a la web original.
   - Aprovechar: vídeo de lucha a pantalla completa en la cabecera, negro con dorado y rojo, título enorme, cinturones dibujados junto a cada profesor.
@@ -107,7 +110,7 @@ fichas de profesores («Profes Spanda»).
    Cambios pedidos el 28/12: horarios con el estilo de la web en Astro, botón flotante de WhatsApp, loto sin texto
    explicativo y otra foto de yoga (la sala con el Om, sacada de un cartel). El verde agua del yoga no le gusta: pasa a arena (`#ece4d8`).
    Su opinión: base interesante, «pero hay que pulirlo mucho porque me parece todavía bastante feo».
-5. [Propuesta 5](https://claude.ai/artifact/3MTAGy4S3uE3S5Gfib9cj4): **hecha el 28/12/2026, pendiente de su opinión.**
+5. [Propuesta 5](https://claude.ai/artifact/3MTAGy4S3uE3S5Gfib9cj4): **hecha el 28/12/2026 y guardada como referencia.**
    Sale de pasar la 4 por la skill Impeccable. Cambia: rejilla y escala únicas; jiu-jitsu con todas las fotos en blanco
    y negro y letra Archivo ancha (como los carteles) en vez de Anton; fotos reveladas con un mismo tono; puertas
    simétricas; loto pequeño; semana entera visible en móvil; un solo cierre dentro del pie. Fuera Oswald.
@@ -116,6 +119,9 @@ fichas de profesores («Profes Spanda»).
 La web original es la del código actual (`npm run dev`).
 
 ## Pendiente de Lamberto
+
+Drive, revisado el 28/12/2026: desde el 26/12 solo se ha subido una foto, `IMG-20261215-WA0032.jpg` (Jorge de espaldas, con las
+niñas al fondo), que ya estaba en la tabla. Nada nuevo de yoga ni vídeos.
 
 - [ ] Un vídeo ligero (menos de 10 MB) para la cabecera.
 - [ ] Más fotos de yoga. Las hay previstas para estos días.
