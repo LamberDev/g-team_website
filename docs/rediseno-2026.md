@@ -39,6 +39,12 @@ movimiento contenido y detalle fino. Recuperar el negro en jiu-jitsu, sin volver
 - **El loto es el nexo**: flor del yoga y cada pétalo, un color de cinturón (azul, morado, marrón, negro con punta roja). El escudo de G-Team es del equipo de competición.
 - Hay permiso para mostrar las caras de todos, niños incluidos (confirmado por Lamberto el 27/12/2026).
 
+## Skill de diseño: Impeccable
+
+Instalada en `.claude/skills/impeccable` (v4.13.21, código abierto, [repositorio](https://github.com/pbakaus/impeccable)).
+Se usa con `/impeccable critique`, `polish`, `typeset`, etc. Sus hooks automáticos no están instalados. Ejecutar siempre
+con `IMPECCABLE_NO_TELEMETRY=1 DO_NOT_TRACK=1` para no enviar estadísticas de uso.
+
 ## Qué evitar («suena a IA»)
 
 Recargo en general, indicaciones o efectos de scroll, puntitos, círculos y guiones, desenfoques
@@ -97,6 +103,11 @@ fichas de profesores («Profes Spanda»).
    y pie gris como el rótulo. La cabecera admite vídeo: basta con cambiar un `.jpg` por un `.mp4` en la lista de fotos.
    Cambios pedidos el 28/12: horarios con el estilo de la web en Astro, botón flotante de WhatsApp, loto sin texto
    explicativo y otra foto de yoga (la sala con el Om, sacada de un cartel). El verde agua del yoga no le gusta: pasa a arena (`#ece4d8`).
+   Su opinión: base interesante, «pero hay que pulirlo mucho porque me parece todavía bastante feo».
+5. [Propuesta 5](https://claude.ai/artifact/3MTAGy4S3uE3S5Gfib9cj4): **hecha el 28/12/2026, pendiente de su opinión.**
+   Sale de pasar la 4 por la skill Impeccable. Cambia: rejilla y escala únicas; jiu-jitsu con todas las fotos en blanco
+   y negro y letra Archivo ancha (como los carteles) en vez de Anton; fotos reveladas con un mismo tono; puertas
+   simétricas; loto pequeño; semana entera visible en móvil; un solo cierre dentro del pie. Fuera Oswald.
 
 La web original es la del código actual (`npm run dev`).
 
