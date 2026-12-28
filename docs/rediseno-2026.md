@@ -93,10 +93,10 @@ fichas de profesores («Profes Spanda»).
 2. [Prototipo](https://claude.ai/artifact/6xCvvz424s7TcDhJmrjJGX): «Tu peque, en el tatami. Tú, en la sala». **Descartado**: ni la idea de «qué pasa a la vez» ni la letra Bodoni funcionan.
 3. [Propuesta 3](https://claude.ai/artifact/9Cuj4BGvFuZ8Egi5nCEzQ6): base válida de identidad; le falta diseño.
 4. [Propuesta 4](https://claude.ai/artifact/PYGiGKocPWH55bZoiabD13): **hecha el 28/12/2026, pendiente de la opinión de Lamberto.**
-   Portada blanca con fotos que cambian, jiu-jitsu en negro con letra Anton (la de la web original), yoga en verde agua
+   Portada blanca con fotos que cambian, jiu-jitsu en negro con letra Anton (la de la web original), yoga en arena
    y pie gris como el rótulo. La cabecera admite vídeo: basta con cambiar un `.jpg` por un `.mp4` en la lista de fotos.
    Cambios pedidos el 28/12: horarios con el estilo de la web en Astro, botón flotante de WhatsApp, loto sin texto
-   explicativo y otra foto de yoga (la sala con el Om, sacada de un cartel).
+   explicativo y otra foto de yoga (la sala con el Om, sacada de un cartel). El verde agua del yoga no le gusta: pasa a arena (`#ece4d8`).
 
 La web original es la del código actual (`npm run dev`).
 
