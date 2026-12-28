@@ -47,7 +47,7 @@ y filtros sobre las fotos, botones de plantilla, tarjetas iguales y tipografías
 ## Referencias
 
 - [Art of Jiu-Jitsu](https://artofjiujitsu.com/pages/academy): la que más le gusta, por su minimalismo. Blanca, con el negro en fotos y secciones, menú fino y fotos enormes.
-- [Team Kilian BJJ](https://www.teamkilianbjj.com/): **le gusta mucho por su diseño, aunque lo haría más minimalista.** (Mandó dos enlaces y escribió «esta última»; se entiende que es esta.) Pista directa para la propuesta 4, porque se parece a la web original.
+- [Team Kilian BJJ](https://www.teamkilianbjj.com/): **le gusta mucho por su diseño, aunque lo haría más minimalista.** (Confirmado.) Pista directa para la propuesta 4, porque se parece a la web original.
   - Aprovechar: vídeo de lucha a pantalla completa en la cabecera, negro con dorado y rojo, título enorme, cinturones dibujados junto a cada profesor.
   - Quitar: antetítulos espaciados, «scroll», iconos, etiquetas, tarjetas con degradado, texto largo sobre foto y un menú de nueve enlaces.
 - [Alliance Moncloa Madrid](https://alliancejjmoncloamadrid.com/): por la marca, el vídeo y las fotos.
