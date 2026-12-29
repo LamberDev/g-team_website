@@ -121,9 +121,9 @@ fichas de profesores («Profes Spanda»).
    Textos revisados el 28/12/2026 con la web actual y los horarios de septiembre: fuera Kundalini, yoga infantil y yoga
    para mayores (tampoco salen judo, danza holística, aceites, mindfulness, cuencos, yoga en familia ni campamentos).
    Al pasar el diseño al código, quitar también esas actividades y redirigir sus páginas a `/yoga/` o `/actividades/`.
-6. [Propuesta 6](https://claude.ai/artifact/9zDGvYQbUZsY5r888TXDYy): **hecha el 29/12/2026, pendiente de la opinión de Lamberto.**
-   Copia de la 5 con una sección nueva en jiu-jitsu, entre Jorge y el horario: «Fight like a girl», con el grupo de chicas.
+   **Añadido el 29/12/2026:** sección «Fight like a girl» en jiu-jitsu, entre Jorge y el horario, con el grupo de chicas.
    Objetivo: que se vea que hay muchas chicas y que es un espacio seguro. Se abre directa con `#fight-like-a-girl`.
+   (La «propuesta 6» era una copia de prueba con esta misma sección; no se usa.)
 
 La web original es la del código actual (`npm run dev`).
 
