@@ -27,47 +27,39 @@ export const PRECIOS = {
 /** Condición de la clase de prueba (los 5 € se descuentan al apuntarse). */
 export const PRUEBA_DESCUENTO = 'Si te apuntas, te los descontamos del primer mes.';
 
+/** Listas de precios tal y como se muestran. */
 export interface Rate {
   label: string;
-  price: string;
-  /** Importe mensual, para los datos estructurados. */
-  monthly?: number;
+  /** Importe en euros. */
+  amount: number;
+  /** Cuota mensual (las que se publican en los datos estructurados). */
+  monthly: boolean;
 }
 
-const monthly = (label: string, amount: number) => ({
-  label,
-  price: `${amount} € al mes`,
-  monthly: amount,
-});
+const mes = (label: string, amount: number): Rate => ({ label, amount, monthly: true });
 
-const BJJ = monthly('BJJ + Grappling', PRECIOS.bjjGrappling);
-const MMA = monthly('MMA + Grappling', PRECIOS.mmaGrappling);
-const FULL = monthly('Full + pesas (no dirigido)', PRECIOS.fullPesas);
-const PESAS: Rate = { label: 'Añadir pesas (no dirigido)', price: `+${PRECIOS.pesas} € al mes` };
-const BONO: Rate = { label: 'Bono de 11 clases (3 meses)', price: `${PRECIOS.bono} €` };
-const PRUEBA: Rate = { label: 'Clase de prueba de tatami', price: `${PRECIOS.prueba} €` };
-const FAMILIA: Rate = { label: 'Descuento por unidad familiar', price: `${PRECIOS.descuentoFamiliar} €` };
+const BJJ = mes('BJJ + Grappling', PRECIOS.bjjGrappling);
+const MMA = mes('MMA + Grappling', PRECIOS.mmaGrappling);
+const FULL = mes('Full + pesas', PRECIOS.fullPesas);
+const BONO: Rate = { label: 'Bono de 11 clases, 3 meses', amount: PRECIOS.bono, monthly: false };
 
 export const TARIFAS = {
-  /** Página de precios: cuotas principales y, aparte, los extras. */
-  adultos: [BJJ, MMA, FULL],
-  adultosExtras: [PESAS, BONO, FAMILIA],
-  bjj: [BJJ, FULL, PESAS, BONO, PRUEBA],
-  mma: [MMA, FULL, PESAS, BONO, PRUEBA],
-  grappling: [BJJ, MMA, FULL, PESAS, BONO, PRUEBA],
+  adultos: [BJJ, MMA, FULL, BONO],
+  bjj: [BJJ, FULL, BONO],
+  mma: [MMA, FULL, BONO],
   infantil: [
-    monthly('BJJ Kids', PRECIOS.bjjKids),
-    monthly('BJJ Juvenil + Open Mat', PRECIOS.bjjJuvenil),
-  ],
-  descuentos: [FAMILIA],
-  privadas: [
-    { label: 'Sesión privada', price: `${PRECIOS.privada} €` },
-    { label: '5 clases privadas', price: `${PRECIOS.privadasCinco} €` },
+    mes('BJJ Minis y Kids', PRECIOS.bjjKids),
+    mes('BJJ Juvenil + Open Mat', PRECIOS.bjjJuvenil),
   ],
   yoga: [
-    monthly('1 día de yoga a la semana', PRECIOS.yogaUnDia),
-    monthly('2 días de yoga a la semana', PRECIOS.yogaDosDias),
+    mes('1 día a la semana', PRECIOS.yogaUnDia),
+    mes('2 días a la semana', PRECIOS.yogaDosDias),
+  ],
+  /** Yoga para madres y padres + BJJ Kids, al mes. */
+  familias: [
+    mes('1 día de yoga + 1 día de Kids', PRECIOS.familiaYoga1Kids1Dia),
+    mes('1 día de yoga + BJJ Kids', PRECIOS.familiaYoga1Kids),
+    mes('2 días de yoga + 1 día de Kids', PRECIOS.familiaYoga2Kids1Dia),
+    mes('2 días de yoga + BJJ Kids', PRECIOS.familiaYoga2Kids),
   ],
 } satisfies Record<string, Rate[]>;
-
-export type PriceKind = 'bjj' | 'mma' | 'grappling' | 'infantil' | 'yoga' | 'consultar';

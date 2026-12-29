@@ -1,0 +1,61 @@
+---
+/** Página de una clase: foto, título, horario filtrado, precio y clase de prueba. */
+import BaseLayout from './BaseLayout.astro';
+import BandaPrueba from '../components/BandaPrueba.astro';
+import Cabecera from '../components/Cabecera.astro';
+import Horario from '../components/Horario.astro';
+import ListaPrecios from '../components/ListaPrecios.astro';
+import { whatsappUrl } from '../consts.ts';
+import type { Foto } from '../data/fotos.ts';
+import { service } from '../data/services.ts';
+import { servicio } from '../lib/jsonld.ts';
+
+interface Props {
+  id: string;
+  title: string;
+  description: string;
+  heading: string;
+  foto: Foto;
+  /** Foto al lado del texto (verticales o pequeñas). */
+  lado?: boolean;
+  /** Título de la lista de precios. */
+  precios: string;
+}
+const { id, title, description, heading, foto, lado, precios } = Astro.props;
+const s = service(id);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  tema="jiu-jitsu"
+  letra="jj"
+  titular="Ven a entrenar"
+  jsonLd={servicio(s, description)}
+>
+  <Cabecera foto={foto} titulo={heading} lado={lado} letra="jj">
+    <slot />
+    <p><a class="enlace-fuerte" href={whatsappUrl(s.message)}>Reserva tu clase de prueba</a></p>
+  </Cabecera>
+
+  <section class="ancho aire" id="horario">
+    <h2 class="jj">Horario</h2>
+    <Horario space="tatami" only={s.disciplines} />
+  </section>
+
+  <section class="ancho dos-columnas precio">
+    <div>
+      <h2 class="jj">{precios}</h2>
+      <ListaPrecios rates={s.rates} letra="jj" />
+    </div>
+    <div class="texto">
+      <slot name="aparte" />
+    </div>
+  </section>
+
+  <BandaPrueba />
+</BaseLayout>
+
+<style>
+  .precio { padding-bottom: var(--s); }
+</style>

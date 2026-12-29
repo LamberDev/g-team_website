@@ -1,0 +1,23 @@
+---
+/** Lista de concepto y precio (datos de data/precios.ts). */
+import type { Rate } from '../data/precios.ts';
+
+interface Props {
+  rates: Rate[];
+  /** Letra de las cifras. */
+  letra: 'jj' | 'te';
+}
+const { rates, letra } = Astro.props;
+---
+
+<dl>
+  {rates.map((r) => <div><dt>{r.label}</dt><dd class={letra}>{r.amount} €</dd></div>)}
+</dl>
+
+<style>
+  dl { margin-top: 24px; }
+  dl div { display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 76px; border-top: 1px solid var(--l); }
+  dl div:last-child { border-bottom: 1px solid var(--l); }
+  dd { margin: 0; white-space: nowrap; font-size: 34px; line-height: 1; }
+  dd.jj { font-size: 30px; }
+</style>

@@ -76,7 +76,9 @@ sección de Yoga como estructura preparada pero pendiente de contenido.
 
 ---
 
-## D-006 — Rediseño de la web con skills de UI/UX — **EN CURSO**
+## D-006 — Rediseño de la web con skills de UI/UX — **✅ CERRADA**
+
+> **29/12/2026:** cerrada con la aprobación de la propuesta 5 (D-009).
 
 El diseño inicial de la home no convence. Se instalan dos skills de diseño (en
 `.claude/skills/`) para guiar un rediseño de mayor nivel, paso a paso:
@@ -96,7 +98,10 @@ El diseño inicial de la home no convence. Se instalan dos skills de diseño (en
 
 ---
 
-## D-007 — Estética propia para Yoga — **✅ DECIDIDA**
+## D-007 — Estética propia para Yoga — **SUSTITUIDA por D-009**
+
+> **29/12/2026:** yoga pasa a blanco y arena, con letra Tenor Sans, dentro del molde común. Lo que sigue queda
+> como historia: `yoga.css`, `Lotus.astro`, los pétalos pastel y la letra Didot ya no existen.
 
 La sección de yoga pasa a fondo blanco con tonos pastel; el tatami y el resto de
 la web siguen en oscuro. En las páginas comunes (Horarios, Precios, El Dōjō), solo
@@ -131,17 +136,19 @@ cambio en `main` (`.github/workflows/pages.yml`).
 
 ---
 
-## D-009 — Rediseño con Spanda como molde común — **EN CURSO**
+## D-009 — Rediseño con Spanda como molde común — **✅ DECIDIDA**
 
-Menú, pie y páginas comunes iguales para todos; jiu-jitsu y yoga, con dos lenguajes
-distintos dentro de ese molde. Se diseña en artefactos y el código no cambia hasta
-aprobar uno. Estado y encargo: `docs/rediseno-2026.md`. Al aprobarse, revisará D-007.
+> **29/12/2026:** aprobada la **propuesta 5** y construida entera en Astro. Las futuras modificaciones se hacen en
+> el código.
+
+Menú, pie y páginas comunes iguales para todos; jiu-jitsu (negro, letra ancha) y yoga (blanco y arena) con dos
+lenguajes distintos dentro de ese molde. Detalle en `docs/rediseno-2026.md`.
 
 ---
 
 ## D-003 — Contenido de vídeo — **ABIERTA**
 
-El stack ya soporta vídeo autoalojado (`SelfHostedVideo.astro`) y YouTube diferido
-(`YouTubeLite.astro`).
+Las cabeceras de fotos (`Pase.astro`) admiten un `.mp4` autoalojado en la lista de `src/data/fotos.ts`.
+No hay componente de YouTube.
 - [ ] ¿Hay vídeos propios del dojo (entrenamientos, testimonios)?
 - [ ] ¿Canal de YouTube? ¿Reels de Instagram a incrustar?

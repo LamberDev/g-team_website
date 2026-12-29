@@ -1,0 +1,51 @@
+---
+/**
+ * Cabecera de las páginas que no tienen diseño propio: foto grande y, debajo,
+ * título y texto; o, para fotos verticales o pequeñas, foto y texto al lado.
+ */
+import Foto from './Foto.astro';
+import Pase from './Pase.astro';
+import type { Foto as DatosFoto } from '../data/fotos.ts';
+
+interface Props {
+  foto: DatosFoto;
+  titulo: string;
+  lado?: boolean;
+  letra?: 'jj';
+}
+const { foto, titulo, lado = false, letra } = Astro.props;
+// Las palabras con guion (Jiu-Jitsu, No-Gi) no se parten al final de línea.
+const partes = titulo.split(/(\S+-\S+)/);
+---
+
+{
+  lado ? (
+    <section class="foto-texto lado">
+      <Foto foto={foto} principal sizes="(max-width: 820px) 135vw, 60vw" />
+      <div class="texto">
+        <h1 class:list={['grande', letra]}>{partes.map((p, i) => (i % 2 ? <span class="nowrap">{p}</span> : p))}</h1>
+        <slot />
+      </div>
+    </section>
+  ) : (
+    <>
+      <Pase items={[foto]} principal class="cabecera" />
+      <section class="ancho intro">
+        <h1 class:list={['grande', letra]}>{partes.map((p, i) => (i % 2 ? <span class="nowrap">{p}</span> : p))}</h1>
+        <div class="texto"><slot /></div>
+      </section>
+    </>
+  )
+}
+
+<style is:global>
+  .cabecera { height: min(calc(100svh - 72px - 212px), 62vw); min-height: 360px; }
+  .lado > .texto { grid-column: 8 / 13; }
+  .lado h1 { margin-bottom: 24px; }
+  .lado h1.jj { font-size: clamp(26px, 3vw, 46px); }
+  @media (max-width: 820px) {
+    .lado > .texto { grid-column: 1 / -1; }
+    .cabecera { height: 112vw; }
+    .lado h1 { margin-bottom: 20px; }
+  }
+</style>

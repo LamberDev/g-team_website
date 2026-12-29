@@ -42,23 +42,15 @@ orden, son:
 
 ### Estado actual
 
-- **Config cloud** (mergeada en `main`): skills SDD + este orquestador.
-- **Scaffold de Astro** (rama `claude/astro-seo-scaffold`): proyecto Astro
-  inicializado y con build verde. Incluye:
-  - `astro.config.mjs` con `site`, `@astrojs/sitemap`, `compressHTML` y
-    `prefetch`.
-  - `src/consts.ts` — config central del sitio (SEO/marca/social).
-  - `src/components/BaseHead.astro` — `<head>` SEO completo (meta, canonical,
-    Open Graph, Twitter Cards, JSON-LD de Organización + por página).
-  - `src/components/YouTubeLite.astro` — facade de YouTube (carga el iframe
-    solo al pulsar play).
-  - `src/components/SelfHostedVideo.astro` — `<video>` autoalojado con
-    `preload="none"`.
-  - `public/robots.txt` (con sitemap) y `public/favicon.svg`.
+- **Diseño aprobado (propuesta 5, 29/12/2026) construido en Astro.** Los cambios se hacen ya en el código
+  (ver `docs/rediseno-2026.md`).
+- Páginas: `/`, `/jiu-jitsu/` (+ `infantil/`, `no-gi/`), `/mma/`, `/yoga/`, `/horarios/`, `/precios/`,
+  `/actividades/`, `/el-dojo/`, `/contacto/`, legales y 404.
+- Horarios y precios salen solo de `src/data/`; fotos y pases, de `src/data/fotos.ts`.
+- Se publica en GitHub Pages (`npm run build:pages`); el dominio real está pendiente.
 
-Próximos pasos sugeridos (vía SDD): páginas internas (servicios, casos,
-blog), `astro:assets` para imágenes reales, y —si se aborda— la pseudo-tienda
-con Shopify headless.
+Próximos pasos sugeridos: vídeo para las cabeceras, más fotos de yoga, textos legales y lanzamiento
+(ver `docs/arquitectura-web.md`).
 
 ```
 /sdd-init          # inicializa contexto SDD, detecta stack

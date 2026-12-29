@@ -13,7 +13,7 @@ export const SITE = {
   title: 'Spanda Dōjō | Jiu-Jitsu Brasileño y Yoga en Villa de Vallecas, Madrid',
   /** Descripción por defecto (meta description / OG). ~150-160 caracteres. */
   description:
-    'Centro de desarrollo personal en Villa de Vallecas: Jiu-Jitsu Brasileño (G-Team) y Yoga para niños, adultos y mayores. Cuerpo, mente y consciencia.',
+    'Centro de desarrollo personal en Villa de Vallecas: Jiu-Jitsu Brasileño (G-Team) para niños y adultos, y yoga. Cuerpo, mente y consciencia.',
   /** Idioma principal (usado en <html lang>). */
   lang: 'es',
   /** Locale para Open Graph. */
@@ -37,6 +37,7 @@ export const SITE = {
     addressCountry: 'ES',
     neighbourhood: 'Villa de Vallecas',
     metro: 'Congosto',
+    buses: '54 y 142',
     latitude: 40.37131,
     longitude: -3.620923,
     mapsUrl: 'https://www.google.com/maps/place/?q=place_id:ChIJe9gyTWQlQg0RId8bAbcQwUg',
@@ -46,6 +47,8 @@ export const SITE = {
     hub: 'Hola, me gustaría información sobre las actividades de Spanda Dōjō.',
     trial: 'Hola Jorge 👋, me gustaría reservar una clase de prueba en Spanda Dōjō.',
     yoga: 'Hola, me gustaría información sobre las clases de yoga en Spanda Dōjō.',
+    /** Sección «Fight like a girl». */
+    jiuJitsu: 'Hola, Jorge. Me gustaría probar una clase de jiu-jitsu.',
   },
   /** Perfiles sociales (para JSON-LD sameAs). */
   social: {
@@ -59,10 +62,7 @@ export const SITE = {
 export const whatsappUrl = (message: string): string =>
   `https://wa.me/${SITE.contact.whatsappNumber}?text=${encodeURIComponent(message)}`;
 
-/** Sección visual de una página (define el color de acento). */
-export type Section = 'hub' | 'tatami' | 'yoga';
-
-/** Pétalos del logotipo en pastel: uno por modalidad de yoga (ver styles/yoga.css). */
-export type Tone = 'salvia' | 'lavanda' | 'arena' | 'cielo';
+/** Tema visual de una página: fija los colores de cabecera, cuerpo y pie. */
+export type Tema = 'comun' | 'jiu-jitsu' | 'yoga';
 
 export type SiteConfig = typeof SITE;

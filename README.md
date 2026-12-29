@@ -9,8 +9,7 @@ Sitio web de captación de clientes para **G-Team**, orientado a **SEO**,
    Open Graph, sitemap y contenido estático 100% indexable.
 2. **Performance extrema** — muy ligero, Core Web Vitals en verde, mínimo JS,
    imágenes e integraciones optimizadas.
-3. **Vídeo** — soporte para vídeo autoalojado y embeds externos (YouTube con
-   carga diferida) sin penalizar el rendimiento.
+3. **Vídeo** — las cabeceras admiten vídeo autoalojado sin penalizar el rendimiento.
 4. **Pseudo-tienda (futuro / opcional)** — vía Shopify headless si se necesita.
 
 ## Stack
@@ -33,26 +32,28 @@ npm run preview  # previsualiza el build
 
 ```
 public/
-  robots.txt        # con referencia al sitemap
-  favicon.svg
+  fonts/  marca/          # fuentes woff2, loto y palabra del logotipo
+  _redirects  robots.txt
 src/
-  consts.ts         # config central del sitio (SEO, marca, social)
-  layouts/
-    BaseLayout.astro
-  components/
-    BaseHead.astro         # <head> SEO: meta, canonical, OG, Twitter, JSON-LD
-    Header.astro / Footer.astro
-    YouTubeLite.astro      # facade de YouTube (carga diferida al hacer play)
-    SelfHostedVideo.astro  # <video> autoalojado, preload="none"
+  consts.ts               # datos del negocio, redes y mensajes de WhatsApp
+  data/
+    horarios.ts precios.ts  # ÚNICA fuente de horarios y precios
+    fotos.ts                # fotos, encuadres, textos alt y pases de las cabeceras
+    clases.ts services.ts   # selector de clases y páginas de clase
+  layouts/                # BaseLayout (tema), ClaseLayout, LegalPage
+  components/             # Header, Footer, Pase, SelectorClases, Horario, ListaPrecios, BandaPrueba…
+  scripts/                # el poco JS: pase de fotos, selector y día de hoy
+  styles/global.css       # tokens, temas y piezas comunes
   pages/
-    index.astro
-  styles/
-    global.css
-astro.config.mjs   # site URL, sitemap, compressHTML, prefetch
 ```
 
-> **Importante:** antes de publicar, cambia los placeholders en `src/consts.ts`
-> (dominio, redes, etc.), en `public/robots.txt` y en `astro.config.mjs`.
+## Cambios habituales
+
+- **Horario o precio:** `src/data/horarios.ts` o `precios.ts`. Revisa también las frases que citan horas
+  en `clases.ts` y `pages/yoga/index.astro`.
+- **Foto:** déjala en `src/assets/fotos/` y cámbiala en `src/data/fotos.ts`. Para un vídeo, pon el `.mp4`
+  en `public/video/` y añade `{ video, poster, foco, alt }` a la lista del pase.
+- **Comprobar:** `npm run build && npm run check:seo`.
 
 ## Configuración de IA (cloud / Claude Code)
 

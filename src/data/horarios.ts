@@ -26,6 +26,16 @@ export const DISCIPLINES = {
 
 export type Discipline = keyof typeof DISCIPLINES;
 
+/** Nombre corto para la tabla en el móvil (si no está, se usa el completo). */
+export const ABREVIATURAS: Partial<Record<Discipline, string>> = {
+  grappling: 'Grap.',
+  kids: 'Kids',
+  minis: 'Minis',
+  juveniles: 'Juv.',
+  openmat: 'Open',
+  meditacion: 'Medit.',
+};
+
 export interface Session {
   start: string;
   end: string;
@@ -56,7 +66,7 @@ export const TATAMI: Session[] = [
 ];
 
 /** El Open Mat del sábado no tiene hora de fin publicada. */
-export const SABADO = 'Sábados a las 11:00: Open Mat.';
+export const SABADO = 'Sábados a las 11:00, Open Mat.';
 
 export const YOGA: Session[] = [
   s('9:45', '10:45', 'yoga', 'MJ'),

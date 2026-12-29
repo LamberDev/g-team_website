@@ -1,31 +1,22 @@
 # Rediseño de Spanda Dōjō: estado y encargo
 
-Punto de partida para seguir con el diseño en una conversación nueva.
-Última actualización: 28/12/2026.
+**La propuesta 5 está APROBADA (29/12/2026) y pasada a Astro.** A partir de ahora los cambios se hacen
+directamente en el código de la web, no en artefactos.
+Última actualización: 29/12/2026.
 
 ## Cómo se trabaja
 
-- **En artefactos, no sobre el código de la web**, hasta que Lamberto apruebe un diseño.
+- Sobre el código. Textos, fotos, horarios y precios viven en `src/data/` (ver `README.md`).
 - Si algo no está claro, preguntar en rondas cortas, en texto y dando la opinión propia. No usar selectores de opciones.
 - Los textos no preocupan ahora: se cambiarán.
 
-## Siguiente paso: propuesta 4
+## Qué se hizo al pasarla a código
 
-Un punto intermedio entre la **web original** (la del código actual: negra en jiu-jitsu, con
-presencia y ambiente) y la **propuesta 3** (blanca, con la identidad real de Spanda).
-
-Lo que Lamberto dijo de la propuesta 3:
-
-- «Sobrio y bueno»; se reconoce la identidad de Spanda.
-- Le falta diseño y calidad. **No lo ve minimalista, lo ve sobrio.**
-- La parte de jiu-jitsu le gusta, pero la quiere más cerca de lo primero que se hizo.
-- Jiu-jitsu y yoga se distinguen lo suficiente.
-- La cabecera con una foto fija no es realista: tiene que ser un **vídeo o un carrusel de
-  fotos que vayan cambiando**, mejor si combina ambos.
-
-Lectura de Claude, por validar: minimalista no es vacío. Son pocos elementos, pero grandes y
-muy cuidados: imagen a sangre, contraste de escala en la letra, composición con tensión,
-movimiento contenido y detalle fino. Recuperar el negro en jiu-jitsu, sin volver al recargo.
+- Inicio, Jiu-Jitsu, Yoga, Horarios y Precios, como en la propuesta, cada una en su propia dirección.
+- Infantil, No-Gi, MMA, Actividades, El dōjō, Contacto, legales y 404 se conservan (SEO), montadas con las mismas piezas.
+- Dos añadidos sobre la propuesta: enlaces a las páginas de clase bajo la lista de `/jiu-jitsu/` y una línea final en el pie
+  (El dōjō, Actividades, Contacto y legales).
+- Fuera Kundalini, yoga infantil y yoga para mayores; sus direcciones redirigen a `/yoga/`.
 
 ## Decidido
 
@@ -125,7 +116,7 @@ fichas de profesores («Profes Spanda»).
    Objetivo: que se vea que hay muchas chicas y que es un espacio seguro. Se abre directa con `#fight-like-a-girl`.
    (La «propuesta 6» era una copia de prueba con esta misma sección; no se usa.)
 
-La web original es la del código actual (`npm run dev`).
+La web anterior al rediseño queda en el historial de git.
 
 ## Pendiente de Lamberto
 

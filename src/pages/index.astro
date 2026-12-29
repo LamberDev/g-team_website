@@ -1,132 +1,90 @@
 ---
-import { Picture } from 'astro:assets';
-import espalda from '../assets/web/kimono-espalda.jpg';
-import sala from '../assets/web/sala-yoga-clara.jpg';
-import Cta from '../components/Cta.astro';
-import Enso from '../components/Enso.astro';
+import Foto from '../components/Foto.astro';
+import Pase from '../components/Pase.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE, whatsappUrl } from '../consts.ts';
-import { PRECIOS, PRUEBA_DESCUENTO } from '../data/precios.ts';
-import { SERVICES } from '../data/services.ts';
+import { FOTOS, PASE_INICIO } from '../data/fotos.ts';
 
-const tatami = SERVICES.filter((s) => s.section === 'tatami');
-const yoga = SERVICES.filter((s) => s.section === 'yoga');
+const puerta = '(max-width: 820px) 135vw, 55vw';
 ---
 
 <BaseLayout
   title="Jiu-Jitsu y Yoga en Villa de Vallecas | Spanda Dōjō"
-  description="Dōjō en Villa de Vallecas (Metro Congosto): Jiu-Jitsu Brasileño con G-Team, MMA y yoga para niños, adultos y mayores. Horarios, precios y contacto."
+  description="Dōjō en Villa de Vallecas (Metro Congosto): Jiu-Jitsu Brasileño con G-Team, MMA y yoga, con clases para adultos y para niños. Horarios, precios y contacto."
 >
-  <div class="home-hero">
-    <Enso class="home-hero__enso" />
-    <div class="wrap">
-      <h1>
-        <span>Contrae,</span>
-        <span>expande,</span>
-        <span class="gold">evoluciona.</span>
-        <span class="home-hero__sub">Jiu-Jitsu y Yoga en Villa de Vallecas</span>
-      </h1>
-      <p class="lead">
-        En Spanda Dōjō, en Villa de Vallecas, conviven el tatami y la sala de yoga. Cuerpo, mente y consciencia bajo el
-        mismo techo, para niños, adultos y mayores.
-      </p>
-      <div class="actions">
-        <a class="btn btn--primary" href={whatsappUrl(SITE.messages.hub)}>Escríbenos por WhatsApp</a>
-        <a class="btn btn--ghost" href="/horarios/">Ver horarios</a>
-      </div>
-    </div>
-  </div>
+  <Pase items={PASE_INICIO} principal auto class="hero" />
 
-  <div class="paths">
-    <section class="path path--tatami" aria-labelledby="camino-tatami">
-      <Picture
-        src={espalda}
-        alt="Espalda de un kimono con el escudo de G-Team, en el tatami"
-        formats={['avif', 'webp']}
-        widths={[400, 640, 900, 1200]}
-        sizes="(min-width: 800px) 50vw, 100vw"
-      />
-      <h2 id="camino-tatami">El tatami</h2>
-      <p>Jiu-Jitsu Brasileño, No-Gi y MMA con G-Team. Clase de prueba por {PRECIOS.prueba} €. {PRUEBA_DESCUENTO}</p>
-      <ul>
-        {tatami.map((s) => <li><a href={s.path}>{s.id === 'bjj-infantil' ? 'Jiu-Jitsu infantil' : s.short}</a></li>)}
-      </ul>
-    </section>
-    <section class="path path--yoga" aria-labelledby="camino-sala">
-      <Picture
-        src={sala}
-        alt="Sala de yoga del dōjō con varias personas tumbadas sobre sus esterillas"
-        formats={['avif', 'webp']}
-        widths={[400, 640, 930]}
-        sizes="(min-width: 800px) 930px, 1100px"
-      />
-      <h2 id="camino-sala">La sala</h2>
-      <p>Yoga en grupos reducidos, con franjas de mañana, tarde y noche, y meditación los viernes.</p>
-      <ul>
-        {yoga.map((s) => <li><a href={s.path}>{s.id === 'yoga-kids' ? 'Yoga Kids' : s.id === 'yoga-mayores' ? 'Mayores' : s.short}</a></li>)}
-      </ul>
-    </section>
-  </div>
-
-  <section class="section">
-    <div class="wrap split">
-      <h2>Qué significa spanda</h2>
-      <div class="prose">
-        <p>
-          Spanda es contracción y expansión: un movimiento que no se detiene. Con esa idea buscamos equilibrio,
-          desarrollo y evolución, entrenando fuerte o parando a respirar.
-        </p>
-        <p>
-          El jiu-jitsu lo lleva Jorge, «Coala», cinturón negro 2º grado, con G-Team, filial de Checkmat Madrid.
-        </p>
-        <p><a class="more" href="/el-dojo/">Conoce el dōjō</a></p>
-      </div>
+  <section class="ancho intro">
+    <h1 class="grande">Jiu-Jitsu, MMA y yoga en Villa de Vallecas</h1>
+    <div class="texto">
+      <p>Spanda Dōjō es un gimnasio familiar. Hay quien viene un día a la semana y quien viene todos. Al poco de entrar, ya eres del grupo.</p>
+      <p>Spanda es contracción y expansión: evolución constante.</p>
     </div>
   </section>
 
-  <section class="section section--alt">
-    <div class="wrap">
-      <h2>La semana en el dōjō</h2>
-      <div class="cols">
-        <div>
-          <h3>Tatami</h3>
-          <p>
-            Adultos de lunes a viernes a las 11:00 o por la noche, MMA los martes y jueves, grupos infantiles a las
-            17:30 y Open Mat los viernes y sábados.
-          </p>
-          <p><a class="more" href="/horarios/#tatami">Horario del tatami</a></p>
-        </div>
-        <div>
-          <h3>Sala de yoga</h3>
-          <p>
-            Yoga de lunes a jueves: mañanas de martes y jueves, tardes y noches. Meditación los viernes a las 18:00.
-          </p>
-          <p><a class="more" href="/horarios/#yoga">Horario de yoga</a></p>
-        </div>
-        <div>
-          <h3>Cuotas</h3>
-          <p>
-            Jiu-Jitsu o MMA con grappling, {PRECIOS.bjjGrappling} € al mes. BJJ Kids, {PRECIOS.bjjKids} €. Yoga, desde{' '}
-            {PRECIOS.yogaUnDia} €. Hay descuentos para familias.
-          </p>
-          <p><a class="more" href="/precios/">Precios</a></p>
-        </div>
+  <div class="hueco"></div>
+
+  <section class="puertas" aria-label="Clases">
+    <a class="zona-negra" href="/jiu-jitsu/">
+      <div class="imagen"><Foto foto={FOTOS.pase} sizes={puerta} /></div>
+      <div class="pie-puerta">
+        <b class="jj">Jiu-Jitsu</b>
+        <p>Con kimono, sin kimono y MMA. Para adultos, y para niños desde 5 años.</p>
       </div>
-    </div>
+    </a>
+    <a class="zona-arena" href="/yoga/">
+      <div class="imagen">
+        <div class="arco"><Foto foto={FOTOS.sala} sizes="(max-width: 820px) 100vw, 40vw" /></div>
+      </div>
+      <div class="pie-puerta">
+        <b class="te">Yoga</b>
+        <p>Grupos reducidos, de lunes a jueves, por la mañana, por la tarde y por la noche. Meditación los viernes.</p>
+      </div>
+    </a>
   </section>
 
-  <section class="section">
-    <div class="wrap split">
-      <h2>Dónde estamos</h2>
-      <div class="prose">
-        <address>
-          {SITE.contact.streetAddress}, {SITE.contact.postalCode} {SITE.contact.addressLocality}<br />
-          Villa de Vallecas, Metro {SITE.contact.metro}
-        </address>
-        <p><a class="more" href="/contacto/">Contacto y cómo llegar</a></p>
-      </div>
-    </div>
+  <section class="ancho aire familia">
+    <img class="sello" src="/marca/loto.svg" alt="" width="397" height="290" loading="lazy" />
+    <h2 class="grande">Aquí cabe todo el mundo</h2>
+    <p>No hace falta estar en forma ni haber entrenado antes. Se entrena con respeto y cada persona va a su ritmo.</p>
+    <a class="enlace-fuerte" href="/horarios/">Ver horarios</a>
   </section>
 
-  <Cta title="Pásate a conocernos" text="Cuéntanos qué te apetece probar y te decimos cuándo venir." message={SITE.messages.hub} />
+  <section class="tira" aria-label="El día a día en el dōjō">
+    <Foto foto={{ ...FOTOS.kids, foco: '35% 50%', alt: 'Una niña con kimono rosa juega en el tatami' }} sizes="(max-width: 820px) 100vw, 36vw" />
+    <Foto foto={FOTOS.risas} sizes="(max-width: 820px) 70vw, 45vw" />
+    <Foto foto={FOTOS.equipo} sizes="(max-width: 820px) 70vw, 45vw" />
+  </section>
 </BaseLayout>
+
+<style is:global>
+  .hero { height: min(calc(100svh - 72px - 212px), 62vw); min-height: 360px; }
+
+  .puertas { display: grid; grid-template-columns: 1fr 1fr; }
+  .puertas a { text-decoration: none; padding-bottom: 48px; }
+  .puertas .imagen { height: min(46vw, 680px); }
+  .puertas .zona-arena .imagen { padding: clamp(24px, 3vw, 48px) 0 0; display: flex; justify-content: center; }
+  .puertas .arco { width: auto; aspect-ratio: 3 / 4; height: 100%; }
+  .pie-puerta { padding: 36px var(--g) 0; }
+  .pie-puerta b { display: flex; align-items: flex-end; height: 1.05em; font-size: clamp(36px, 4.6vw, 68px); font-weight: 880; }
+  .puertas .zona-arena b { font-weight: 400; font-size: clamp(42px, 5.4vw, 80px); height: 0.9em; }
+  .pie-puerta p { margin-top: 16px; max-width: 38ch; }
+  .puertas a:hover b { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.14em; }
+
+  .familia { text-align: center; }
+  .familia .sello { width: clamp(96px, 10vw, 144px); height: auto; margin: 0 auto 40px; }
+  .familia p { margin: 20px auto 0; max-width: 46ch; }
+  .familia .enlace-fuerte { margin-top: 12px; }
+
+  .tira { display: grid; grid-template-columns: 5fr 4.4fr 4.6fr; gap: 8px; height: min(46vw, 720px); }
+
+  @media (max-width: 820px) {
+    .hero { height: 112vw; }
+    .puertas { grid-template-columns: minmax(0, 1fr); }
+    .puertas .imagen { height: 112vw; }
+    .puertas a { padding-bottom: 40px; }
+    .pie-puerta { padding-top: 28px; }
+    .tira { grid-template-columns: 1fr 1fr; height: auto; }
+    .tira img { aspect-ratio: 3 / 4; height: auto; }
+    .tira picture:first-child img { grid-column: 1 / -1; aspect-ratio: 1; }
+  }
+</style>

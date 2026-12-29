@@ -31,6 +31,8 @@ for (const file of walk(DIST)) {
     writeFileSync(file, css(readFileSync(file, 'utf8')));
   } else if (file.endsWith('.html')) {
     let html = css(readFileSync(file, 'utf8'))
+      // Aquí no se publica el sitemap: fuera su <link>.
+      .replace(/<link rel="sitemap"[^>]*>/g, '')
       .replace(/\b(href|src|poster)="(\/[^"]*)"/g, (_, attr, url) => `${attr}="${prefix(url)}"`)
       .replace(/\bsrcset="([^"]*)"/g, (_, set) => `srcset="${set.split(/,\s*/).map(prefix).join(', ')}"`);
     if (!/<meta name="robots"/.test(html)) html = html.replace('</head>', `${NOINDEX}</head>`);

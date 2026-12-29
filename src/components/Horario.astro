@@ -1,0 +1,79 @@
+---
+/**
+ * Horario semanal como tabla. Los datos salen de data/horarios.ts.
+ * Con `only` muestra solo esas clases. El día de hoy lo marca el navegador.
+ */
+import { ABREVIATURAS, DAYS, DISCIPLINES, SABADO, TATAMI, YOGA, type Discipline } from '../data/horarios.ts';
+
+interface Props {
+  space: 'tatami' | 'yoga';
+  only?: Discipline[];
+}
+const { space, only } = Astro.props;
+const sesiones = (space === 'tatami' ? TATAMI : YOGA).filter((s) => !only || only.includes(s.discipline));
+const franjas = [...new Set(sesiones.map((s) => `${s.start} ${s.end}`))].map((f) => f.split(' '));
+const sabado = space === 'tatami' && (!only || only.includes('openmat'));
+const clase: Partial<Record<Discipline, string>> = { openmat: 'rojo', meditacion: 'lila' };
+---
+
+<table data-horario>
+  <caption class="solo-lectores">Horario semanal de {space}</caption>
+  <colgroup><col /><col /><col /><col /><col /><col /></colgroup>
+  <thead>
+    <tr>
+      <th scope="col" data-d="Hora"><span>Hora</span></th>
+      {DAYS.map((d) => <th scope="col" data-d={d.id} aria-label={d.name}><span>{d.name}</span></th>)}
+    </tr>
+  </thead>
+  <tbody>
+    {
+      franjas.map(([inicio, fin]) => (
+        <tr>
+          <th scope="row">{inicio}<i>–{fin}</i></th>
+          {DAYS.map((d) => {
+            const hay = sesiones.find((s) => s.start === inicio && s.end === fin && s.days.includes(d.id));
+            if (!hay) return <td />;
+            const nombre = DISCIPLINES[hay.discipline];
+            return (
+              <td class:list={['on', clase[hay.discipline]]}>
+                <b>{nombre}</b>
+                <abbr title={nombre}>{ABREVIATURAS[hay.discipline] ?? nombre}</abbr>
+              </td>
+            );
+          })}
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
+{sabado && <p class="nota">{SABADO}</p>}
+
+<script>
+  import '../scripts/horario.ts';
+</script>
+
+<style is:global>
+  table { width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: clamp(28px, 3vw, 44px); font-size: 16px; }
+  col:first-child { width: 14%; }
+  th, td { border: 1px solid var(--l); height: 56px; padding: 4px; text-align: center; font-weight: 500; }
+  thead th { height: 48px; font-weight: 600; color: var(--m); }
+  tbody th { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tbody th i { font-style: normal; }
+  td.on { background: var(--c); font-weight: 600; }
+  .zona-arena table { --c: #fff; }
+  td.rojo { background: var(--rojo); color: #fff; }
+  .zona-arena td.lila { background: #e2d8f0; }
+  thead th.hoy { color: var(--t); box-shadow: inset 0 -3px var(--rojo); }
+  .zona-arena thead th.hoy { box-shadow: inset 0 -3px var(--marron); }
+  td abbr { display: none; }
+  @media (max-width: 820px) {
+    table { font-size: 12.5px; letter-spacing: -0.01em; }
+    col:first-child { width: 17%; }
+    th, td { height: 52px; padding: 2px; }
+    td.on b { display: none; }
+    td abbr { display: inline; text-decoration: none; }
+    thead th span { display: none; }
+    thead th::before { content: attr(data-d); }
+    tbody th i { display: none; }
+  }
+</style>

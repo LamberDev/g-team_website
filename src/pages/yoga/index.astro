@@ -1,67 +1,74 @@
 ---
-import { Picture } from 'astro:assets';
-import sala from '../../assets/web/sala-yoga-clara.jpg';
-import Lotus from '../../components/Lotus.astro';
-import ServicePage from '../../layouts/ServicePage.astro';
-import { PRECIOS } from '../../data/precios.ts';
+import Foto from '../../components/Foto.astro';
+import Horario from '../../components/Horario.astro';
+import ListaPrecios from '../../components/ListaPrecios.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, whatsappUrl } from '../../consts.ts';
+import { FOTOS } from '../../data/fotos.ts';
+import { TARIFAS } from '../../data/precios.ts';
 import { service } from '../../data/services.ts';
+import { servicio } from '../../lib/jsonld.ts';
 
-const modalidades = [
-  { ...service('kundalini'), tone: 'lavanda' },
-  { ...service('yoga-kids'), tone: 'arena' },
-  { ...service('yoga-mayores'), tone: 'cielo' },
-] as const;
+const description =
+  'Yoga en grupos reducidos en Villa de Vallecas, con franjas de mañana, tarde y noche, y meditación los viernes. Metro Congosto.';
+// Si cambia el horario (data/horarios.ts), revisa estas frases.
+const clases = [
+  ['Yoga', 'Para distintos niveles, por la mañana, por la tarde y por la noche.'],
+  ['Yoga de noche', '¿Sales tarde? Lunes y miércoles hay clase a las 21:15.'],
+  ['Meditación', 'Los viernes a las 18:00.'],
+];
 ---
 
-<ServicePage
-  id="yoga"
-  when="De lunes a jueves, mañana, tarde y noche"
-  priceFact={`Desde ${PRECIOS.yogaUnDia} € al mes`}
+<BaseLayout
   title="Yoga en Villa de Vallecas | Spanda Dōjō"
-  description="Yoga en grupos reducidos en Villa de Vallecas, con franjas de mañana, tarde y noche. Kundalini, yoga infantil y para mayores. Metro Congosto."
-  heading="Yoga en Villa de Vallecas"
-  lead="Grupos reducidos para parar, respirar y moverte con atención. Si sales tarde de trabajar, hay clases por la noche."
-  scheduleNote="Estas son todas las franjas de la sala. Escríbenos y te decimos cuál es la de tu grupo."
-  faq={[
-    { q: '¿Hay clases por la noche?', a: 'Sí. Lunes y miércoles hay yoga de 20:00 a 21:00 y de 21:15 a 22:15.' },
-    { q: '¿Cómo son de grandes los grupos?', a: 'Trabajamos en grupos reducidos, que permiten un seguimiento más cercano.' },
-    { q: '¿Cuánto cuesta?', a: `Un día a la semana son ${PRECIOS.yogaUnDia} € al mes y dos días, ${PRECIOS.yogaDosDias} €. Para Kundalini, Yoga Kids y mayores, consúltanos por WhatsApp.` },
-    { q: '¿Tengo que llevar esterilla?', a: 'Te lo confirmamos por WhatsApp antes de tu primera clase.' },
-    { q: '¿Cuándo es la meditación?', a: 'Los viernes de 18:00 a 19:00.' },
-  ]}
-  related={[]}
+  description={description}
+  tema="yoga"
+  letra="te"
+  jsonLd={servicio(service('yoga'), description)}
 >
-  <h2>Para quién es</h2>
-  <p>
-    Para quien quiere dedicarse un rato a la semana, con clases para diferentes niveles y atención personalizada. Si tus
-    días van llenos, las franjas de noche pueden ser tu hueco.
-  </p>
-  <figure class="banner sala">
-    <Picture
-      src={sala}
-      alt="Personas descansando sobre esterillas en la sala de yoga del dōjō"
-      formats={['avif', 'webp']}
-      widths={[360, 640, 930]}
-      sizes="(min-width: 900px) 640px, 100vw"
-    />
-    <figcaption>La sala de yoga</figcaption>
-  </figure>
-  <section class="section" slot="extra">
-    <div class="wrap">
-      <h2>Modalidades</h2>
-      <ul class="petals">
-        {
-          modalidades.map((m) => (
-            <li style={`--petal:var(--${m.tone});--petal-line:var(--${m.tone}-linea)`}>
-              <a href={m.path}>
-                <Lotus focus={m.tone} />
-                <strong>{m.name}</strong>
-                <span>{m.summary}</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+  <section class="zona-arena ancho yoga-portada">
+    <div class="texto">
+      <h1 class="te">Yoga <span>en Villa de Vallecas</span></h1>
+      <p>Grupos reducidos para parar, respirar y moverte con atención.</p>
+      <a class="enlace-fuerte" href={whatsappUrl(SITE.messages.yoga)}>Pregunta por tu grupo</a>
+    </div>
+    <div class="arco"><Foto foto={FOTOS.sala} principal sizes="(max-width: 820px) 110vw, 45vw" /></div>
+  </section>
+
+  <section class="ancho aire">
+    <h2 class="solo-lectores">Clases</h2>
+    <ul class="filas">
+      {clases.map(([nombre, texto]) => <li><h3 class="te">{nombre}</h3><p>{texto}</p></li>)}
+    </ul>
+  </section>
+
+  <section class="zona-arena ancho aire">
+    <h2 class="te grande">Horario</h2>
+    <Horario space="yoga" />
+  </section>
+
+  <section class="ancho aire dos-columnas">
+    <div>
+      <h2 class="te">Precio al mes</h2>
+      <ListaPrecios rates={TARIFAS.yoga} letra="te" />
+    </div>
+    <div>
+      <h2 class="te">Con BJJ Kids para tu peque</h2>
+      <ListaPrecios rates={TARIFAS.familias} letra="te" />
     </div>
   </section>
-</ServicePage>
+</BaseLayout>
+
+<style is:global>
+  .yoga-portada { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; min-height: calc(100svh - 72px); align-items: end; }
+  .yoga-portada > div:first-child { grid-column: 1 / 7; padding-bottom: clamp(40px, 5vw, 72px); }
+  .yoga-portada h1 { font-size: clamp(88px, 13.4vw, 208px); line-height: 0.9; margin-left: -0.05em; }
+  .yoga-portada h1 span { display: block; font-size: clamp(24px, 2.4vw, 36px); line-height: 1.2; margin: 1.3em 0 0 0.3em; letter-spacing: 0; }
+  .yoga-portada .texto p { font-size: 18px; }
+  .yoga-portada .arco { grid-column: 8 / 13; height: calc(100svh - 72px - 28px); max-height: 900px; min-height: 460px; }
+  @media (max-width: 820px) {
+    .yoga-portada { min-height: 0; row-gap: 8px; padding-top: 28px; }
+    .yoga-portada > * { grid-column: 1 / -1 !important; }
+    .yoga-portada .arco { height: 116vw; min-height: 0; }
+  }
+</style>

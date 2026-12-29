@@ -2,6 +2,13 @@
 
 Importación de material gráfico desde Drive, en formato original.
 
+## `fotos/`
+
+Las fotos que publica la web (diseño aprobado, propuesta 5), ya recortadas y en
+blanco y negro donde toca. Se usan desde `src/data/fotos.ts` y `astro:assets`
+genera las versiones AVIF y WebP. Hay permiso para mostrar las caras, niños
+incluidos (27/12/2026).
+
 ## `jiu-jitsu/`
 
 19 fotografías JPG originales (Sony ILCE-6000, 6000×3376, con Exif intacto)
@@ -28,8 +35,8 @@ Drive), guardados para usarlos más adelante. Aún no aparecen en la web.
   firmado por @cometa.dharma.
 - `libertad.png` — «Libertad. Dejarse llevar» (1080×1080).
 
-Antes de publicarlos: confirmar el permiso de las personas que salen y el de
-@cometa.dharma, y pasarlos por `astro:assets`.
+Antes de publicarlos: confirmar el permiso de @cometa.dharma y pasarlos por
+`astro:assets`.
 
 > Nota: la carpeta "Bjj" de Drive contiene además ~1,8 GB de vídeos y un árbol
 > de archivo interno (ficheros de imprenta CMYK, publicaciones de RRSS,

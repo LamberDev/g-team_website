@@ -1,0 +1,15 @@
+---
+/** Loto y palabra «Spanda Dōjō», como máscaras para heredar el color. */
+---
+
+<i class="loto"></i><i class="palabra"></i>
+
+<style is:global>
+  .logo { display: flex; align-items: center; gap: 0.5em; font-size: 22px; }
+  .logo i { display: block; background: currentColor; }
+  .logo .loto { width: 2.25em; height: 1.64em; -webkit-mask: url(/marca/loto.svg) center / contain no-repeat; mask: url(/marca/loto.svg) center / contain no-repeat; }
+  .logo .palabra { width: 9.4em; height: 1.26em; -webkit-mask: url(/marca/palabra.svg) center / contain no-repeat; mask: url(/marca/palabra.svg) center / contain no-repeat; }
+  @media (forced-colors: active) {
+    .logo i { background: CanvasText; }
+  }
+</style>

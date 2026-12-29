@@ -1,7 +1,7 @@
 ---
 /** Textos legales: borradores sin indexar. */
 import BaseLayout from './BaseLayout.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { migas } from '../lib/jsonld.ts';
 
 interface Props {
   title: string;
@@ -10,12 +10,16 @@ interface Props {
 const { title, description } = Astro.props;
 ---
 
-<BaseLayout title={title} description={description} noindex>
-  <Breadcrumbs items={[{ label: title, href: Astro.url.pathname }]} />
-  <div class="section section--tight">
-    <div class="wrap prose legal">
-      <h1>{title}</h1>
-      <slot />
-    </div>
+<BaseLayout title={title} description={description} jsonLd={migas({ label: title, href: Astro.url.pathname })} noindex>
+  <div class="ancho aire legal">
+    <h1 class="grande">{title}</h1>
+    <slot />
   </div>
 </BaseLayout>
+
+<style is:global>
+  .legal > * { max-width: 70ch; }
+  .legal h2 { margin-top: 48px; font-size: 22px; }
+  .legal :is(p, ul) { margin-top: 16px; }
+  .legal ul { list-style: disc; padding-left: 20px; }
+</style>

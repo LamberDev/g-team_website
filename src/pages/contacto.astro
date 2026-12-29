@@ -1,7 +1,9 @@
 ---
-import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Cabecera from '../components/Cabecera.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE, whatsappUrl } from '../consts.ts';
+import { FOTOS } from '../data/fotos.ts';
+import { migas } from '../lib/jsonld.ts';
 
 const c = SITE.contact;
 ---
@@ -9,43 +11,29 @@ const c = SITE.contact;
 <BaseLayout
   title="Contacto y cómo llegar, Vallecas | Spanda Dōjō"
   description="Spanda Dōjō: C. de Palazuelos, 22, 28031 Madrid (Villa de Vallecas, Metro Congosto). Teléfono y WhatsApp 620 48 08 91."
+  titular="¿Tienes dudas?"
+  jsonLd={migas({ label: 'Contacto', href: '/contacto/' })}
 >
-  <Breadcrumbs items={[{ label: 'Contacto', href: '/contacto/' }]} />
-  <div class="section section--tight">
-    <div class="wrap">
-      <h1>Contacto</h1>
-      <p class="intro">Lo más rápido es el WhatsApp. Cuéntanos qué te interesa y para quién.</p>
-      <div class="actions">
-        <a class="btn btn--primary" href={whatsappUrl(SITE.messages.trial)}>Reservar clase de prueba</a>
-        <a class="btn btn--ghost" href={whatsappUrl(SITE.messages.yoga)}>Preguntar por yoga</a>
-      </div>
-    </div>
-  </div>
+  <Cabecera foto={FOTOS.animoBn} titulo="Contacto">
+    <p>Lo más rápido es el WhatsApp. Cuéntanos qué te interesa y para quién.</p>
+    <p><a class="enlace-fuerte" href={whatsappUrl(SITE.messages.trial)}>Reservar clase de prueba</a></p>
+    <p><a class="enlace-fuerte" href={whatsappUrl(SITE.messages.yoga)}>Preguntar por yoga</a></p>
+  </Cabecera>
 
-  <section class="section--tight">
-    <div class="wrap split">
-      <h2>Datos</h2>
-      <dl class="facts">
-        <div><dt>Teléfono</dt><dd><a href={`tel:${c.phone}`}>{c.phoneDisplay}</a></dd></div>
-        <div><dt>WhatsApp</dt><dd><a href={whatsappUrl(SITE.messages.hub)}>+34 {c.phoneDisplay}</a></dd></div>
-        <div><dt>Email</dt><dd><a href={`mailto:${c.email}`}>{c.email}</a></dd></div>
-        <div><dt>Instagram</dt><dd><a href={SITE.social.instagram}>@spandadojo</a></dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap split">
-      <h2>Cómo llegar</h2>
-      <div class="prose">
-        <address>
-          <strong>{SITE.name}</strong><br />
-          {c.streetAddress}<br />
-          {c.postalCode} {c.addressLocality}
-        </address>
-        <p>Estamos en Villa de Vallecas, en la zona del casco histórico. La parada de metro de referencia es {c.metro}.</p>
-        <p><a class="btn btn--ghost" href={c.mapsUrl}>Abrir en Google Maps</a></p>
-      </div>
-    </div>
+  <section class="ancho aire">
+    <ul class="filas">
+      <li><h2>Teléfono</h2><p><a href={`tel:${c.phone}`}>{c.phoneDisplay}</a></p></li>
+      <li><h2>WhatsApp</h2><p><a href={whatsappUrl(SITE.messages.hub)}>+34 {c.phoneDisplay}</a></p></li>
+      <li><h2>Email</h2><p><a href={`mailto:${c.email}`}>{c.email}</a></p></li>
+      <li><h2>Instagram</h2><p><a href={SITE.social.instagram}>@spandadojo</a></p></li>
+      <li>
+        <h2>Cómo llegar</h2>
+        <p>
+          {c.streetAddress}, {c.postalCode} {c.addressLocality} ({c.neighbourhood}).<br />
+          Metro {c.metro}. Autobuses {c.buses}.<br />
+          <a href={c.mapsUrl}>Abrir en Google Maps</a>
+        </p>
+      </li>
+    </ul>
   </section>
 </BaseLayout>

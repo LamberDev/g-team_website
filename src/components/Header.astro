@@ -1,66 +1,48 @@
 ---
-import { Image } from 'astro:assets';
-import emblema from '../assets/web/emblema-gteam.png';
-import Lotus from './Lotus.astro';
-import { SITE, whatsappUrl, type Section } from '../consts.ts';
+/** Cabecera: clases a la izquierda, logotipo en el centro, horarios y precios a la derecha. */
+import Logo from './Logo.astro';
 
-interface Props {
-  section: Section;
-}
-const { section } = Astro.props;
-
-const links = [
+const clases = [
   { href: '/jiu-jitsu/', label: 'Jiu-Jitsu' },
   { href: '/yoga/', label: 'Yoga' },
+];
+const info = [
   { href: '/horarios/', label: 'Horarios' },
   { href: '/precios/', label: 'Precios' },
-  { href: '/el-dojo/', label: 'El Dōjō' },
-  { href: '/contacto/', label: 'Contacto' },
 ];
 const path = Astro.url.pathname;
 // "page" en la propia página; "true" si estamos en una de sus hijas.
-const current = (href: string) =>
-  path === href ? 'page' : path.startsWith(href) ? 'true' : undefined;
-
-const cta = {
-  hub: { label: 'Escríbenos', message: SITE.messages.hub },
-  tatami: { label: 'Clase de prueba', message: SITE.messages.trial },
-  yoga: { label: 'Pregunta por yoga', message: SITE.messages.yoga },
-}[section];
+const actual = (href: string) => (path === href ? 'page' : path.startsWith(href) ? 'true' : undefined);
 ---
 
-<a class="skip-link" href="#content">Saltar al contenido</a>
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="/" aria-current={path === '/' ? 'page' : undefined}>
-      {
-        section === 'yoga' ? (
-          <Lotus />
-        ) : (
-          <Image src={emblema} alt="" width={32} height={41} densities={[1, 2]} loading="eager" />
-        )
-      }
-      <span>{SITE.name}</span>
-    </a>
-
-    <nav class="nav-desktop" aria-label="Principal">
-      <ul>
-        {links.map((l) => <li><a href={l.href} aria-current={current(l.href)}>{l.label}</a></li>)}
-      </ul>
+<header class="ancho">
+  <nav aria-label="Clases">{clases.map((l) => <a href={l.href} aria-current={actual(l.href)}>{l.label}</a>)}</nav>
+  <a class="logo" href="/" aria-label="Spanda Dōjō, inicio"><Logo /></a>
+  <nav aria-label="Información">{info.map((l) => <a href={l.href} aria-current={actual(l.href)}>{l.label}</a>)}</nav>
+  <details>
+    <summary>Menú</summary>
+    <nav aria-label="Menú">
+      {[...clases, ...info].map((l) => <a href={l.href} aria-current={actual(l.href)}>{l.label}</a>)}
     </nav>
-
-    <a class="btn btn--primary header-cta" href={whatsappUrl(cta.message)}>{cta.label}</a>
-
-    <details class="nav-mobile">
-      <summary>Menú</summary>
-      <nav aria-label="Principal (móvil)">
-        <ul>
-          {links.map((l) => <li><a href={l.href} aria-current={current(l.href)}>{l.label}</a></li>)}
-          <li><a href="/mma/" aria-current={current('/mma/')}>MMA</a></li>
-          <li><a href="/actividades/" aria-current={current('/actividades/')}>Actividades</a></li>
-        </ul>
-        <a class="btn btn--primary" href={whatsappUrl(cta.message)}>{cta.label}</a>
-      </nav>
-    </details>
-  </div>
+  </details>
 </header>
+
+<style>
+  header { position: sticky; top: 0; z-index: 5; background: var(--f); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 72px; }
+  nav { display: flex; gap: 32px; }
+  header > nav:last-of-type { justify-content: flex-end; }
+  nav a { text-decoration: none; font-size: 15px; font-weight: 500; padding-block: 12px; text-underline-offset: 8px; text-decoration-thickness: 2px; }
+  nav a:hover, nav a[aria-current] { text-decoration-line: underline; }
+  details { display: none; }
+  :global(body[data-tema='yoga']) header { --f: var(--arena); }
+  @media (max-width: 820px) {
+    header { grid-template-columns: 1fr auto; height: 64px; }
+    header > nav { display: none; }
+    .logo { font-size: 18px; }
+    details { display: block; }
+    summary { list-style: none; cursor: pointer; font-weight: 500; padding: 12px 0; }
+    summary::-webkit-details-marker { display: none; }
+    details nav { position: absolute; inset: 64px 0 auto; background: var(--f); flex-direction: column; gap: 0; padding: 12px 20px 28px; height: calc(100dvh - 64px); }
+    details nav a { font-size: 32px; font-weight: 600; letter-spacing: -0.02em; }
+  }
+</style>

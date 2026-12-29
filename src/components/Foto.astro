@@ -1,0 +1,31 @@
+---
+/** Foto optimizada (AVIF/WebP) con su encuadre. Nunca se amplía por encima del original. */
+import { Picture } from 'astro:assets';
+import type { Foto } from '../data/fotos.ts';
+
+interface Props {
+  foto: Foto;
+  /** Ancho real que ocupa en pantalla (atributo sizes). */
+  sizes: string;
+  /** true solo en la primera foto visible de la página. */
+  principal?: boolean;
+  class?: string;
+}
+const { foto, sizes, principal = false, class: cls } = Astro.props;
+const max = Math.min(foto.src.width, 2200);
+const widths = [...[400, 640, 828, 1080, 1440, 1920].filter((w) => w < max), max];
+---
+
+<Picture
+  src={foto.src}
+  alt={foto.alt}
+  formats={['avif']}
+  fallbackFormat="webp"
+  widths={widths}
+  sizes={sizes}
+  quality={65}
+  loading={principal ? 'eager' : 'lazy'}
+  fetchpriority={principal ? 'high' : 'auto'}
+  style={`object-position:${foto.foco}`}
+  class={cls}
+/>

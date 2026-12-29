@@ -1,82 +1,36 @@
 ---
-import Breadcrumbs from '../components/Breadcrumbs.astro';
-import Cta from '../components/Cta.astro';
-import Enso from '../components/Enso.astro';
+import BandaPrueba from '../components/BandaPrueba.astro';
+import Cabecera from '../components/Cabecera.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE, whatsappUrl } from '../consts.ts';
+import { FOTOS } from '../data/fotos.ts';
 import { SERVICES } from '../data/services.ts';
+import { migas } from '../lib/jsonld.ts';
 
-const otras = [
-  {
-    id: 'meditacion',
-    name: 'Meditación',
-    text: 'Los viernes de 18:00 a 19:00 en la sala.',
-  },
-  {
-    id: 'danza-holistica',
-    name: 'Danza holística',
-    text: 'Distintos ritmos, voz, danzas de varios lugares del mundo, movimiento somático, meditación y yoga. Pregúntanos si hay grupo abierto.',
-  },
-  {
-    id: 'aceites-esenciales',
-    name: 'Talleres de aceites esenciales',
-    text: 'Para conocer de forma sencilla cómo usarlos en casa: cocina, cosmética, limpieza o cuidado de plantas. Pregúntanos por la próxima fecha.',
-  },
-  {
-    id: 'campamentos',
-    name: 'Campamentos y actividades en familia',
-    text: 'Te contamos por WhatsApp si hay convocatoria prevista.',
-  },
+const actividades = [
+  ...SERVICES,
+  { id: 'meditacion', path: '/yoga/', name: 'Meditación', summary: 'Los viernes de 18:00 a 19:00 en la sala.' },
 ];
 ---
 
 <BaseLayout
   title="Actividades en Villa de Vallecas | Spanda Dōjō"
-  description="Todas las actividades de Spanda Dōjō en Villa de Vallecas: Jiu-Jitsu, MMA, yoga, meditación, danza holística, talleres y actividades en familia."
+  description="Todas las actividades de Spanda Dōjō en Villa de Vallecas: Jiu-Jitsu para adultos y niños, No-Gi, MMA, Open Mat, yoga y meditación."
+  jsonLd={migas({ label: 'Actividades', href: '/actividades/' })}
 >
-  <Breadcrumbs items={[{ label: 'Actividades', href: '/actividades/' }]} />
-  <div class="page-hero">
-    <div class="wrap page-hero__in">
-      <div class="page-hero__text">
-        <h1>Actividades en Spanda Dōjō</h1>
-        <p class="lead">Lo que puedes practicar en nuestro centro de Villa de Vallecas.</p>
-      </div>
-      <Enso class="page-hero__enso" />
-    </div>
-  </div>
+  <Cabecera foto={FOTOS.agarre} titulo="Actividades en Spanda Dōjō">
+    <p>Lo que puedes practicar en nuestro centro de Villa de Vallecas.</p>
+  </Cabecera>
 
-  <section class="section">
-    <div class="wrap">
-      <h2>Clases</h2>
-      <ul class="rows">
-        {SERVICES.map((s) => (
-          <li>
-            <a href={s.path}>{s.name}</a>
-            <p>{s.summary}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
+  <section class="ancho aire">
+    <ul class="filas">
+      {actividades.map((a) => (
+        <li id={a.id}>
+          <h2><a href={a.path}>{a.name}</a></h2>
+          <p>{a.summary}</p>
+        </li>
+      ))}
+    </ul>
   </section>
 
-  <section class="section section--alt">
-    <div class="wrap">
-      <h2>Meditación, talleres y más</h2>
-      <ul class="rows">
-        {otras.map((o) => (
-          <li id={o.id}>
-            <h3>{o.name}</h3>
-            <p>
-              {o.text}{' '}
-              <a href={whatsappUrl(`Hola, me gustaría información sobre ${o.name.toLowerCase()} en ${SITE.name}.`)}>
-                Preguntar<span class="sr-only"> por {o.name.toLowerCase()}</span>
-              </a>
-            </p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <Cta title="¿No sabes por dónde empezar?" text="Cuéntanos qué buscas, para ti o para tu familia, y te orientamos." message={SITE.messages.hub} />
+  <BandaPrueba />
 </BaseLayout>

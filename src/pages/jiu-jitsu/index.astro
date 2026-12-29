@@ -1,35 +1,130 @@
 ---
-import kimono from '../../assets/web/kimono-gteam.jpg';
-import ServicePage from '../../layouts/ServicePage.astro';
+import BandaPrueba from '../../components/BandaPrueba.astro';
+import Foto from '../../components/Foto.astro';
+import Horario from '../../components/Horario.astro';
+import ListaPrecios from '../../components/ListaPrecios.astro';
+import Pase from '../../components/Pase.astro';
+import SelectorClases from '../../components/SelectorClases.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE, whatsappUrl } from '../../consts.ts';
+import { FOTOS, PASE_JIU_JITSU } from '../../data/fotos.ts';
+import { TARIFAS } from '../../data/precios.ts';
+import { service } from '../../data/services.ts';
+import { servicio } from '../../lib/jsonld.ts';
+
+const description =
+  'Jiu-Jitsu Brasileño para adultos en Villa de Vallecas con G-Team. Cinturón negro al frente, clases de mañana y noche y clase de prueba por 5 €.';
 ---
 
-<ServicePage
-  id="bjj"
+<BaseLayout
   title="Jiu-Jitsu Brasileño en Vallecas | Spanda Dōjō"
-  description="Jiu-Jitsu Brasileño para adultos en Villa de Vallecas con G-Team. Cinturón negro al frente, clases de mañana y noche y clase de prueba por 5 €."
-  heading="Jiu-Jitsu Brasileño en Vallecas"
-  lead="El arte suave: técnica, palanca y control en el suelo. Entrenas con G-Team en Spanda Dōjō, empieces de cero o quieras competir."
-  photo={{ src: kimono, alt: 'Espalda de un kimono verde con el escudo de G-Team durante una clase' }}
-  faq={[
-    { q: '¿Puedo empezar sin experiencia?', a: 'Sí. El jiu-jitsu del dōjō está orientado a todos los públicos, desde quien empieza hasta el nivel de competición.' },
-    { q: '¿La primera clase se paga?', a: 'La clase de prueba cuesta 5 €. Si te apuntas, te los descontamos del primer mes. Reserva escribiendo a Jorge por WhatsApp.' },
-    { q: '¿Cuánto cuesta al mes?', a: 'BJJ + Grappling son 70 € al mes. También hay un bono de 11 clases, válido 3 meses, por 90 €.' },
-    { q: '¿Necesito kimono para probar?', a: 'Pregúntalo al reservar y te decimos qué traer para tu primer día.' },
-    { q: '¿Qué es el Open Mat?', a: 'Es entrenamiento libre. Hay Open Mat los viernes de 19:00 a 20:30 y los sábados a las 11:00.' },
-  ]}
-  related={['no-gi', 'mma', 'bjj-infantil']}
+  description={description}
+  tema="jiu-jitsu"
+  letra="jj"
+  titular="Ven a entrenar"
+  jsonLd={servicio(service('bjj'), description)}
 >
-  <h2>Para quién es</h2>
-  <p>
-    Para personas adultas que quieren aprender un arte marcial, ponerse en forma y tener un grupo con el que entrenar.
-    También para quien busca competir: el equipo tiene un grupo de competición con medallas a nivel nacional y europeo.
+  <section class="jj-portada">
+    <h1 class="jj">Jiu-Jitsu<span class="solo-lectores"> Brasileño en Vallecas</span></h1>
+    <Pase items={PASE_JIU_JITSU} principal auto alto={1.5} />
+  </section>
+
+  <section class="ancho aire intro">
+    <p class="jj grande">Empieces de cero o quieras competir</p>
+    <div class="texto">
+      <p>Jiu-Jitsu Brasileño en Villa de Vallecas, con <span class="nowrap">G-Team</span>. Clases de lunes a viernes, por la mañana y por la noche.</p>
+    </div>
+  </section>
+
+  <SelectorClases />
+  <p class="ancho mas-clases">
+    Más sobre <a href="/jiu-jitsu/infantil/">Jiu-Jitsu infantil</a>, <a href="/jiu-jitsu/no-gi/">Grappling No-Gi</a> y <a href="/mma/">MMA</a>.
   </p>
-  <p>
-    En estas clases se entrena con kimono (Gi). Si prefieres sin él, tienes las clases de <a href="/jiu-jitsu/no-gi/">No-Gi</a>.
-  </p>
-  <h2>Quién da las clases</h2>
-  <p>
-    Jorge, «Coala», es cinturón negro 2º grado, con 16 años de experiencia en jiu-jitsu y competidor en España y fuera.
-    G-Team es filial de Checkmat Madrid, del profesor Alexandre Minduin.
-  </p>
-</ServicePage>
+
+  <div class="hueco"></div>
+
+  <section class="foto-texto">
+    <Foto foto={FOTOS.pizarra} sizes="(max-width: 820px) 160vw, 60vw" />
+    <div class="texto">
+      <h2 class="jj">Jorge, «Koala»</h2>
+      <p>Cinturón negro 2º grado y 16 años de experiencia en jiu-jitsu. Dirige G-Team, filial de Checkmat Madrid.</p>
+    </div>
+  </section>
+
+  <section class="chicas" id="fight-like-a-girl">
+    <h2 class="jj" lang="en"><span>Fight like</span> <span>a girl</span></h2>
+    <Foto foto={FOTOS.chicas} sizes="100vw" />
+    <div class="ancho intro">
+      <p class="jj grande">Aquí no vas a ser la única</p>
+      <div class="texto">
+        <p>Somos un grupo mixto y diverso, y trabajamos como un equipo: en el tatami nos ayudamos entre todos, lleves un día o lleves años.</p>
+        <p><strong>Y, sobre todo, es un espacio seguro.</strong> Se entrena con respeto, se cuida a quien tienes delante y cada persona va a su ritmo.</p>
+        <a class="enlace-fuerte" href={whatsappUrl(SITE.messages.jiuJitsu)}>Reserva tu clase de prueba</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ancho aire">
+    <h2 class="jj">Horario</h2>
+    <Horario space="tatami" />
+  </section>
+
+  <div class="foto-ancha">
+    <Foto foto={{ ...FOTOS.peques, foco: '72% 50%' }} sizes="(max-width: 820px) 200vw, 120vw" />
+  </div>
+
+  <section class="ancho aire dos-columnas">
+    <div>
+      <h2 class="jj">Adultos, al mes</h2>
+      <ListaPrecios rates={TARIFAS.adultos} letra="jj" />
+    </div>
+    <div>
+      <h2 class="jj">Niños, al mes</h2>
+      <ListaPrecios rates={TARIFAS.infantil} letra="jj" />
+    </div>
+  </section>
+
+  <BandaPrueba />
+
+  <section class="ancho aire bjj-all">
+    <div class="texto">
+      <h2 class="jj">BJJ <span>x</span> ALL</h2>
+      <p>G-Team es nuestro equipo de competición. Competir es opcional, y a los torneos vamos juntos.</p>
+    </div>
+    <Foto foto={FOTOS.equipoBn} sizes="(max-width: 820px) 100vw, 40vw" />
+  </section>
+</BaseLayout>
+
+<style is:global>
+  .jj-portada h1 { font-size: 15.6vw; line-height: 0.76; white-space: nowrap; padding: clamp(20px, 2.4vw, 36px) 0 clamp(22px, 2.6vw, 40px); letter-spacing: -0.045em; text-align: center; }
+  .jj-portada .pase { height: max(400px, calc(100svh - 72px - 17.5vw)); }
+
+  .mas-clases { margin-top: 20px; color: var(--m); font-size: 15px; }
+  .mas-clases a { display: inline-block; padding-block: 4px; text-underline-offset: 5px; }
+
+  .chicas { padding-top: var(--s); scroll-margin-top: 72px; }
+  .chicas h2 { font-size: min(8.2vw, 170px); line-height: 0.8; letter-spacing: -0.045em; text-align: center; white-space: nowrap; padding-bottom: clamp(20px, 2.4vw, 36px); }
+  .chicas img { height: min(62vw, calc(100svh - 72px)); }
+  .chicas .intro { align-items: start; }
+  .chicas strong { font-weight: 600; }
+
+  .foto-ancha { height: min(56vw, 86svh); }
+
+  .bjj-all { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; }
+  .bjj-all > div { grid-column: 1 / 8; }
+  .bjj-all > picture > img { grid-column: 8 / 13; aspect-ratio: 3 / 4; height: auto; }
+  .bjj-all h2 { white-space: nowrap; font-size: clamp(46px, 7.3vw, 124px); line-height: 0.92; letter-spacing: -0.045em; }
+  .bjj-all h2 span { text-transform: none; }
+
+  @media (max-width: 820px) {
+    .jj-portada .pase { height: calc(100svh - 64px - 18vw - 130px); }
+    .chicas { scroll-margin-top: 64px; }
+    .chicas h2 { font-size: 12.6vw; line-height: 0.9; }
+    .chicas h2 span { display: block; }
+    .chicas img { height: auto; aspect-ratio: 1; }
+    .foto-ancha { height: 112vw; }
+    .bjj-all { row-gap: 32px; }
+    .bjj-all > div, .bjj-all > picture > img { grid-column: 1 / -1 !important; }
+    .bjj-all > div { order: 2; }
+  }
+</style>

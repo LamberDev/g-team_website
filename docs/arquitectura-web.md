@@ -9,25 +9,25 @@ URL canónica: `https://www.spandadojo.com` + ruta **con barra final**.
 
 | Ruta | Contenido | Sustituye a |
 |---|---|---|
-| `/` | Portada: los dos caminos, servicios, horario resumido, contacto | `/` |
-| `/jiu-jitsu/` | BJJ adultos (Gi) | `/escaparate/13281` |
+| `/` | Portada: fotos, las dos puertas (jiu-jitsu y yoga) | `/` |
+| `/jiu-jitsu/` | Clases, Jorge, «Fight like a girl», horario y precios | `/escaparate/13281` |
 | `/jiu-jitsu/infantil/` | Minis, Kids y Juveniles | `/escaparate/13284` |
 | `/jiu-jitsu/no-gi/` | Grappling / No-Gi | `/escaparate/12055` |
 | `/mma/` | MMA (consta en el horario oficial vigente) | — |
-| `/yoga/` | Yoga en grupos reducidos y en horario de noche | `/escaparate/13280`, `/escaparate/12058` |
-| `/yoga/kundalini/` | Kundalini | `/escaparate/12056` |
-| `/yoga/infantil/` | Yoga Kids | `/escaparate/13342` |
-| `/yoga/mayores/` | Yoga para mayores | `/escaparate/13351` |
-| `/actividades/` | Índice de servicios + meditación, danza holística, aceites esenciales, campamentos | `/escaparate`, `/escaparate/13282`, `/escaparate/13283` |
+| `/yoga/` | Yoga, yoga de noche y meditación | `/escaparate/13280`, `12058`, `12056`, `13342`, `13351`, `/yoga/kundalini/`, `/yoga/infantil/`, `/yoga/mayores/` |
+| `/actividades/` | Índice de clases y meditación | `/escaparate`, `/escaparate/13282`, `/escaparate/13283` |
 | `/horarios/` | Tatami y Yoga en tablas HTML | PDF |
 | `/precios/` | Tarifas confirmadas | — |
-| `/el-dojo/` | Filosofía, espacios y equipo | `/galeria` |
+| `/el-dojo/` | Filosofía, equipo y sala | `/galeria` |
 | `/contacto/` | NAP, cómo llegar, WhatsApp | `/contacto` |
 | `/aviso-legal/`, `/politica-de-privacidad/`, `/politica-de-cookies/`, `/accesibilidad/` | Legales (borrador, `noindex`) | mismas rutas |
 
 `/sitemap` → `/`; `/sitemap.xml` → `/sitemap-index.xml`. Las 301 viven en
 `public/_redirects` (formato Cloudflare Pages / Netlify), cada una con y sin
-barra final. **GitHub Pages no las admite**: no sirve como hosting final.
+barra final y sin cadenas. **GitHub Pages no las admite**: no sirve como hosting final.
+
+El menú de cabecera es Jiu-Jitsu, Yoga, Horarios y Precios. Infantil, No-Gi y MMA se enlazan desde
+`/jiu-jitsu/`; El dōjō, Actividades, Contacto y los legales, al final del pie.
 
 ## Horarios vigentes (PDF oficiales de septiembre de 2026)
 
@@ -59,9 +59,6 @@ Sábados 11:00: Open Mat (sin hora de fin publicada).
 | 20:00–21:00 | Yoga | — | Yoga | — | — |
 | 21:15–22:15 | Yoga | — | Yoga | — | — |
 
-El horario de yoga no dice qué franja es Kundalini, Kids o mayores. La web lo
-dice con naturalidad ("te indicamos tu grupo por WhatsApp"), sin suponer nada.
-
 ## Reglas de contenido
 
 - **Nada inventado.** Solo datos de este documento, `negocio.md` y lo publicado
@@ -69,21 +66,20 @@ dice con naturalidad ("te indicamos tu grupo por WhatsApp"), sin suponer nada.
   ficticios y no se usan (Jorge Herrera, Álvaro Ruiz, 55 €, 75 €, +120 alumnos,
   2 tatamis, medallas AJP…).
 - Precios: los de `negocio.md` §3.bis (en código, `src/data/precios.ts`).
-  Kundalini, Yoga Kids y mayores: consultar. Clases privadas: solo como precio orientativo.
+  Clases privadas: solo como precio orientativo.
+- Retiradas y sin mencionar: Kundalini, yoga infantil, yoga para mayores, judo, danza holística, aceites,
+  mindfulness, cuencos, yoga en familia y campamentos.
 - Sin promesas de salud ni de curación (yoga, aceites).
 - Sin nota ni número de reseñas escritos (caducan) y sin `aggregateRating`.
-- Fotos: solo `src/assets/web/`. Las originales muestran caras de menores y
-  no se publican sin autorización de las familias.
-- Judo infantil: aparece en la web antigua pero no en el horario vigente → no
-  se publica hasta confirmarlo.
+- Fotos: en `src/assets/fotos/`. Hay permiso para mostrar las caras de todos,
+  niños incluidos (confirmado por Lamberto el 27/12/2026). Adultos en blanco y
+  negro y niños en color.
 
 ## Pendiente del negocio
 
-- [ ] Yoga: profesorado, grupo de cada franja, precios, clase de prueba y
-      teléfono (la ficha antigua de grupos reducidos remite a otro contacto).
-- [ ] ¿Siguen activos Kundalini, Yoga Kids, danza, aceites y campamentos?
-- [ ] ¿Hay judo infantil? Edades de Minis / Kids / Juveniles.
-- [ ] Foto y apellidos de Jorge; autorizaciones de imagen.
+- [ ] Yoga: profesorado y clase de prueba.
+- [ ] Edades de Minis / Kids / Juveniles.
+- [ ] Apellidos de Jorge.
 - [ ] Datos del titular para los textos legales y revisión de estos.
 - [ ] Logo de Spanda en vectorial.
 

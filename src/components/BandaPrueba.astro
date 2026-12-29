@@ -1,0 +1,22 @@
+---
+/** Banda roja de la clase de prueba. */
+import { SITE, whatsappUrl } from '../consts.ts';
+import { PRECIOS, PRUEBA_DESCUENTO } from '../data/precios.ts';
+---
+
+<a class="banda ancho" href={whatsappUrl(SITE.messages.trial)}>
+  <b class="jj">{PRECIOS.prueba} €</b>
+  <span>La clase de prueba de tatami. {PRUEBA_DESCUENTO}</span>
+  <u>Reserva la tuya</u>
+</a>
+
+<style>
+  .banda { background: var(--rojo); color: #fff; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 20px 48px; align-items: center; text-decoration: none; padding-block: 40px; }
+  b { font-size: clamp(64px, 8vw, 120px); line-height: 0.8; }
+  span { max-width: 36ch; }
+  u { font-weight: 600; text-underline-offset: 7px; text-decoration-thickness: 1px; }
+  .banda:hover u { text-decoration-thickness: 3px; }
+  @media (max-width: 820px) {
+    .banda { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

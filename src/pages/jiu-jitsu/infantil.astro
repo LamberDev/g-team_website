@@ -1,34 +1,24 @@
 ---
-import kimono from '../../assets/web/kimono-infantil.jpg';
-import ServicePage from '../../layouts/ServicePage.astro';
+import ListaPrecios from '../../components/ListaPrecios.astro';
+import ClaseLayout from '../../layouts/ClaseLayout.astro';
+import { FOTOS } from '../../data/fotos.ts';
+import { PRECIOS, TARIFAS } from '../../data/precios.ts';
 ---
 
-<ServicePage
+<ClaseLayout
   id="bjj-infantil"
   title="Jiu-Jitsu infantil en Vallecas | Spanda Dōjō"
   description="Jiu-Jitsu para niños desde 5 años en Villa de Vallecas: grupos Minis, Kids y Juveniles por las tardes, con G-Team. Clase de prueba, 5 €."
   heading="Jiu-Jitsu infantil en Vallecas"
-  lead="Los peques aprenden técnica y, sobre todo, a respetar, insistir y confiar en sí mismos. Y se lo pasan bien."
-  photo={{ src: kimono, alt: 'Espalda de un kimono azul infantil con el emblema de G-Team' }}
-  faq={[
-    { q: '¿Desde qué edad pueden venir?', a: 'Desde los 5 años.' },
-    { q: '¿En qué grupo entra mi hijo o hija?', a: 'Hay grupos Minis, Kids y Juveniles. Dinos la edad por WhatsApp y te confirmamos cuál le corresponde.' },
-    { q: '¿Puede probar antes de apuntarse?', a: 'Sí, la clase de prueba cuesta 5 €. Si se apunta, los descontamos del primer mes.' },
-    { q: '¿Cuánto cuesta?', a: 'BJJ Kids son 40 € al mes y BJJ Juvenil con Open Mat, 45 €. Hay un descuento de 5 € por unidad familiar.' },
-    { q: '¿Qué ropa trae el primer día?', a: 'Ropa cómoda. Si hace falta algo más, te lo decimos al reservar.' },
-  ]}
-  related={['bjj', 'yoga-kids', 'no-gi']}
+  foto={FOTOS.peques}
+  precios="Niños, al mes"
 >
-  <h2>Para quién es</h2>
-  <p>
-    Para niños y niñas a partir de 5 años, en tres grupos: Minis, Kids y Juveniles. Las clases son por la tarde, de
-    lunes a viernes según el grupo.
-  </p>
-  <h2>Qué se aprende además de la técnica</h2>
-  <ul>
-    <li>Respeto hacia los compañeros y compañeras.</li>
-    <li>Perseverancia y tolerancia a la frustración.</li>
-    <li>Empatía y autoconfianza.</li>
-  </ul>
-  <p>El grupo lo lleva el equipo G-Team, con Jorge, «Coala», cinturón negro 2º grado.</p>
-</ServicePage>
+  <p>Para niños y niñas a partir de 5 años, en tres grupos: Minis, Kids y Juveniles, por las tardes.</p>
+  <p>Aprenden técnica y, sobre todo, respeto, perseverancia, empatía, confianza en sí mismos y a tolerar la frustración. Y se lo pasan bien.</p>
+
+  <Fragment slot="aparte">
+    <h2 class="jj">Con yoga para ti</h2>
+    <ListaPrecios rates={TARIFAS.familias} letra="jj" />
+    <p>Hay un descuento de {PRECIOS.descuentoFamiliar} € por unidad familiar. El primer día basta con ropa cómoda.</p>
+  </Fragment>
+</ClaseLayout>
