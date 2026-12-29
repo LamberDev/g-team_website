@@ -41,6 +41,8 @@ movimiento contenido y detalle fino. Recuperar el negro en jiu-jitsu, sin volver
 - **Letra de jiu-jitsu**: la ancha y muy gruesa (Archivo, ancho 125 %), como en los carteles. Elegida el 28/12/2026.
 - **Fotos de jiu-jitsu**: adultos en blanco y negro, niños en color.
 - El mote de Jorge es **«Koala»**, con K.
+- **Pie**: mismo contenido en todas las páginas, con el color de cada una: negro en jiu-jitsu, arena en yoga y blanco con el loto rojo en el resto. El gris queda descartado. ([Comparativa](https://claude.ai/artifact/GiJiihW9XUb2hpjk3q6QM9).)
+- **Fotos que cambian**: botón de pausa y play solo con icono, en una esquina recortada abajo a la derecha.
 
 ## Skill de diseño: Impeccable
 
