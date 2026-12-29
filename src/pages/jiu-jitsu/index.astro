@@ -1,5 +1,6 @@
 ---
 import BandaPrueba from '../../components/BandaPrueba.astro';
+import Collage from '../../components/Collage.astro';
 import Foto from '../../components/Foto.astro';
 import Horario from '../../components/Horario.astro';
 import ListaPrecios from '../../components/ListaPrecios.astro';
@@ -7,7 +8,8 @@ import Pase from '../../components/Pase.astro';
 import SelectorClases from '../../components/SelectorClases.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE, whatsappUrl } from '../../consts.ts';
-import { FOTOS, PASE_JIU_JITSU } from '../../data/fotos.ts';
+import { COLLAGE_CHICAS, FOTOS, PASE_JIU_JITSU } from '../../data/fotos.ts';
+import { CLASES_TATAMI } from '../../data/clases.ts';
 import { TARIFAS } from '../../data/precios.ts';
 import { service } from '../../data/services.ts';
 import { servicio } from '../../lib/jsonld.ts';
@@ -24,7 +26,7 @@ const description =
   titular="Ven a entrenar"
   jsonLd={servicio(service('bjj'), description)}
 >
-  <section class="jj-portada">
+  <section class="portada">
     <h1 class="jj">Jiu-Jitsu<span class="solo-lectores"> Brasileño en Vallecas</span></h1>
     <Pase items={PASE_JIU_JITSU} principal auto alto={1.5} />
   </section>
@@ -36,7 +38,7 @@ const description =
     </div>
   </section>
 
-  <SelectorClases />
+  <SelectorClases clases={CLASES_TATAMI} letra="jj" />
   <p class="ancho mas-clases">
     Más sobre <a href="/jiu-jitsu/infantil/">Jiu-Jitsu infantil</a>, <a href="/jiu-jitsu/no-gi/">Grappling No-Gi</a> y <a href="/mma/">MMA</a>.
   </p>
@@ -51,9 +53,9 @@ const description =
     </div>
   </section>
 
-  <section class="chicas" id="fight-like-a-girl">
+  <section class="galeria chicas" id="fight-like-a-girl">
     <h2 class="jj" lang="en"><span>Fight like</span> <span>a girl</span></h2>
-    <Foto foto={FOTOS.chicas} sizes="100vw" />
+    <Collage huecos={COLLAGE_CHICAS} />
     <div class="ancho intro">
       <p class="jj grande">Aquí no vas a ser la única</p>
       <div class="texto">
@@ -96,19 +98,14 @@ const description =
 </BaseLayout>
 
 <style is:global>
-  .jj-portada h1 { font-size: 15.6vw; line-height: 0.76; white-space: nowrap; padding: clamp(20px, 2.4vw, 36px) 0 clamp(22px, 2.6vw, 40px); letter-spacing: -0.045em; text-align: center; }
-  .jj-portada .pase { height: max(400px, calc(100svh - 72px - 17.5vw)); }
+  .portada h1 { font-size: 15.6vw; line-height: 0.76; letter-spacing: -0.045em; }
+  .portada .pase { height: max(400px, calc(100svh - 72px - 17.5vw)); }
 
   .mas-clases { margin-top: 20px; color: var(--m); font-size: 15px; }
   .mas-clases a { display: inline-block; padding-block: 4px; text-underline-offset: 5px; }
 
-  .chicas { padding-top: var(--s); scroll-margin-top: 72px; }
-  .chicas h2 { font-size: min(8.2vw, 170px); line-height: 0.8; letter-spacing: -0.045em; text-align: center; white-space: nowrap; padding-bottom: clamp(20px, 2.4vw, 36px); }
-  .chicas img { height: min(62vw, calc(100svh - 72px)); }
-  .chicas .intro { align-items: start; }
+  .chicas { scroll-margin-top: 72px; }
   .chicas strong { font-weight: 600; }
-
-  .foto-ancha { height: min(56vw, 86svh); }
 
   .bjj-all { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; }
   .bjj-all > div { grid-column: 1 / 8; }
@@ -117,12 +114,9 @@ const description =
   .bjj-all h2 span { text-transform: none; }
 
   @media (max-width: 820px) {
-    .jj-portada .pase { height: calc(100svh - 64px - 18vw - 130px); }
+    .portada .pase { height: calc(100svh - 64px - 18vw - 130px); }
     .chicas { scroll-margin-top: 64px; }
-    .chicas h2 { font-size: 12.6vw; line-height: 0.9; }
     .chicas h2 span { display: block; }
-    .chicas img { height: auto; aspect-ratio: 1; }
-    .foto-ancha { height: 112vw; }
     .bjj-all { row-gap: 32px; }
     .bjj-all > div, .bjj-all > picture > img { grid-column: 1 / -1 !important; }
     .bjj-all > div { order: 2; }

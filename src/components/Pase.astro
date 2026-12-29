@@ -4,6 +4,7 @@
  * un <template> y se cargan tras `load`, para no competir con la primera.
  */
 import { getImage } from 'astro:assets';
+import BotonPausa from './BotonPausa.astro';
 import Foto from './Foto.astro';
 import type { Diapositiva } from '../data/fotos.ts';
 
@@ -14,12 +15,14 @@ interface Props {
   principal?: boolean;
   /** Pasa sola y muestra el botón de pausa. */
   auto?: boolean;
+  /** Milisegundos entre fotos. */
+  intervalo?: number;
   /** Proporción alto/ancho del marco en móvil, para pedir la foto del tamaño justo. */
   alto?: number;
   /** sizes en escritorio. */
   ancho?: string;
 }
-const { items, class: cls, principal = false, auto = false, alto = 1.12, ancho = '100vw' } = Astro.props;
+const { items, class: cls, principal = false, auto = false, intervalo = 5000, alto = 1.12, ancho = '100vw' } = Astro.props;
 
 // Con object-fit: cover una foto apaisada ocupa más que el ancho del marco.
 const sizes = (d: Diapositiva) => {
@@ -33,7 +36,7 @@ const posters = await Promise.all(
 const [primera, ...resto] = items;
 ---
 
-<div class:list={['pase', cls]} data-pase={auto ? 'auto' : ''}>
+<div class:list={['pase', cls]} data-pase={auto ? 'auto' : ''} data-intervalo={auto ? intervalo : undefined}>
   {
     'video' in primera ? (
       <video class="on" src={primera.video} poster={posters[0]} style={`object-position:${primera.foco}`} aria-label={primera.alt} muted loop playsinline preload="metadata" />
@@ -54,26 +57,9 @@ const [primera, ...resto] = items;
       </template>
     )
   }
-  {
-    auto && (resto.length > 0 || 'video' in primera) && (
-      <button type="button" class="pausa" aria-label="Pausar las fotos" hidden>
-        <svg viewBox="0 0 20 20" aria-hidden="true">
-          <path d="M4 2h4v16H4zM12 2h4v16h-4z" />
-        </svg>
-      </button>
-    )
-  }
+  {auto && (resto.length > 0 || 'video' in primera) && <BotonPausa />}
 </div>
 
 <script>
   import '../scripts/pase.ts';
 </script>
-
-<style is:global>
-  .pase { position: relative; overflow: hidden; background: var(--l); }
-  .pase :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s; }
-  .pase .on { opacity: 1; }
-  .pausa { position: absolute; right: 0; bottom: 0; width: 52px; height: 52px; display: grid; place-items: center; background: var(--f); color: var(--t); }
-  .pausa:focus-visible { outline-offset: -6px; }
-  .pausa svg { width: 20px; height: 20px; fill: currentColor; }
-</style>

@@ -23,9 +23,9 @@
 
 /* Temas: --f fondo, --t texto, --l líneas, --m texto secundario, --c celda del horario */
 body { --f: #fff; --t: var(--tinta); --l: #dadada; --m: #5c5c5c; }
-.zona-negra, body[data-tema='jiu-jitsu'] { --f: var(--negro); --t: #fff; --l: #333; --m: #ababab; --c: #3a1019; }
+.zona-negra, body[data-tema='jiu-jitsu'] { --f: var(--negro); --t: #fff; --l: #333; --m: #ababab; --c: #3a1019; --apagado: #8a8a8a; }
 .zona-arena { --f: var(--arena); --t: var(--marron); --l: #d3c6b3; --m: #6b5542; }
-body[data-tema='yoga'] { --t: var(--marron); --l: #ddd3c6; --m: #6b5542; }
+body[data-tema='yoga'] { --t: var(--marron); --l: #ddd3c6; --m: #6b5542; --apagado: #9a8775; }
 .zona-negra, .zona-arena { background: var(--f); color: var(--t); }
 
 /* Base */
@@ -69,7 +69,22 @@ h1, h2, h3 { font-weight: 600; font-size: var(--h2); line-height: 1.1; letter-sp
 .intro > :first-child { grid-column: 1 / 8; }
 .intro > :last-child { grid-column: 9 / 13; }
 
-/* Foto en arco (sala de yoga) */
+/* Fotos apiladas que se funden (Pase y Collage) y su botón */
+.pase { position: relative; overflow: hidden; background: var(--l); }
+.pase :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s; }
+.pase .on { opacity: 1; }
+.pausa { position: absolute; right: 0; bottom: 0; width: 52px; height: 52px; display: grid; place-items: center; background: var(--f); color: var(--t); }
+.pausa:focus-visible { outline-offset: -6px; }
+.pausa svg { width: 20px; height: 20px; fill: currentColor; }
+
+/* Jiu-jitsu y yoga: portada con el nombre enorme y sección de collage con título centrado */
+.portada h1 { white-space: nowrap; text-align: center; padding: clamp(20px, 2.4vw, 36px) 0 clamp(22px, 2.6vw, 40px); }
+.galeria { padding-top: var(--s); }
+.galeria h2 { font-size: min(8.2vw, 170px); line-height: 0.8; letter-spacing: -0.045em; text-align: center; white-space: nowrap; padding-bottom: clamp(20px, 2.4vw, 36px); }
+.galeria .intro { align-items: start; }
+.foto-ancha { height: min(56vw, 86svh); }
+
+/* Foto en arco */
 .arco { border-radius: 999px 999px 0 0; overflow: hidden; }
 
 /* Foto en siete columnas y texto al lado */
@@ -98,6 +113,8 @@ h1, h2, h3 { font-weight: 600; font-size: var(--h2); line-height: 1.1; letter-sp
   .foto-texto > .texto { padding-inline: var(--g); }
   .filas li { row-gap: 8px; padding-block: 24px; }
   .dos-columnas { grid-template-columns: minmax(0, 1fr); }
+  .galeria h2 { font-size: 12.6vw; line-height: 0.9; }
+  .foto-ancha { height: 112vw; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

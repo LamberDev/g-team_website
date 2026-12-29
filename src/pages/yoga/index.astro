@@ -1,22 +1,20 @@
 ---
+import Collage from '../../components/Collage.astro';
 import Foto from '../../components/Foto.astro';
 import Horario from '../../components/Horario.astro';
 import ListaPrecios from '../../components/ListaPrecios.astro';
+import Pase from '../../components/Pase.astro';
+import SelectorClases from '../../components/SelectorClases.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SITE, whatsappUrl } from '../../consts.ts';
-import { FOTOS } from '../../data/fotos.ts';
+import { CLASES_YOGA } from '../../data/clases.ts';
+import { COLLAGE_YOGA, FOTOS, PASE_YOGA } from '../../data/fotos.ts';
 import { TARIFAS } from '../../data/precios.ts';
 import { service } from '../../data/services.ts';
 import { servicio } from '../../lib/jsonld.ts';
 
 const description =
   'Yoga en grupos reducidos en Villa de Vallecas, con franjas de mañana, tarde y noche, y meditación los viernes. Metro Congosto.';
-// Si cambia el horario (data/horarios.ts), revisa estas frases.
-const clases = [
-  ['Yoga', 'Para distintos niveles, por la mañana, por la tarde y por la noche.'],
-  ['Yoga de noche', '¿Sales tarde? Lunes y miércoles hay clase a las 21:15.'],
-  ['Meditación', 'Los viernes a las 18:00.'],
-];
 ---
 
 <BaseLayout
@@ -26,26 +24,40 @@ const clases = [
   letra="te"
   jsonLd={servicio(service('yoga'), description)}
 >
-  <section class="zona-arena ancho yoga-portada">
-    <div class="texto">
-      <h1 class="te">Yoga <span>en Villa de Vallecas</span></h1>
-      <p>Grupos reducidos para parar, respirar y moverte con atención.</p>
-      <a class="enlace-fuerte" href={whatsappUrl(SITE.messages.yoga)}>Pregunta por tu grupo</a>
-    </div>
-    <div class="arco"><Foto foto={FOTOS.sala} principal sizes="(max-width: 820px) 110vw, 45vw" /></div>
+  <section class="zona-arena portada">
+    <h1 class="te">Yoga<span class="solo-lectores"> en Villa de Vallecas</span></h1>
+    <Pase items={PASE_YOGA} principal auto intervalo={3200} alto={0.64} />
   </section>
 
-  <section class="ancho aire">
-    <h2 class="solo-lectores">Clases</h2>
-    <ul class="filas">
-      {clases.map(([nombre, texto]) => <li><h3 class="te">{nombre}</h3><p>{texto}</p></li>)}
-    </ul>
+  <section class="ancho aire intro">
+    <p class="te grande">Para, respira y muévete con atención</p>
+    <div class="texto">
+      <p>Yoga en grupos reducidos en Villa de Vallecas. De lunes a jueves, por la mañana, por la tarde y por la noche.</p>
+      <a class="enlace-fuerte" href={whatsappUrl(SITE.messages.yoga)}>Pregunta por tu grupo</a>
+    </div>
+  </section>
+
+  <SelectorClases clases={CLASES_YOGA} letra="te" />
+
+  <section class="galeria">
+    <h2 class="te">A tu ritmo</h2>
+    <Collage huecos={COLLAGE_YOGA} />
+    <div class="ancho intro">
+      <p class="te grande">Aquí cabe todo el mundo</p>
+      <div class="texto">
+        <p>No hace falta estar en forma ni haber practicado antes. Se practica con respeto y cada persona va a su ritmo.</p>
+      </div>
+    </div>
   </section>
 
   <section class="zona-arena ancho aire">
     <h2 class="te grande">Horario</h2>
     <Horario space="yoga" />
   </section>
+
+  <div class="foto-ancha">
+    <Foto foto={FOTOS.yogaDescanso} sizes="(max-width: 820px) 120vw, 100vw" />
+  </div>
 
   <section class="ancho aire dos-columnas">
     <div>
@@ -60,15 +72,14 @@ const clases = [
 </BaseLayout>
 
 <style is:global>
-  .yoga-portada { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; min-height: calc(100svh - 72px); align-items: end; }
-  .yoga-portada > div:first-child { grid-column: 1 / 7; padding-bottom: clamp(40px, 5vw, 72px); }
-  .yoga-portada h1 { font-size: clamp(88px, 13.4vw, 208px); line-height: 0.9; margin-left: -0.05em; }
-  .yoga-portada h1 span { display: block; font-size: clamp(24px, 2.4vw, 36px); line-height: 1.2; margin: 1.3em 0 0 0.3em; letter-spacing: 0; }
-  .yoga-portada .texto p { font-size: 18px; }
-  .yoga-portada .arco { grid-column: 8 / 13; height: calc(100svh - 72px - 28px); max-height: 900px; min-height: 460px; }
+  /* La «g» baja de la línea: line-height 1 y margen para que no toque la foto. */
+  .portada h1 { font-size: 15vw; line-height: 0.96; letter-spacing: -0.02em; padding-block: clamp(8px, 0.8vw, 14px) clamp(22px, 2.4vw, 40px); }
+  .portada .pase { height: max(400px, 40vw); }
+  .galeria { padding-bottom: var(--s); }
+  .galeria h2 { line-height: 1; letter-spacing: -0.01em; }
   @media (max-width: 820px) {
-    .yoga-portada { min-height: 0; row-gap: 8px; padding-top: 28px; }
-    .yoga-portada > * { grid-column: 1 / -1 !important; }
-    .yoga-portada .arco { height: 116vw; min-height: 0; }
+    .portada h1 { font-size: 30vw; }
+    .portada .pase { height: 64vw; }
+    .foto-ancha { height: 80vw; }
   }
 </style>

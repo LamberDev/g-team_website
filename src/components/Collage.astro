@@ -1,0 +1,49 @@
+---
+/**
+ * Collage de tres huecos (uno grande y dos pequeños) cuyas fotos van cambiando.
+ * En el HTML solo va la primera de cada hueco; el resto espera en un <template>.
+ */
+import BotonPausa from './BotonPausa.astro';
+import Foto from './Foto.astro';
+import type { Huecos } from '../data/fotos.ts';
+
+interface Props {
+  huecos: Huecos;
+}
+const { huecos } = Astro.props;
+const pequeno = '(max-width: 820px) 50vw, 33vw';
+const sizes = ['(max-width: 820px) 100vw, 67vw', pequeno, pequeno];
+---
+
+<div class="collage" data-collage>
+  {
+    huecos.map(([primera, ...resto], i) => (
+      <div class="pase">
+        <Foto foto={primera} sizes={sizes[i]} class="on" />
+        {resto.length > 0 && (
+          <template>
+            {resto.map((foto) => (
+              <Foto foto={foto} sizes={sizes[i]} />
+            ))}
+          </template>
+        )}
+      </div>
+    ))
+  }
+  {huecos.some((h) => h.length > 1) && <BotonPausa />}
+</div>
+
+<script>
+  import '../scripts/collage.ts';
+</script>
+
+<style is:global>
+  /* 9/5: el hueco grande queda en 6/5 y los pequeños, apilados, miden justo lo mismo. */
+  .collage { position: relative; display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; aspect-ratio: 9 / 5; max-height: 1000px; }
+  .collage > :first-child { grid-row: 1 / -1; }
+  @media (max-width: 820px) {
+    .collage { grid-template-columns: 1fr 1fr; grid-template-rows: none; aspect-ratio: auto; max-height: none; }
+    .collage > .pase { aspect-ratio: 6 / 5; }
+    .collage > :first-child { grid-area: auto / 1 / auto / -1; }
+  }
+</style>

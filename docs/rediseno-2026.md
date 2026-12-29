@@ -124,14 +124,16 @@ Drive, revisado el 28/12/2026: desde el 26/12 solo se ha subido una foto, `IMG-2
 niñas al fondo), que ya estaba en la tabla. Nada nuevo de yoga ni vídeos.
 
 - [ ] Un vídeo ligero (menos de 10 MB) para la cabecera.
-- [ ] Más fotos de yoga. Las hay previstas para estos días.
+- [x] Más fotos de yoga (carpeta «Yoga» de Drive, abajo).
 - [ ] ¿La persona del cartel de yoga es del dōjō o es una foto de banco de imágenes?
 - [ ] ¿Qué profesores dan clase ahora, además de Jorge?
 
 ## Fotos nuevas de yoga y de las chicas (29/12/2026)
 
 Carpeta «Yoga» de Drive, compartida por el dōjō: `1-1z2OqoF9163SJKMvgk_QQ_MsVqsvIS0` (47 fotos, todas se pueden descargar).
-Alternativas para elegir: [Fotos nuevas](https://claude.ai/artifact/P32fVfiPxXLPqEsqHBUudM). **Pendiente de que Lamberto elija**; la web no ha cambiado.
+Alternativas para elegir: [Fotos nuevas](https://claude.ai/artifact/P32fVfiPxXLPqEsqHBUudM). 
+Decidido el 29/12/2026: en «Fight like a girl», collage de tres huecos con fotos que cambian; yoga con la misma forma
+que jiu-jitsu (conservando color y letra); descartada la foto de la sala con las esterillas.
 
 | Qué es | ID |
 |---|---|
