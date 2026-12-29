@@ -127,3 +127,16 @@ niñas al fondo), que ya estaba en la tabla. Nada nuevo de yoga ni vídeos.
 - [ ] Más fotos de yoga. Las hay previstas para estos días.
 - [ ] ¿La persona del cartel de yoga es del dōjō o es una foto de banco de imágenes?
 - [ ] ¿Qué profesores dan clase ahora, además de Jorge?
+
+## Fotos nuevas de yoga y de las chicas (29/12/2026)
+
+Carpeta «Yoga» de Drive, compartida por el dōjō: `1-1z2OqoF9163SJKMvgk_QQ_MsVqsvIS0` (47 fotos, todas se pueden descargar).
+Alternativas para elegir: [Fotos nuevas](https://claude.ai/artifact/P32fVfiPxXLPqEsqHBUudM). **Pendiente de que Lamberto elija**; la web no ha cambiado.
+
+| Qué es | ID |
+|---|---|
+| Chicas con la camiseta «Fight like a girl», de frente / de espaldas (mismo día y sitio) | `1vntgmATHjMv1LraxiRJI0IMfElBAXmM7`, `1wQ7bDG_YG-CcaAlC6PpdGAgwFrjCKyxJ` |
+| Otra de espaldas, donde se lee la camiseta | `1MB0-4jo5EXE1_T-Rv6McAqQeTtIJXZWZ` |
+| Profesora sentada, manos juntas y cuenco (vertical) | `1_nTmYNA4zsNzLDAEg4AHWWYCgzhB7-W5` |
+| Seis posturas con la cámara fija (se encadenan alineando el suelo) | `1ckuS4nlZqaP1aKlYgThkfL8H-WblpxP4`, `1fqYFR01ARnUU9zlTfyUHNH0wgvOD0FRx`, `1LqdF-q97RZHWWUuDdQo2typNZBmsvOge`, `11OWiL32_B_qGLUufoinbxEvFNltkZ-fB`, `13zvqwotdzzUM0Ue2Xasp9q9k3YBa4_I_`, `12BTKpElZoiLYNehNGYE3SM_oPXN2sEP7` |
+| Sala de yoga preparada con las esterillas | `1nWY0BuOeUqR6TlB4NwPpXmF-ZJQualz_` |
