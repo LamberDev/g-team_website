@@ -91,6 +91,7 @@ Fotos y archivos útiles (ID de Drive):
 | Jorge de espaldas, con las niñas al fondo | `1R8eSFyuvyiyYjaoX3-LgI3rf6_V13q1S` |
 | Jorge animando en un torneo, apaisada | `1R9f78op_nBK6Pbi7irIl-QlndPhOrapj` |
 | Entreno a contraluz | `1BdBo4juDGotAjHmudc1lZfgyHt8yVzCP` |
+| Grupo de ocho chicas en el tatami, de frente (sección «Fight like a girl») | `1ISk9R5M-8QAOlpcFKk0ufeSc58rHWH9I` |
 | Tres compañeras abrazadas, de espaldas | `1bq0EfSsLMoN3QdyDPXotdXwhdmzBxPA1` |
 | Podio del Campeonato de España 2026 | `1LO6qH5GfTTUp6sMqqHIPo-8JiH-DZFu-` |
 | Cartel de yoga (en Drive se llama «Foto de JorgeGTeam») | `1s3xi7d4-5YUNmtT3Fta4YLZItXxtMUcr` |
@@ -120,6 +121,9 @@ fichas de profesores («Profes Spanda»).
    Textos revisados el 28/12/2026 con la web actual y los horarios de septiembre: fuera Kundalini, yoga infantil y yoga
    para mayores (tampoco salen judo, danza holística, aceites, mindfulness, cuencos, yoga en familia ni campamentos).
    Al pasar el diseño al código, quitar también esas actividades y redirigir sus páginas a `/yoga/` o `/actividades/`.
+6. [Propuesta 6](https://claude.ai/artifact/9zDGvYQbUZsY5r888TXDYy): **hecha el 29/12/2026, pendiente de la opinión de Lamberto.**
+   Copia de la 5 con una sección nueva en jiu-jitsu, entre Jorge y el horario: «Fight like a girl», con el grupo de chicas.
+   Objetivo: que se vea que hay muchas chicas y que es un espacio seguro. Se abre directa con `#fight-like-a-girl`.
 
 La web original es la del código actual (`npm run dev`).
 
