@@ -26,7 +26,10 @@ import { migas } from '../lib/jsonld.ts';
         <ListaPrecios rates={TARIFAS.infantil} letra="jj" />
       </div>
     </div>
-    <p class="nota privadas">
+    <p class="nota aparte">
+      Descuento de {PRECIOS.descuentoFamiliar} € por unidad familiar. Las cuotas de yoga con BJJ Kids ya lo llevan aplicado.
+    </p>
+    <p class="nota">
       Clases privadas, {PRECIOS.privada} € por sesión o 5 por {PRECIOS.privadasCinco} € (precio orientativo).
     </p>
   </section>
@@ -49,5 +52,6 @@ import { migas } from '../lib/jsonld.ts';
 </BaseLayout>
 
 <style>
-  .privadas { max-width: 62ch; margin-top: 32px; }
+  .nota { max-width: 62ch; }
+  .aparte { margin-top: 32px; }
 </style>

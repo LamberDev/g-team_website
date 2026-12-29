@@ -34,6 +34,8 @@ export interface Rate {
   amount: number;
   /** Cuota mensual (las que se publican en los datos estructurados). */
   monthly: boolean;
+  /** Suplemento que se añade a otra cuota. */
+  suma?: boolean;
 }
 
 const mes = (label: string, amount: number): Rate => ({ label, amount, monthly: true });
@@ -41,10 +43,12 @@ const mes = (label: string, amount: number): Rate => ({ label, amount, monthly: 
 const BJJ = mes('BJJ + Grappling', PRECIOS.bjjGrappling);
 const MMA = mes('MMA + Grappling', PRECIOS.mmaGrappling);
 const FULL = mes('Full + pesas', PRECIOS.fullPesas);
+/** Se suma a otra cuota: se muestra con un «+». */
+const PESAS: Rate = { label: 'Añadir pesas (no dirigido)', amount: PRECIOS.pesas, monthly: false, suma: true };
 const BONO: Rate = { label: 'Bono de 11 clases, 3 meses', amount: PRECIOS.bono, monthly: false };
 
 export const TARIFAS = {
-  adultos: [BJJ, MMA, FULL, BONO],
+  adultos: [BJJ, MMA, PESAS, FULL, BONO],
   bjj: [BJJ, FULL, BONO],
   mma: [MMA, FULL, BONO],
   infantil: [

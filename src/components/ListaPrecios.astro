@@ -11,7 +11,7 @@ const { rates, letra } = Astro.props;
 ---
 
 <dl>
-  {rates.map((r) => <div><dt>{r.label}</dt><dd class={letra}>{r.amount} €</dd></div>)}
+  {rates.map((r) => <div><dt>{r.label}</dt><dd class={letra}>{r.suma && '+'}{r.amount} €</dd></div>)}
 </dl>
 
 <style>
