@@ -1,11 +1,13 @@
 /* Hoja global: fuentes, tokens, base y piezas que usan varias páginas. */
 
-@font-face { font-family: Mo; src: url(/fonts/montserrat-latin-ext-wght-normal.woff2); font-weight: 100 900; font-display: swap; }
+/* Archivo va recortada a lo que se usa (ancho 125 %, grosor 880): otro grosor necesita otro archivo.
+   Las «ext» solo llevan las letras con macrón y similares (U+0100-017F), como la «ō» de Dōjō. */
+@font-face { font-family: Mo; src: url(/fonts/montserrat-latin-ext-a-wght-normal.woff2); font-weight: 100 900; font-display: swap; unicode-range: U+0100-017F; }
 @font-face { font-family: Mo; src: url(/fonts/montserrat-latin-wght-normal.woff2); font-weight: 100 900; font-display: swap; unicode-range: U+0000-00FF, U+2013-2026, U+20AC; }
-@font-face { font-family: Te; src: url(/fonts/tenor-sans-latin-ext-400-normal.woff2); font-display: swap; }
+@font-face { font-family: Te; src: url(/fonts/tenor-sans-latin-ext-400-normal.woff2); font-display: swap; unicode-range: U+0100-017F; }
 @font-face { font-family: Te; src: url(/fonts/tenor-sans-latin-400-normal.woff2); font-display: swap; unicode-range: U+0000-00FF, U+2013-2026, U+20AC; }
-@font-face { font-family: Ar; src: url(/fonts/archivo-latin-ext-wdth-normal.woff2); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
-@font-face { font-family: Ar; src: url(/fonts/archivo-latin-wdth-normal.woff2); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; unicode-range: U+0000-00FF, U+2013-2026, U+20AC; }
+@font-face { font-family: Ar; src: url(/fonts/archivo-latin-ext-125-880.woff2); font-weight: 880; font-stretch: 125%; font-display: swap; unicode-range: U+0100-017F; }
+@font-face { font-family: Ar; src: url(/fonts/archivo-latin-125-880.woff2); font-weight: 880; font-stretch: 125%; font-display: swap; unicode-range: U+0000-00FF, U+2013-2026, U+20AC; }
 
 /* Tokens */
 :root {

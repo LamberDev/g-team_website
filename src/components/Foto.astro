@@ -1,5 +1,8 @@
 ---
-/** Foto optimizada (AVIF/WebP) con su encuadre. Nunca se amplía por encima del original. */
+/**
+ * Foto optimizada (AVIF/WebP) con su encuadre. Nunca se amplía por encima del original.
+ * La principal va algo más comprimida: es la que marca la velocidad en móvil.
+ */
 import { Picture } from 'astro:assets';
 import type { Foto } from '../data/fotos.ts';
 
@@ -23,7 +26,7 @@ const widths = [...[400, 640, 828, 1080, 1440, 1920].filter((w) => w < max), max
   fallbackFormat="webp"
   widths={widths}
   sizes={sizes}
-  quality={65}
+  quality={principal ? 50 : 65}
   loading={principal ? 'eager' : 'lazy'}
   fetchpriority={principal ? 'high' : 'auto'}
   style={`object-position:${foto.foco}`}

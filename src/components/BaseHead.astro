@@ -39,7 +39,7 @@ const {
 // Solo las fuentes latin de la primera pantalla.
 const fuentes = [
   'montserrat-latin-wght-normal',
-  ...(letra === 'jj' ? ['archivo-latin-wdth-normal'] : []),
+  ...(letra === 'jj' ? ['archivo-latin-125-880'] : []),
   ...(letra === 'te' ? ['tenor-sans-latin-400-normal'] : []),
 ];
 const color = { comun: '#ffffff', 'jiu-jitsu': '#0c0c0c', yoga: '#ece4d8' }[tema];
@@ -123,7 +123,7 @@ const jsonLdBlocks = [siteJsonLd, ...(jsonLd ? [jsonLd].flat() : [])];
 <meta property="og:image" content={socialImage} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Jiu-Jitsu y Yoga en Villa de Vallecas, Spanda Dōjō" />
+<meta property="og:image:alt" content="Spanda Dōjō, jiu-jitsu y yoga en Villa de Vallecas: un pase de guardia en el tatami y la profesora de yoga sentada con las manos juntas" />
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />

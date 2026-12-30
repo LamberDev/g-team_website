@@ -11,6 +11,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const BASE = '/g-team_website';
+const PAGES = `https://lamberdev.github.io${BASE}`;
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const DIST = join(ROOT, 'dist');
 const PROTOTYPES = join(ROOT, 'prototypes');
@@ -34,7 +35,9 @@ for (const file of walk(DIST)) {
       // Aquí no se publica el sitemap: fuera su <link>.
       .replace(/<link rel="sitemap"[^>]*>/g, '')
       .replace(/\b(href|src|poster)="(\/[^"]*)"/g, (_, attr, url) => `${attr}="${prefix(url)}"`)
-      .replace(/\bsrcset="([^"]*)"/g, (_, set) => `srcset="${set.split(/,\s*/).map(prefix).join(', ')}"`);
+      .replace(/\bsrcset="([^"]*)"/g, (_, set) => `srcset="${set.split(/,\s*/).map(prefix).join(', ')}"`)
+      // La imagen para compartir, desde aquí: en el dominio real aún no está esta web.
+      .replace(/(<meta (?:property="og:image"|name="twitter:image") content=")https?:\/\/[^/"]+/g, `$1${PAGES}`);
     if (!/<meta name="robots"/.test(html)) html = html.replace('</head>', `${NOINDEX}</head>`);
     writeFileSync(file, html);
   }

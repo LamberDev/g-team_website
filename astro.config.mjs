@@ -29,7 +29,7 @@ export default defineConfig({
   // SEO / performance
   compressHTML: true,
   build: {
-    // Inlinea CSS pequeño para reducir requests y mejorar el LCP.
-    inlineStylesheets: 'auto',
+    // Todo el CSS (unos 3 KB comprimidos) va en el HTML: ninguna hoja bloquea el primer pintado.
+    inlineStylesheets: 'always',
   },
 });

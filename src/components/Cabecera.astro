@@ -14,6 +14,8 @@ interface Props {
   letra?: 'jj';
 }
 const { foto, titulo, lado = false, letra } = Astro.props;
+// En móvil la foto mide 120vw de alto (global.css): de ahí sale el ancho que hay que pedir.
+const movil = Math.max(100, Math.round((120 * foto.src.width) / foto.src.height));
 // Las palabras con guion (Jiu-Jitsu, No-Gi) no se parten al final de línea.
 const partes = titulo.split(/(\S+-\S+)/);
 ---
@@ -21,7 +23,7 @@ const partes = titulo.split(/(\S+-\S+)/);
 {
   lado ? (
     <section class="foto-texto lado">
-      <Foto foto={foto} principal sizes="(max-width: 820px) 135vw, 60vw" />
+      <Foto foto={foto} principal sizes={`(max-width: 820px) ${movil}vw, 60vw`} />
       <div class="texto">
         <h1 class:list={['grande', letra]}>{partes.map((p, i) => (i % 2 ? <span class="nowrap">{p}</span> : p))}</h1>
         <slot />
