@@ -132,7 +132,9 @@ const jsonLdBlocks = [siteJsonLd, ...(jsonLd ? [jsonLd].flat() : [])];
 <meta name="twitter:image" content={socialImage} />
 
 <!-- Icons -->
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
 <!-- Sitemap -->
 <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
